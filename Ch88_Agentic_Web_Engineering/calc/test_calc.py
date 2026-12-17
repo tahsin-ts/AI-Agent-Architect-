@@ -65,3 +65,12 @@ def test_s06_only_the_screenshot_agent_clicks_the_wrong_button():
     assert res["role + name"][1] == res["css selector"][1] == 0
     assert res["screenshot + model"][1] > 0
     assert res["role + name"][0] < res["css selector"][0]
+
+
+def test_s06_tenfold_browser_cost_makes_visual_fallback_the_bill(capsys):
+    before = s6.month("API, DOM, visual fallback")[0]
+    s6.browser_cost(10)
+    out = capsys.readouterr().out
+    assert "visual fallback alone: 419 actions, $628" in out
+    assert "API, DOM, visual fallback    run $      911" in out
+    assert s6.month("API, DOM, visual fallback")[0] == before

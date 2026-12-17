@@ -60,13 +60,13 @@ def extract(html):
             d = json.loads(blob)
         except ValueError:
             continue
-        o = d.get("offers") or {}
-        if d.get("@type") == "Product" and "price" in o:
+        o = (d.get("offers") or {}) if isinstance(d, dict) else {}
+        if valid(o) and d.get("@type") == "Product":  # still a claim
             return {"price": float(o["price"]), "method": "jsonld",
                     "currency": o.get("priceCurrency"),
                     "confidence": 0.98, "gtin": d.get("gtin13"),
                     "in_stock": "InStock" in o.get("availability", "")}
-    if p.micro.get("price"):                         # rung 2: microdata
+    if valid(p.micro):                               # rung 2: microdata
         return {"price": float(p.micro["price"]), "method": "micro",
                 "currency": p.micro.get("priceCurrency"),
                 "confidence": 0.95, "gtin": p.micro.get("gtin13"),
@@ -83,3 +83,14 @@ def extract(html):
     return {"price": float(num.replace(",", "")), "method": "visible",
             "currency": SYMBOL[sym], "confidence": 0.8, "gtin": None,
             "in_stock": stock}
+
+
+def valid(o):
+    """Structured data is the page's claim, not a fact: the price
+    must be a positive number and the currency a code we know, or
+    the rung is skipped. visit() still checks product and range."""
+    try:
+        price = float(o.get("price"))
+    except (AttributeError, TypeError, ValueError):
+        return False
+    return 0 < price < 1e6 and o.get("priceCurrency") in SYMBOL.values()

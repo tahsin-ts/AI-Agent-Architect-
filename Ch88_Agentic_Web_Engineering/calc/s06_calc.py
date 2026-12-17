@@ -138,6 +138,23 @@ def scale():
     MARKETS, API_MARKETS, ACTIONS = base[0], base[1], base[2]
 
 
+def browser_cost(k=10):
+    """What if every browser action (DOM and visual) costs k times more?"""
+    base = dict(CH)
+    for c in ("dom", "visual"):
+        CH[c] = (base[c][0] * k,) + base[c][1:]
+    print(f"\nWhat if browser actions cost {k}x more [D]")
+    for s in ["all DOM", "all visual", "API, DOM",
+              "API, DOM, visual fallback"]:
+        cost, failed, _, _, _ = month(s)
+        print(f"  {s:28s} run ${cost:>9,.0f}  failed {failed:>6,.0f}")
+    vis = plan("API, DOM, visual fallback")["visual"]
+    print(f"  visual fallback alone: {vis:,.0f} actions, "
+          f"${vis * CH['visual'][0]:,.0f}; to a person at 2 min: "
+          f"{vis * 2 / 60:.1f} h")
+    CH.update(base)
+
+
 def sessions():
     print("\nSessions for 12 seller accounts [A]/[D]")
     for name, logins, prompts in [("hourly runs, fresh log-in each",
@@ -150,4 +167,4 @@ def sessions():
 
 if __name__ == "__main__":
     table_strategies(); compounding(); table_locators(); sessions()
-    debug_wrong_listing(); scale()
+    debug_wrong_listing(); scale(); browser_cost()

@@ -34,3 +34,10 @@ scale  markets  actions   run $  failed  fix h
   1x        12   30,000      94     140   28.3
   3x        36   90,000     282     419   84.9
  10x       120  300,000     939   1,395  283.1
+
+What if browser actions cost 10x more [D]
+  all DOM                      run $      600  failed    900
+  all visual                   run $   45,000  failed  2,700
+  API, DOM                     run $      282  failed    483
+  API, DOM, visual fallback    run $      911  failed    140
+  visual fallback alone: 419 actions, $628; to a person at 2 min: 14.0 h

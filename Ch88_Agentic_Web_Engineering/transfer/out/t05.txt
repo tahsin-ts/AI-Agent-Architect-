@@ -1,0 +1,4 @@
+draft_reply         -> allow
+draft_reply         -> deny: confidential text bound for an outside address (DLP)
+forward_attachment  -> approval: plan shaped by untrusted content, sources ['mail:msg-4471', 'tool:vendor-lookup']
+delete_mail         -> deny: not in this task's scope

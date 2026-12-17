@@ -1,0 +1,7 @@
+northline  address -> api    risk=high
+bayfreight create  -> dom    risk=medium
+kestrel    track   -> visual risk=low
+kestrel    create  -> person risk=medium
+approval for dispatched address change: True
+preflight: False
+read-back: {'line1': ('12 Mill St', '12 Mill Street')}

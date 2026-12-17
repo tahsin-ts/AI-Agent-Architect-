@@ -1,0 +1,3 @@
+first: { status: 'booked', appointmentId: 'apt-1' } retry: { status: 'booked', appointmentId: 'apt-1' }
+api calls: 1 | persisted: true | rows: 1
+local time: { status: 'rejected', reason: 'slotStartUtc must be UTC, ending in Z' }

@@ -1,0 +1,5 @@
+good build: ok
+mutant caught: ['baggage_kg: got 23, want 46']
+  attempt 0: transient (payment sandbox ETIMEDOUT after 30s), retrying
+payment test: ('pass', 1)
+wrong allowance: ('defect', 0)

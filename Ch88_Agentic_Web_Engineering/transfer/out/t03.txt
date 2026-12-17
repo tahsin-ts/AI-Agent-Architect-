@@ -1,0 +1,3 @@
+uk     wave 1: 4.3
+us-ca  wave 1: 4.3
+jp     stay on 4.2 (total 1234.57 has more decimals than JPY allows)

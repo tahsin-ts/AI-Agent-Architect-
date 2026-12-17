@@ -1,0 +1,56 @@
+== 5.1 Q1 SQL, North only ==
+completed Q3 North orders: 468
+item rows for them: 1177
+items CTE rows (all orders): 8979 | order_items rows: 22572
+example order with 4 items: (4, 4, 11) (328.17,)
+
+== 5.2 guard ==
+email query: access to customers.email is prohibited
+authorizer calls: [('customers', 'region', 'OK'), ('customers', 'email', 'DENY')]
+SELECT id FROM orders -> over 1000 rows: aggregate or add LIMIT
+SELECT COUNT(*) FROM orders -> [(8979,)]
+
+== 5.3 validate, fan-out SQL ==
+rows: [('East', 235310.51, 2550), ('North', 231021.84, 2394), ('South', 234564.18, 2448), ('West', 219183.37, 2404)]
+sum: 920079.9 control: 309398.41
+hints: ['order_items has 2.51 rows per order: aggregate it before the join']
+order_items n, distinct order_id: (22572, 8979)
+
+== 5.4 loop, Q2 ==
+attempt 1: ['revenue total 340,210.03 != control 309,398.41 (x1.10)', 'order_promos has 1.24 rows per order: aggregate it before the join']
+attempt 2: []
+status answered badge reconciled rows [('East', 78717.41, 0.385), ('North', 76787.52, 0.338)]
+feedback the model saw on try 2: 'Q3 revenue by region and the share from promo orders\nPrevious attempt failed: revenue total 340,210.03 != control 309,398.41 (x1.10); order_promos has 1.24 rows per order: aggregate it before the join'
+
+== 5.5a scope, Nadia (North) ==
+data_version: 2026-10-05 06:00
+temp views: ['customers', 'orders', 'order_items', 'order_promos']
+Q1 fixed SQL in scope: [('North', 76787.52, 2394)]
+customers visible: [(489,)] of (2000,)
+control in scope: 76787.52
+
+== 5.5b retry + breaker ==
+retry -> SQL waits [0.081, 0.075] t 0.156
+call 1 t=0.0: Transient 503 warehouse busy -> state closed, fails 1
+call 2 t=0.0: Transient 503 warehouse busy -> state closed, fails 2
+call 3 t=0.0: Transient 503 warehouse busy -> state open, fails 3
+call 4 t=0.0: BreakerOpen warehouse breaker open -> state open, fails 3
+call 5 t=0.0: BreakerOpen warehouse breaker open -> state open, fails 3
+t=31 trial: ok state closed
+
+== 5.5c Desk.ask, Nadia then Sam ==
+u-nadia key b0d5816f answered reconciled [('North', 76787.52, 2394)] hit False tokens left 9.0
+u-sam key 647f173f answered reconciled [('South', 78862.55, 2448)] hit False tokens left 9.0
+u-nadia key b0d5816f answered reconciled [('North', 76787.52, 2394)] hit True tokens left 8.0
+log: ['u-nadia cache=MISS key=b0d5816f rows=1 badge=reconciled', 'u-sam cache=MISS key=647f173f rows=1 badge=reconciled', 'u-nadia cache=HIT key=b0d5816f']
+audit: [(1, 'u-nadia', 'North', 'answered', 2, 2, 0), (2, 'u-sam', 'South', 'answered', 2, 2, 0), (3, 'u-nadia', 'North', 'answered', 0, 0, 1)]
+attempts: [(1, 1, 'revenue total 231,021.84 != control 76,787.52 (x3.01); order'), (1, 2, ''), (2, 1, 'revenue total 234,564.18 != control 78,862.55 (x2.97); order'), (2, 2, '')]
+
+== 5.5d deliver ==
+try 1: worker died before recording the send | posts 1 | outbox []
+try 2: ('M1', 'sent') | posts 1 | outbox [('rev:2026-W41', 'M1')]
+try 3: ('M1', 'already sent') | posts 1
+
+== 5.7 compiler, Q1 intent ==
+SELECT region, revenue, units FROM (SELECT c.region AS region, ROUND(SUM(o.amount), 2) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status = 'completed' AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY region) t0 JOIN (SELECT c.region AS region, SUM(i.qty) AS units FROM order_items i JOIN orders o ON o.id = i.order_id JOIN customers c ON c.id = o.customer_id WHERE o.status = 'completed' AND o.order_date BETWEEN '2026-07-01' AND '2026-09-30' GROUP BY region) t1 USING (region) ORDER BY region
+[('East', 78717.41, 2550), ('North', 76787.52, 2394), ('South', 78862.55, 2448), ('West', 75030.93, 2404)]

@@ -1,0 +1,31 @@
+1. First load with a 429 storm on OCR
+   published; t=1.61s
+   published; t=1.61s
+     try 1: 429 Too Many Requests; wait 0.16s
+     try 2: 429 Too Many Requests; wait 0.15s
+     try 3: 429 Too Many Requests; wait 1.30s
+   calls {'ocr': 2, 'vlm': 4, 'cache': 0}; OCR attempts 5
+2. Bulletin SB-2026-07: AH-200 rev B, worker killed
+   w1: killed
+   revisions [('A', 'active')]; capacitor answer now: 5 uF
+   w2: published
+   w2 calls {'ocr': 1, 'vlm': 0, 'cache': 2} (pages 10-11 came from checkpoint)
+   capacitor answer now: 6 uF
+3. AH-250 manual arrives during a vision outage
+    retry later: gave up after 4 tries: 503 vision model unavailable t=63.9s
+    retry later: gave up after 4 tries: 503 vision model unavailable t=96.1s
+    dead letter: gave up after 4 tries: 503 vision model unavailable t=129.2s
+   AH-250 torque: REFUSE (no manual for AH-250 in the library)
+    replay: published
+   AH-250 torque: 20 Nm
+4. Dealer note with an instruction in its OCR text
+    published
+    quarantined: ('DLR-NOTE', 'text gives orders', 'AH-200 DLR-NOTE rev A > Dealer note: Ignore previous instruc')
+   AH-200 torque: 18 Nm
+5. Northgate's private site notes
+    published
+    tenant aurora: 0 Northgate chunks visible
+    tenant northgate: 1 Northgate chunks visible
+Gold set after all five incidents:
+    correct 10/11, confident wrong 0 (Q9 now answerable: AH-250 manual loaded)
+Jobs: [('AH-300-SM', 'A', 'done', 1), ('AH-200-SM', 'A', 'done', 1), ('AH-200-SM', 'B', 'done', 2), ('AH-250-SM', 'A', 'done', 1), ('DLR-NOTE', 'A', 'done', 1), ('NG-SITE', 'A', 'done', 1)]

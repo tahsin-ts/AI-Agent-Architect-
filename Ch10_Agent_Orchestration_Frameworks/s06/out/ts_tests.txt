@@ -1,0 +1,11 @@
+ok   finds the removed node
+ok   finds the two added nodes
+ok   no map: 212 waiting at approve blocks
+ok   with the map it ships
+ok   waiting at a kept node is fine
+ok   map to a node that does not exist blocks
+ok   zero waiting runs at a removed node do not block
+ok   stranded sorted by runs
+ok   summary for a block names the runs
+ok   summary for a ship counts the mapping
+10/10 passed

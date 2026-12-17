@@ -1,0 +1,7 @@
+== release 0.9: posted 5 comments: docstring@1(minor), magic-number@4(minor), docstring@7(minor), docstring@10(minor), magic-number@13(minor)
+   real problem posted: False
+== release 1.0: posted 5 comments: retry-not-idempotent@91(blocker), docstring@1(minor), magic-number@4(minor), docstring@7(minor), docstring@10(minor)
+   real problem posted: True
+PR has 40 findings, 17 of them already covered by the linter
+release 0.9: seeded blocker posted in 14/37 PRs; linter-covered comments posted 156
+release 1.0: seeded blocker posted in 37/37 PRs; linter-covered comments posted 0

@@ -1,0 +1,11 @@
+ok   macbook_ratio_and_k
+ok   office_is_one_to_one
+ok   raw_point_misses_on_laptop
+ok   mapped_point_hits_on_laptop
+ok   marks_hit_small_checkbox_on_every_display
+ok   verified_sends_small_targets_to_marks
+ok   incidents_fixed_in_production_only
+ok   ensure_never_toggles_twice
+ok   release_21_breaks_scaled_displays_and_211_fixes
+ok   zoom_hits_small_target_when_error_is_large
+10 passed

@@ -1,0 +1,21 @@
+== the incident, replayed (today's agent)
+   step 1: commit 32 -> BAD
+   step 2: commit 16 -> good
+   step 3: commit 24 -> good
+   step 4: commit 28 -> good
+   step 5: commit 30 -> good
+   step 6: commit 31 -> good
+   blamed commit 32; runner time 84 min
+== the fixed agent on the same history
+   step 1: commit 32 -> good
+   step 2: commit 48 -> BAD
+   step 3: commit 40 -> good
+   step 4: commit 44 -> BAD
+   step 5: commit 42 -> BAD
+   step 6: commit 41 -> BAD
+   blamed commit 41; runner time 16.5 min (incl. end checks and confirmation)
+== 10,000 seeded nights per version
+   today: any failure, 1 run, any runner        right 78.6%, wrong commit 21.4%, runner min 84.0
+   repeats: any failure, 3 runs must all fail   right 99.8%, wrong commit 0.2%, runner min 199.1
+   fix: signature, pinned runner, confirm       right 100.0%, wrong commit 0.0%, runner min 16.5
+worked: flake chance per run on a random runner = 0.5 x 20% + 0.5 x 2% = 11%; two good steps -> right 79.2%; with 3 runs -> 99.73%

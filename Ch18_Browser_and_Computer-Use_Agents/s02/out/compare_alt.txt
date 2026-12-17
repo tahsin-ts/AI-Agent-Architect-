@@ -1,0 +1,6 @@
+20 small targets x 20 seeds per display
+display                          point, mapped                  zoom                 marks
+laptop-1920x1080@1x        70.5% ok,   0 wrong   91.8% ok,   0 wrong  100.0% ok,   0 wrong
+windows-1536x864@1.25x     84.5% ok,   0 wrong   97.5% ok,   0 wrong  100.0% ok,   0 wrong
+macbook-1440x900@2x        86.8% ok,   0 wrong  100.0% ok,   0 wrong  100.0% ok,   0 wrong
+model calls per click: point 1, zoom 2, marks 1 (plus drawing marks needs the element list)

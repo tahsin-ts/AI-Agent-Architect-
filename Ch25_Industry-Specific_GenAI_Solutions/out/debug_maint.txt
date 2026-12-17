@@ -1,0 +1,24 @@
+== Plant 6 edge node, health v1
+d1  sync=ok   health=ok    age=  0h cmms=B edge=B asked=8 wrong=0 held=0 alert=-
+d2  sync=ok   health=ok    age=  0h cmms=B edge=B asked=4 wrong=0 held=0 alert=-
+d3  sync=FAIL health=ok    age= 24h cmms=B edge=B asked=7 wrong=0 held=0 alert=-
+d4  sync=FAIL health=ok    age= 48h cmms=B edge=B asked=6 wrong=0 held=0 alert=-
+d5  sync=FAIL health=ok    age= 72h cmms=D edge=B asked=4 wrong=4 held=0 alert=-
+d6  sync=FAIL health=ok    age= 96h cmms=D edge=B asked=4 wrong=4 held=0 alert=-
+d7  sync=FAIL health=ok    age=120h cmms=D edge=B asked=5 wrong=5 held=0 alert=-
+d8  sync=FAIL health=ok    age=144h cmms=D edge=B asked=9 wrong=9 held=0 alert=-
+d9  sync=FAIL health=ok    age=168h cmms=D edge=B asked=8 wrong=8 held=0 alert=-
+d10 sync=FAIL health=ok    age=192h cmms=D edge=B asked=7 wrong=7 held=0 alert=-
+    total: wrong-revision answers 37, spec values held back 0
+== Plant 6 edge node, health v2
+d1  sync=ok   health=ok    age=  0h cmms=B edge=B asked=8 wrong=0 held=0 alert=-
+d2  sync=ok   health=ok    age=  0h cmms=B edge=B asked=4 wrong=0 held=0 alert=-
+d3  sync=FAIL health=ok    age= 24h cmms=B edge=B asked=7 wrong=0 held=0 alert=-
+d4  sync=FAIL health=stale age= 48h cmms=B edge=B asked=6 wrong=0 held=6 alert=PAGE
+d5  sync=ok   health=ok    age=  0h cmms=D edge=D asked=4 wrong=0 held=0 alert=-
+d6  sync=ok   health=ok    age=  0h cmms=D edge=D asked=4 wrong=0 held=0 alert=-
+d7  sync=ok   health=ok    age=  0h cmms=D edge=D asked=5 wrong=0 held=0 alert=-
+d8  sync=ok   health=ok    age=  0h cmms=D edge=D asked=9 wrong=0 held=0 alert=-
+d9  sync=ok   health=ok    age=  0h cmms=D edge=D asked=8 wrong=0 held=0 alert=-
+d10 sync=ok   health=ok    age=  0h cmms=D edge=D asked=7 wrong=0 held=0 alert=-
+    total: wrong-revision answers 0, spec values held back 6

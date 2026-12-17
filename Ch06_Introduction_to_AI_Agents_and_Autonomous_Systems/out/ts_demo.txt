@@ -1,0 +1,28 @@
+1 booked, with receipt
+  old panel: tick, 2 calls
+  new: fetch 200, done, receipts [create_event E1]
+    "Booked Meeting with Priya on friday at 09:00 (event E1)."
+2 no slot, nothing written
+  old panel: tick, 1 calls
+  new: fetch 200, info, receipts []
+    "Friday is fully booked, so I didn't book it."
+3 job requeued
+  old panel: crash: Cannot read properties of undefined (reading 'map')
+  new: fetch 200, working, receipts []
+    "Still working on it."
+4 503, then booked
+  old panel: crash: Cannot read properties of undefined (reading 'map')
+  new: fetch 503 -> 200, done, receipts [create_event E1]
+    "Booked Meeting with Priya on friday at 09:00 (event E1)."
+5 401 expired login
+  old panel: crash: Cannot read properties of undefined (reading 'map')
+  new: fetch 401, failed, receipts []
+    "Juno returned 401."
+6 calls is a string
+  old panel: crash: body.calls.map is not a function
+  new: fetch 200, failed, receipts []
+    "Juno sent a reply I can't read."
+7 server hangs
+  old panel: spinner forever
+  new: fetch hang -> hang, failed, receipts []
+    "Juno isn't answering. Try again."

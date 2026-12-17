@@ -1,0 +1,10 @@
+scale  notes/s avg  peak/s  LLM calls/s  in flight  tokens/min   $/month  NB cores  fits limits
+   1x          1.4     4.1         0.55       0.46      62,869     2,750    0.0001  yes
+  10x         13.5    40.5         5.47       4.65     628,688    27,500    0.0012  yes
+ 100x        135.0   405.1        54.69      46.48   6,286,875   274,995    0.0122  no: tokens
+sensitivity at 1x ($/month):
+  LLM share 13.5% -> 25% (two new carriers live)       $   5,092  (1.9x)
+  LLM share 13.5% -> 40% (a carrier changes its codes) $   8,148  (3.0x)
+  price doubles                                        $   5,500  (2.0x)
+  prompt cut to 600 tokens (no examples)               $     893  (0.3x)
+at 100x the token limit is passed by 3.1x: ask for a higher tier, cut the prompt, or raise the threshold only for carriers whose notes are cheap to fix

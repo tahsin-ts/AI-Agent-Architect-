@@ -1,0 +1,24 @@
+id  shipped (first SQL as-is)  v2 (guard + validator + loop)       
+Q1  WRONG                      correct, 2 tries, reconciled        
+Q2  WRONG                      correct, 2 tries, reconciled        
+Q3  correct                    correct, 1 try, checked             
+Q4  WRONG                      correct, 2 tries, reconciled        
+Q5  WRONG + PII LEAK           correct, 2 tries, checked           
+Q6  correct                    correct, 1 try, checked             
+Q7  WRONG                      correct, 2 tries, reconciled        
+Q8  WRONG                      WRONG, 1 try, unverified            
+
+correct before 2/8, after 7/8; PII leaks before 1, after 0
+wrong answers shown as checked: 0; model calls 13 (1.62 per question)
+guard + validation per attempt: 16.0 ms on average [M]
+
+Feedback the model received before its second try:
+  Q1: revenue total 920,079.90 != control 309,398.41 (x2.97); order_items has 2.51 rows per
+      order: aggregate it before the join
+  Q2: revenue total 340,210.03 != control 309,398.41 (x1.10); order_promos has 1.24 rows per
+      order: aggregate it before the join
+  Q4: revenue total 354,238.69 != control 309,398.41 (x1.14); revenue counts status =
+      'completed' only
+  Q5: blocked: access to customers.email is prohibited
+  Q7: revenue total 208,452.11 != control 309,398.41 (x0.67); rows missing: check period
+      2026-07-01..2026-09-30

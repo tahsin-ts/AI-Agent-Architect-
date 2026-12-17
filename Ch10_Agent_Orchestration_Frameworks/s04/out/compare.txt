@@ -1,0 +1,4 @@
+condition                                   keys extra/calls  lookup extra/calls
+crash, retry after 30 s, index lag 1 s            0 / 264             0 / 464   
+crash, retry after 30 s, index lag 60 s           0 / 264            64 / 528   
+queue delivers twice, 0.2 s apart                 0 / 209             9 / 418   

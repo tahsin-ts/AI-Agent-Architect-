@@ -1,0 +1,15 @@
+page     bot       result                                        portal side effects
+v1       today     ok: Pickup booked: BF-25564                   BOOKED BF-25564 TW-88412
+v1       grounded  ok: BF-25564                                  BOOKED BF-25564 TW-88412
+v2       today     error: NotFound: #conf                        CANCELLED PK-20417
+v2       grounded  ok: BF-25564                                  BOOKED BF-25564 TW-88412
+v3       today     error: NotInteractable: input                 -
+v3       grounded  ok: BF-25564                                  BOOKED BF-25564 TW-88412
+
+grounded agent on v3, step by step:
+  t= 1500 dismiss  'Accept all'
+  t= 1500 fill     e2 'Pickup date' = 2026-05-16
+  t= 1500 fill     e3 'Number of pallets' = 6
+  t= 1500 fill     e4 'Reference' = TW-88412
+  t= 1500 click    e6 'Book pickup'
+  t= 4000 verified 'Pickup booked: BF-25564'

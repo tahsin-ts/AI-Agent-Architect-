@@ -1,0 +1,18 @@
+test_old_adapter_on_new_base_is_worse_than_none_and_retrain_fixes (__main__.Debug56.test_old_adapter_on_new_base_is_worse_than_none_and_retrain_fixes) ... ok
+test_base_frozen_and_rank_matters (__main__.Q1Lora.test_base_frozen_and_rank_matters) ... ok
+test_gradient_check (__main__.Q1Lora.test_gradient_check) ... ok
+test_param_count (__main__.Q1Lora.test_param_count) ... ok
+test_starts_at_base (__main__.Q1Lora.test_starts_at_base) ... ok
+test_merge_equal_and_unmerge (__main__.Q2Merge.test_merge_equal_and_unmerge) ... ok
+test_quant_levels (__main__.Q2Merge.test_quant_levels) ... ok
+test_requantising_a_qlora_merge_is_worst (__main__.Q2Merge.test_requantising_a_qlora_merge_is_worst) ... ok
+test_cache_and_sizes (__main__.Q3Serve.test_cache_and_sizes) ... ok
+test_mixed_batch_equals_merged (__main__.Q3Serve.test_mixed_batch_equals_merged) ... ok
+test_cross_tenant_alias_rejected (__main__.Q4Registry.test_cross_tenant_alias_rejected) ... ok
+test_gate_and_rollback (__main__.Q4Registry.test_gate_and_rollback) ... ok
+test_needs_retrain_counts_old_base (__main__.Q4Registry.test_needs_retrain_counts_old_base) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.305s
+
+OK

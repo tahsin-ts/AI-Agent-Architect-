@@ -1,0 +1,5 @@
+policy check     0.9 us per tool call
+egress check     0.2 us per host
+look-alike       4.6 us per package name (no match: all 15 names checked)
+scanner         0.97 ms per 300 KB of output
+per run (60 calls, 12 installs, 300 KB): 1.09 ms of checks

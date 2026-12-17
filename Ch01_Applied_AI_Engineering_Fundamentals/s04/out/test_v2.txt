@@ -1,0 +1,21 @@
+test_judge_misses_some_multi_page_totals (__main__.Alt.test_judge_misses_some_multi_page_totals) ... ok
+test_amount_formats (__main__.Q1.test_amount_formats) ... ok
+test_dates_and_bad_month (__main__.Q1.test_dates_and_bad_month) ... ok
+test_dropped_cents_differ (__main__.Q1.test_dropped_cents_differ) ... ok
+test_raw_compare_fails_good_answers (__main__.Q1.test_raw_compare_fails_good_answers) ... ok
+test_vendor_suffix_ignored (__main__.Q1.test_vendor_suffix_ignored) ... ok
+test_every_type_is_reported (__main__.Q2.test_every_type_is_reported) ... ok
+test_order_by_quality (__main__.Q2.test_order_by_quality) ... ok
+test_wilson_is_inside_0_1_and_around_p (__main__.Q2.test_wilson_is_inside_0_1_and_around_p) ... ok
+test_future_date_held (__main__.Q3.test_future_date_held) ... ok
+test_gate_blocks_c (__main__.Q3.test_gate_blocks_c) ... ok
+test_subtotal_as_total_held (__main__.Q3.test_subtotal_as_total_held) ... ok
+test_us_model_out_and_b_chosen (__main__.Q3.test_us_model_out_and_b_chosen) ... ok
+test_sql_gate_matches_python_gate (__main__.Q4.test_sql_gate_matches_python_gate) ... ok
+test_suspect_gold_finds_typos (__main__.Q4.test_suspect_gold_finds_typos) ... ok
+test_typos_are_three (__main__.Q4.test_typos_are_three) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.154s
+
+OK

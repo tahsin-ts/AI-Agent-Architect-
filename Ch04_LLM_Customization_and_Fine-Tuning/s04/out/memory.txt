@@ -1,0 +1,10 @@
+TRAINING MEMORY (weights + gradients + Adam states, GB)
+  full fine-tune, bf16 + fp32 Adam             128
+  LoRA r=16, all 7 projections, bf16 base     16.7   (adapter 41.9M params, 0.52% of the model)
+  QLoRA r=16, 4-bit base                       4.7   (adapter 41.9M params, 0.52% of the model)
+
+STORAGE FOR 40 TENANTS (bf16)
+  40 full copies                         640 GB
+  40 adapters, r=16  attention only     1.09 GB  (27 MB each) + one 16 GB base
+  40 adapters, r=16  all 7              3.36 GB  (84 MB each) + one 16 GB base
+  40 adapters, r=64  all 7             13.42 GB  (336 MB each) + one 16 GB base

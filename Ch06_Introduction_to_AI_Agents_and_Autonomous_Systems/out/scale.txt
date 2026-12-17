@@ -1,0 +1,15 @@
+W = 1.66 + 1.2 x 0.15 = 1.84 s per request
+cost per request = 1.937 m$
+ x  peak/s  in-flight  workers  pods   RPM      TPM     $/day   DB conns
+  1    13.9       25.6       37     1   2,058    380,833      775    0.44
+ 10   138.9      255.6      366     2  20,583  3,808,333    7,749    4.44
+100  1388.9     2555.6     3651    19 205,833 38,083,333   77,491   44.44
+TPM limit reached at 5.3x; RPM limit at 4.9x
+1x, 26 workers: load 98%, P(wait) 89.9%, mean wait 3723 ms
+1x, 30 workers: load 85%, P(wait) 30.2%, mean wait 125 ms
+1x, 37 workers: load 69%, P(wait) 2.2%, mean wait 4 ms
+prompt cache: input 410 -> 143 eff. tokens; 1.937 -> 1.137 m$ (41% less)
+sensitivity: traffic multiple at the first provider limit
+  calls 2.47  peak 2, 3, 5:   7.3x    4.9x    2.9x
+  calls  3.5  peak 2, 3, 5:   5.1x    3.4x    2.1x
+  calls  5.0  peak 2, 3, 5:   3.6x    2.4x    1.4x

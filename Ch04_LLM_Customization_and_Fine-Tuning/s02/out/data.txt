@@ -1,0 +1,9 @@
+logs 2747 rows from 261 customers; golden 300; production 600
+rows whose old-router label is wrong: 504
+auto-messages from API01: 220; vague rows: 421
+customer  old label            true label           text
+C000      refund_status        file_damage_claim    the box KF331821 came broken, i want a refund. m
+C000      refund_status        refund_status        where is my refund for KF490487. my previous box
+C000      change_address       reschedule_delivery  i have been a customer for years. deliver KF4791
+C001      track_shipment       track_shipment       hi, i have been a customer for years. can you tr
+API01     track_shipment       track_shipment       AUTO: consignment KF501917 exception 41, advise

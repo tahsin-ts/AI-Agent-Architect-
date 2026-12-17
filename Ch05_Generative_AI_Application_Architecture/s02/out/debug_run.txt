@@ -1,0 +1,4 @@
+== A. release with 400 in the retry set (Q3 gateway) ==
+nimbus breaker opened 0 times (Nimbus had no outage); Corvid took 60 calls
+other tenants' triage: 100.0% ok, 0 sent to Corvid; t-031 long threads served: 103 of 103
+total cost $5.93

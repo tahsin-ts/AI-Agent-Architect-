@@ -1,0 +1,18 @@
+stored 10 turns; skipped 1 double send; facts: ['timezone', 'last event']
+
+-- budget 90 tokens: {'turns': 10, 'used': 6, 'tokens': 69, 'picked': [0, 1, 6, 7, 8, 9]}
+fact: timezone = Asia/Dhaka
+fact: last event = event E1 Meeting with Priya, friday 09:00
+user: Book 30 min with Priya friday
+assistant: Booked Meeting with Priya on friday at 09:00 (event E1).
+user: What's the weather in Dhaka?
+assistant: Dhaka: 27 C, clear.
+user: Show my open tasks
+assistant: You have 1 open: send the deck.
+
+-- budget 45 tokens: {'turns': 10, 'used': 3, 'tokens': 40, 'picked': [7, 8, 9]}
+fact: timezone = Asia/Dhaka
+fact: last event = event E1 Meeting with Priya, friday 09:00
+assistant: Dhaka: 27 C, clear.
+user: Show my open tasks
+assistant: You have 1 open: send the deck.

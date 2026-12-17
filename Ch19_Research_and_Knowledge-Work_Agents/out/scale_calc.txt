@@ -1,0 +1,14 @@
+ x  briefs/d  pages/d  index docs  exact/day   LSH/day   $/day  top site req/s
+  1        40    3,600     324,000      3.5 h     0.5 s      16       0.01
+ 10       400   36,000   3,240,000    354.5 h     5.0 s     162       0.13
+100     4,000  360,000  32,400,000 35,447.1 h    50.4 s   1,620       1.33
+fetch workers busy at peak, 1x: 0.13; 100x: 13
+sensitivity: $/day at 10x (pages per brief x cache hit)
+  pages 100  hit 20%, 40%, 60%:     144      108       72
+  pages 150  hit 20%, 40%, 60%:     216      162      108
+  pages 300  hit 20%, 40%, 60%:     432      324      216
+sensitivity: exact comparison hours/day at 1x by index age
+  keep   7 days:    0.3 h
+  keep  30 days:    1.2 h
+  keep  90 days:    3.5 h
+  keep 365 days:   14.4 h

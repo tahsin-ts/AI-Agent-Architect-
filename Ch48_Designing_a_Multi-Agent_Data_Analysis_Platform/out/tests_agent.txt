@@ -1,0 +1,13 @@
+PASS  Q1 fixed column equals control
+PASS  guard blocks writes
+PASS  guard blocks PII columns
+PASS  guard caps rows
+PASS  guard stops runaway SQL
+PASS  guard allows one statement
+PASS  fan-out is caught with a hint
+PASS  correct SQL passes
+PASS  missing status filter
+PASS  missing month
+PASS  badges follow the contract
+PASS  withheld after 3 failures
+12/12 passed

@@ -1,0 +1,24 @@
+Q1 · naive Bayes, step by step
+   train: 2400 notes; prior {'OTHER': 385, 'CUSTOMS': 372, 'ADDRESS': 460, 'DAMAGED': 557, 'REFUSED': 288, 'WEATHER': 338} ; vocab 624
+   note: 'carton torn open at hub' gold DAMAGED
+   rules -> None
+   tokens: ['carton', 'torn', 'open', 'at', 'hub', 'carton_torn', 'torn_open', 'open_at', 'at_hub'] ; known: ['carton', 'torn', 'open', 'at', 'hub', 'carton_torn', 'torn_open', 'open_at', 'at_hub']
+   DAMAGED  log score   -41.13  exp(s - top) 1.000000
+   OTHER    log score   -63.25  exp(s - top) 0.000000
+   REFUSED  log score   -63.47  exp(s - top) 0.000000
+   CUSTOMS  log score   -63.76  exp(s - top) 0.000000
+   WEATHER  log score   -63.90  exp(s - top) 0.000000
+   ADDRESS  log score   -65.13  exp(s - top) 0.000000
+   predict -> ('DAMAGED', 0.9999999992340001)
+   rules on 'snow delay, customs hold': None ; on 'customs hold': CUSTOMS
+Q2 · route() on three notes
+   'carton torn open at hub': nb DAMAGED 1.0000; multi False; route -> ('DAMAGED', 'nb'); gold DAMAGED; LLM $ 0.005808
+   'clearance requested and postcode cant locate on arrival': nb ADDRESS 0.9286; multi True; route -> ('CUSTOMS', 'llm'); gold CUSTOMS; LLM $ 0.005832
+   'UTL-ADR ref 7061': nb DAMAGED 0.2321; multi False; route -> ('ADDRESS', 'llm'); gold ADDRESS; LLM $ 0.005805
+Q5b · label() on one unsure C41 note, then the same code with a new ref number
+   note N200000 'UTL-ADR ref 7061' nb ('DAMAGED', 0.23208333333333334) gold ADDRESS
+   raw answer attempt 1: 'ADDRESS'
+   -> llm [('ADDRESS', 'llm', 'llm', 0.2321, 0.005805)] calls 1 t=0.85
+    'UTL-ADR ref 1111' -> llm calls 1 cache {'llm_calls': 1, 'llm': 2, 'cache_hit': 1}
+   again N200000 -> duplicate calls 1
+   bucket tokens left: 9

@@ -1,0 +1,16 @@
+ok   compress_keeps_the_error
+ok   compress_strips_temp_paths
+ok   sandbox_times_out
+ok   sandbox_hides_parent_env
+ok   sandbox_seed_changes_set_order
+ok   guard_blocks_test_edit
+ok   guard_blocks_special_case
+ok   guard_allows_small_literals
+ok   guard_blocks_repeat_and_size
+ok   naive_reports_false_green
+ok   guarded_fixes_t2_t3
+ok   guarded_stops_on_t6
+ok   hidden_grader_catches_exit_zero
+ok   sql_counts_match_rows
+ok   sql_production_has_no_false_green
+15/15 passed

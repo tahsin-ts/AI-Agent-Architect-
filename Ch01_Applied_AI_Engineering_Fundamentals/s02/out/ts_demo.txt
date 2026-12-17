@@ -1,0 +1,6 @@
+C41 sends N-1                      -> 202 queued                     queued 1
+C41 retries N-1                    -> 200 duplicate, already queued  queued 1
+C41 sends N-2                      -> 202 queued                     queued 2
+C41 sends N-3 at once              -> 429 slow down                  queued 2
+replay of N-4 signed 10 min ago    -> 401 stale or missing time      queued 2
+N-5 signed with a guessed key      -> 401 bad signature              queued 2

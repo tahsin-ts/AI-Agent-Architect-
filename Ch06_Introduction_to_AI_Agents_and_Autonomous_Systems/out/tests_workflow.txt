@@ -1,0 +1,9 @@
+Flow       01 classify slots                         ok
+Flow       02 unknown goes to chat                   ok
+Flow       03 book then move                         ok
+Flow       04 move without event asks                ok
+Flow       05 weather down twice                     ok
+Flow       06 email is draft only                    ok
+Flow       07 tool error is reported                 ok
+Flow       08 two part does first only               ok
+8 tests, 8 passed

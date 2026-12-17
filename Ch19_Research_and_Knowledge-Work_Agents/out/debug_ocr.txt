@@ -1,0 +1,9 @@
+-- verifier log, Dec 3 (anchors hashed on raw text) --
+verify citations=1000 hash_fail=188 rate=18.8% entailment_fail=0
+OCR change citations  raw hash fails  normalised fails
+same             812               0                 0
+spacing          107             107                 0
+hyphen            67              67                 0
+quote             11              11                 0
+word               3               3                 3
+the 'word' rows are real changes in meaning: they must fail

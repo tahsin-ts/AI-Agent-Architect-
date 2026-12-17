@@ -1,0 +1,14 @@
+OLD: most documents wins, 21 documents
+  VERIFIED      Fiscal 2025 revenue (USD m): 412 [S01, S08, S09]
+  VERIFIED      Cell capacity (GWh): 8 [S02, S03, S04]
+  VERIFIED      Chief executive: Mara Lind [S01, S02, S03]
+  VERIFIED      Units recalled: 12,000 [S15, S16, S17]
+  UNVERIFIED    Employees: 2,300 [S21]
+
+NEW: verified by origin, 21 documents, 7 origins
+  VERIFIED      Fiscal 2025 revenue (USD m): 412 [S01, S08, S13]; one outlier says 421
+  SUPERSEDED    Cell capacity (GWh): 14 [S01, S08]; 8 was last reported in Sep 2024
+  VERIFIED      Chief executive: Mara Lind [S01, S08, S13]
+  CONTESTED     Units recalled: sources disagree: 1,200 [S20] vs 12,000 [S15]
+  SINGLE-SOURCE Employees: 2,300 [S21], one source only
+

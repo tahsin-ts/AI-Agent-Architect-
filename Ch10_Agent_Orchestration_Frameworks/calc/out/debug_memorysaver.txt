@@ -1,0 +1,8 @@
+pilot: 140 runs, broker wait median 0.8 days, longest 3.8; restarts on days [11.4, 23.9]
+   A. CrewAI crew, state in memory            lost  11 of 140
+   B. LangGraph + MemorySaver (quickstart)    lost  11 of 140
+   B. LangGraph + PostgresSaver               lost   0 of 140
+   log after the day-11 restart (B with MemorySaver):
+     resume cus-008: no checkpoint for thread_id=cus-008 (started day 11.2, waiting 1.0 days)
+     resume cus-022: no checkpoint for thread_id=cus-022 (started day 10.5, waiting 1.0 days)
+     resume cus-040: no checkpoint for thread_id=cus-040 (started day 11.3, waiting 0.7 days)

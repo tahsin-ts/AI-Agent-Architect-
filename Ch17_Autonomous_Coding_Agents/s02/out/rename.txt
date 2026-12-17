@@ -1,0 +1,10 @@
+naive: 7 files changed: shop/api.py, shop/billing/invoice.py, shop/billing/tax.py, shop/checkout.py, shop/inventory.py, shop/reports.py, tests/test_shop.py
+   compiles: yes   tests: 5/6 pass   failing: test_pricing_hook
+   contract: {"compute_total": 1.15, "units": 1}  CHANGED
+   also edited shop/inventory.py, a different function
+symbol-aware: 4 files changed: shop/billing/invoice.py, shop/billing/tax.py, shop/checkout.py, shop/reports.py
+   compiles: yes   tests: 6/6 pass
+   contract: {"calc_total": 1.15, "units": 1}  same
+   left for a person (the name inside a string): shop/api.py:6, shop/config.json:1, tests/test_shop.py:20
+
+diff of the symbol-aware change:

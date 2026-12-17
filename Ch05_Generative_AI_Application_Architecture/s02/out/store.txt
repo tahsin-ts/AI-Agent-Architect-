@@ -1,0 +1,36 @@
+loaded 34,077 rows into gateway_calls
+
+-- per_feature
+       feature        requests          ok_pct          queued        cost_usd
+  support_chat           12000           100.0               0         25.3877
+  trip_planner            7800            71.5               0         11.7417
+  email_triage            9000           100.0               0           1.178
+review_summary            5277            79.6            1077          0.4973
+
+-- fallback_by_5min
+        minute          nimbus          corvid      corvid_pct
+             0            2500               0             0.0
+             5            2499               0             0.0
+            10            2501               0             0.0
+            15               0            2150           100.0
+            20               0            2150           100.0
+            25               0            2150           100.0
+            30            2943              35             1.2
+            35            2984               0             0.0
+            40            3158             209             6.2
+            45            2500               0             0.0
+            50            2500               0             0.0
+            55            2500               0             0.0
+
+-- top_tenants
+        tenant        requests        rejected        cost_usd
+         t-099            3000            2221          1.5585
+         t-009             785               0          1.0232
+         t-037             802               0          0.9979
+
+-- p95_latency
+       feature           p95_s
+  support_chat            6.78
+  trip_planner            6.72
+review_summary            3.13
+  email_triage            3.11

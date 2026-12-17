@@ -1,0 +1,44 @@
+SHARE OF FAILURES FIXED [D]
+  P prompt + schema                    20.0%
+  D fine-tune on the manual, launch    23.1%
+  P + R                                72.5%
+  P + R + S                            80.3%
+  P + D                                37.5%
+
+D GOES STALE: rules unchanged after w weeks = (1 - 40/1800)^w; D's knowledge fix = 30% x that [D]
+  week  0: rules still as trained 100.0%   D fixes  23.1%   P+D  37.5%
+  week  4: rules still as trained  91.4%   D fixes  21.3%   P+D  35.7%
+  week 12: rules still as trained  76.4%   D fixes  18.1%   P+D  32.5%
+  week 26: rules still as trained  55.7%   D fixes  13.8%   P+D  28.2%
+  week 52: rules still as trained  31.1%   D fixes   8.6%   P+D  23.0%
+  retrain every 4 weeks: average knowledge share right = 95.8% of what launch had
+
+ESCALATIONS a month 10,800 [D]; avoidable (x0.55) 5,940 [D]
+  P              escalations avoided a month  1,188
+  D at launch    escalations avoided a month  1,372
+  P + R          escalations avoided a month  4,306
+  P + R + S      escalations avoided a month  4,770
+
+COSTS A MONTH [D]
+  RAG tokens: 180,000 x 3 rules x 700 tokens = 378M tokens -> $378
+  RAG index and pipeline [A] $1,500 -> RAG total $1,878
+  LoRA SFT hosting [A] $600; one training run [A] $400
+  D kept fresh: retrain weekly 52 x $2,000 [A] / 12 = $8,667 a month + $600 hosting
+
+PROMPT BREAK-EVEN: a behaviour adapter could cut the 900-word prompt (1200 tokens) to 300
+  tokens saved: 180,000 x 6 turns x 900 = 972M -> $972 a month vs $600 hosting
+  at   1x conversations: saved $      972 vs hosting $600 -> adapter pays
+  at  10x conversations: saved $    9,720 vs hosting $600 -> adapter pays
+  at 100x conversations: saved $   97,200 vs hosting $600 -> adapter pays
+
+SCALING (P + R) [D]
+    1x:    180,000 conversations, RAG tokens $     378 + index $ 1,500 [A], queries a second at peak    0.8
+   10x:  1,800,000 conversations, RAG tokens $   3,780 + index $ 4,500 [A], queries a second at peak    8.3
+  100x: 18,000,000 conversations, RAG tokens $  37,800 + index $18,000 [A], queries a second at peak   83.3
+
+SENSITIVITY: P + R share fixed, by knowledge share of failures and R's knowledge fix [D]
+  knowledge share ->   50%     70%     85%
+  R fixes 60% of knowledge  57.5%   58.5%   59.2%
+  R fixes 80% of knowledge  67.5%   72.5%   76.2%
+  R fixes 90% of knowledge  72.5%   79.5%   84.8%
+  D at launch if its knowledge fix were 50% (not 30%): 37.1%

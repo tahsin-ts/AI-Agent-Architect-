@@ -1,0 +1,5 @@
+design               correct  target not set   wrong element         stopped  correct %
+today                    814            1428             158               0      33.9%
+mapped                  2155             218              27               0      89.8%
+verified                2163             225              12               0      90.1%
+production              2400               0               0               0     100.0%

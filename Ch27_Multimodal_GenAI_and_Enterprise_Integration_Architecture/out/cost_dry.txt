@@ -1,0 +1,12 @@
+old  decode: 0.02 * 43.47 MB        0.87 s
+old  video: 15 calls, 120 frames   15.60 s
+old  asr: 0.30 + 0.05 * 90          4.80 s
+old  photos: 8 * 0.48               3.84 s
+old  fuse (text LLM)                0.80 s
+old  generate: 4 * 3.4             13.60 s
+old  blob write: 0.03 * 32.6        0.98 s
+old  total (all in a row)          40.49 s
+new  keyframes: 0.40 + 0.08 * 8     1.04 s
+new  asr, longest chunk 30 s        1.80 s
+new  photos: 0.40 + 0.08 * 6        0.88 s
+new  refs 0.05 + 1.80 + fuse 0.8    2.65 s

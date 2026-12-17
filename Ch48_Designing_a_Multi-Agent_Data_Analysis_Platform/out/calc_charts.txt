@@ -1,0 +1,21 @@
+design [D]               draws  first render  defects  shown to users  p50 s   $/chart
+  spec only                  91%        97.0%    1.50%           0.30%   1.10    0.0040
+  code only                  99%        88.0%    6.00%           3.00%   3.60    0.0110
+  router (spec, else code)   99%        96.2%    1.90%           0.54%   1.32    0.0046
+spec only cannot draw 9% of requests: 1,080 charts a day refused [D]
+
+per day at 12,000 charts [D]
+  code only  defects made   720, reach users   360, re-renders  1,440, cost $132.00
+  router     defects made   229, reach users    65, re-renders    457, cost $ 55.56
+
+scaling the router [D]
+   x  charts/day  peak/s  code runs/s  sandbox busy    $/day
+   1      12,000    1.00        0.090          0.32       56
+  10     120,000   10.00        0.900          3.24      556
+ 100   1,200,000  100.00        9.000         32.40    5,556
+
+sensitivity: defects reaching users per day, router [D]
+  spec coverage   code defects 3%   6%   10%
+            80%                65  101   149
+            91%                49   65    87
+            97%                40   46    53

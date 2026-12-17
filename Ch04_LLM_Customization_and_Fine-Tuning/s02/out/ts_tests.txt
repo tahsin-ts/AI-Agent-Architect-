@@ -1,0 +1,11 @@
+ok   good line passes
+ok   bad JSON
+ok   roles out of order
+ok   unknown tool name
+ok   UK phone with spaces is PII
+ok   tracking number is not a phone
+ok   bad tracking format
+ok   over-long line
+ok   duplicate after masking tracking numbers
+ok   rare tool warns, counts per tool
+10/10 passed

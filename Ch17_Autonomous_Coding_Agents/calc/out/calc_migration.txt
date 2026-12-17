@@ -1,0 +1,24 @@
+1. Who changes the call sites
+   codemod   71% = 2,968 sites   codemod reviewed once, then 300 PRs x 10 min = 50 h [D]
+   agent     21% =   878 sites   878 sites x 2 min = 29 h [D]
+   owner      8% =   334 sites   334 sites x 20 min = 111 h [D]
+   total about 191 h of people's time, against 4,180 x 12 min = 836 h by hand [D]
+2. Cost and compute
+   agent model calls: 878 sites x $0.35 = $307 [D]
+   sandbox builds: 300 repos x 2 builds x 25 min = 250 build hours [D]
+3. Waves
+   wave 0, platform team       6 repos, 1 week(s), done by week 1
+   wave 1, low risk           30 repos, 1 week(s), done by week 2
+   wave 2                    120 repos, 2 week(s), done by week 4
+   wave 3, incl. payments    144 repos, 2 week(s), done by week 6
+   all 300 repositories in 6 weeks, inside the 13-week quarter [D]
+4. Scaling: the same campaign at 3x and 10x the repositories [D]
+     x  repos   sites  people h  by hand h  agent $  build h  wall h  owner h/team
+     1    300   4,180       191        836      307      250    12.5           1.9
+     3    900  12,540       572      2,508      922      750    37.5           1.9
+    10  3,000  41,800     1,907      8,360    3,072    2,500   125.0           1.9
+5. Sensitivity: share of call sites the codemod covers (owner share fixed at 8%) [D]
+   codemod 71%, agent 21%: people 191 h, agent $ 307
+   codemod 60%, agent 32%: people 206 h, agent $ 468
+   codemod 45%, agent 47%: people 227 h, agent $ 688
+   codemod 30%, agent 62%: people 248 h, agent $ 907

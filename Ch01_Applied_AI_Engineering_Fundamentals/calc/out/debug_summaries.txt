@@ -1,0 +1,35 @@
+== release 1, five-week pilot, 1,500 summaries [S]
+weekly quality check (50 summaries read by a senior handler):
+  week 1: checked 50, long files  1, missed exclusions 1
+  week 2: checked 50, long files  1, missed exclusions 1
+  week 3: checked 50, long files  1, missed exclusions 1
+  week 4: checked 50, long files  5, missed exclusions 1
+  week 5: checked 50, long files  3, missed exclusions 1
+  checked 250, missed 5 (2.0%): read at the time as 'the model sometimes forgets'
+files over 16,000 tokens: 238 of 1500 (15.9%); share of them closed in their week: 12%
+handler flags in week 5: 'summary says no exclusion applies' on CF-5004, CF-5009, CF-5023
+trace of flagged summaries (id, input tokens, sent to model, schedule in input):
+  CF-5004  file 16,184  sent 16,000  schedule no
+  CF-5009  file 36,265  sent 16,000  schedule no
+  CF-5023  file 20,557  sent 16,000  schedule no
+  CF-5029  file 25,429  sent 16,000  schedule no
+all summaries with an exclusion that matters, by file length:
+     0k-8k tokens:  280 summaries, cut at 16,000:    0, missed exclusion   1 (0.4%)
+    8k-16k tokens:  282 summaries, cut at 16,000:    0, missed exclusion   2 (0.7%)
+   16k-24k tokens:   68 summaries, cut at 16,000:   68, missed exclusion  62 (91.2%)
+      24k+ tokens:   42 summaries, cut at 16,000:   42, missed exclusion  38 (90.5%)
+overall: 103 of 672 missed (15.3%)
+
+== release 2: schedule first, summarised in parts, check drawn by length [S]
+weekly quality check (50 summaries read by a senior handler):
+  week 1: checked 50, long files 15, missed exclusions 0
+  week 2: checked 50, long files 15, missed exclusions 0
+  week 3: checked 50, long files 15, missed exclusions 0
+  week 4: checked 50, long files 15, missed exclusions 0
+  week 5: checked 50, long files 15, missed exclusions 0
+all summaries with an exclusion that matters, by file length:
+     0k-8k tokens:  280 summaries, cut at 16,000:    0, missed exclusion   1 (0.4%)
+    8k-16k tokens:  282 summaries, cut at 16,000:    0, missed exclusion   2 (0.7%)
+   16k-24k tokens:   68 summaries, cut at 16,000:    0, missed exclusion   1 (1.5%)
+      24k+ tokens:   42 summaries, cut at 16,000:    0, missed exclusion   2 (4.8%)
+overall: 6 of 672 missed (0.9%)

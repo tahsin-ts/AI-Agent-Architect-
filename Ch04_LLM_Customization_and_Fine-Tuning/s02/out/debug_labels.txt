@@ -1,0 +1,8 @@
+BUGGY export (dict over newest-first rows)
+   train 1220 rows; labels that differ from the truth 237 (19.4%)
+   gate: 226 reviewed rows, 226 exported with a stale label -> STOP
+   dev (scored on exported labels) 85.8%  golden 67.0%  production 70.7%
+FIXED export (current_label view)
+   train 1220 rows; labels that differ from the truth 11 (0.9%)
+   gate: 226 reviewed rows, 0 exported with a stale label -> pass
+   dev (scored on exported labels) 86.7%  golden 86.0%  production 84.8%

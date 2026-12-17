@@ -1,0 +1,16 @@
+1. Tool call: the planner checks train times for 12 s before token 40; the load balancer closes connections idle for 10 s
+   Q3 hub           tokens  40 of 324, end event: none (connection closed), LB cuts 1
+   Q5 heartbeats    tokens 324 of 324, end event: done, LB cuts 0, heartbeats received 2
+
+2. Reconnect lands on another pod: drop after 60 tokens, come back 0.2 s later on pod B
+   Q3 hub           model calls 2, tokens billed 410, first id from pod B 61, text after reconnect 594 chars
+   Q5 shared store  model calls 1, tokens billed 324, first id from pod B 61, text after reconnect 594 chars
+
+3. The model stops with an error before token 150
+   Q3 hub           150 tokens shown, then nothing: client still waiting after 10 s, no end event
+   Q5 error event   150 tokens, then event 'error' id 151; stored status 'failed'
+
+4. Finished streams are never freed: 200 itineraries (model at 1/100 speed)
+   Q3 hub           streams held in memory 200, tokens held 64,800
+   Q5 expiry        stored events 65,000 -> 0 one hour after the streams ended
+

@@ -1,0 +1,56 @@
+== Q1: one request, a 429 then a cut-off reply
+   messages built: 2
+   call with 2 messages
+   -> raises APIError: HTTP 429
+   call with 2 messages
+   -> text '{"action": "tool", "tool": "create_task", "args'
+   call with 4 messages
+   -> text '{"action": "tool", "tool": "create_task", "args": {"title": "send the deck", "due": "friday"}}'
+   log {'attempt': 0, 'ok': False, 'error': 'HTTP 429'}
+   log {'attempt': 1, 'ok': False, 'tokens_in': 66, 'tokens_out': 11, 'latency': 0.62}
+   log {'attempt': 2, 'ok': True, 'tokens_in': 107, 'tokens_out': 23, 'latency': 0.73}
+   waits [0.5] -> returns {'action': 'tool', 'tool': 'create_task', 'args': {'title': 'send the deck', 'due': 'friday'}}
+== Q2: Book 30 min with Priya friday
+   obs so far 0 -> action {'action': 'tool', 'tool': 'find_free_slot', 'args': {'day': 'friday', 'minutes': 30}}
+   obs so far 1 -> action {'action': 'tool', 'tool': 'create_event', 'args': {'title': 'Meeting with Priya', 'day': 'friday', 'start': '09:00', 'minutes': 30}}
+   obs so far 2 -> action {'action': 'final', 'reply': 'Booked Meeting with Priya on friday at 09:00 (event E1).'}
+   call find_free_slot {'day': 'friday', 'minutes': 30} -> {'day': 'friday', 'start': '09:00'}
+   call create_event {'title': 'Meeting with Priya', 'day': 'friday', 'start': '09:00', 'minutes': 30} -> {'id': 'E1', 'title': 'Meeting with Priya', 'day': 'friday', 'start': '09:00', 'minutes': 30}
+   status done steps 3 reply Booked Meeting with Priya on friday at 09:00 (event E1).
+== Q3: the q3_demo chat, context for the follow-up
+   add 'Add a task to send the deck by' -> True
+   add 'Add a task to send the deck by' -> False
+   add "Added 'send the deck', due thu" -> True
+   add 'Give me a tip for deep work' -> True
+   add 'Block your top task first, bef' -> True
+   add "What's the weather in Dhaka?" -> True
+   add 'Dhaka: 27 C, clear.' -> True
+   add 'Show my open tasks' -> True
+   add 'You have 1 open: send the deck' -> True
+   query words ['00', '16', 'meeting', 'move', 'priya']
+   facts ['fact: timezone = Asia/Dhaka', 'fact: last event = event E1 Meeting with Priya, friday 09:00'] [7, 15]
+   turn 0 user      tok= 8 shared=['priya'] 'Book 30 min with Priya friday'
+   turn 1 assistant tok=14 shared=['00', 'meeting', 'priya'] 'Booked Meeting with Priya on friday at 0'
+   turn 2 user      tok=10 shared=[] 'Add a task to send the deck by thursday'
+   turn 3 assistant tok=12 shared=[] "Added 'send the deck', due thursday (tas"
+   turn 4 user      tok= 7 shared=[] 'Give me a tip for deep work'
+   turn 5 assistant tok=10 shared=[] 'Block your top task first, before email.'
+   turn 6 user      tok= 7 shared=[] "What's the weather in Dhaka?"
+   turn 7 assistant tok= 5 shared=[] 'Dhaka: 27 C, clear.'
+   turn 8 user      tok= 5 shared=[] 'Show my open tasks'
+   turn 9 assistant tok= 8 shared=[] 'You have 1 open: send the deck.'
+   budget 90 {'turns': 10, 'used': 6, 'tokens': 69, 'picked': [0, 1, 6, 7, 8, 9]}
+   budget 45 {'turns': 10, 'used': 3, 'tokens': 40, 'picked': [7, 8, 9]}
+== Q4: store the first q4_demo run
+   result done 3 Booked Meeting with Omar on monday at 09:00 (event E1).
+   log [{'attempt': 0, 'ok': True, 'tokens_in': 112, 'tokens_out': 24, 'latency': 0.74}, {'attempt': 0, 'ok': True, 'tokens_in': 144, 'tokens_out': 33, 'latency': 0.83}, {'attempt': 0, 'ok': True, 'tokens_in': 202, 'tokens_out': 21, 'latency': 0.72}]
+   ids model/prompt/session/run (1, 1) 1 1
+   users 1
+   sessions 1
+   messages 2
+   agent_runs 1
+   tool_calls 2
+   messages [(1, 1, 'user', 7), (2, 2, 'assistant', 14)]
+   run (1, 1, 2, 1, 1, 'done', 3, 3, 458, 78, 2.29)
+   tool_call (1, 1, 'find_free_slot', 1)
+   tool_call (1, 2, 'create_event', 1)

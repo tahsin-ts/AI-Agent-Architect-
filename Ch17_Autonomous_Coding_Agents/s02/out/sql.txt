@@ -1,0 +1,31 @@
+rows: symbol 8, ref 28, lookup 1
+
+Q1: names defined more than once (rename traps)
+  name        defs  files                                 
+  calc_total  2     shop/inventory.py, shop/billing/tax.py
+
+Q2: files and lines to edit for one symbol
+  file                     spots  where_         
+  shop/billing/invoice.py  2      1:import 4:call
+  shop/billing/tax.py      1      3:def          
+  shop/checkout.py         1      6:call         
+  shop/reports.py          2      1:import 4:call
+
+Q3: everything that reaches it, with the path length
+  unit                                        depth
+  shop.billing.invoice.invoice_line           1    
+  shop.checkout.checkout                      1    
+  shop.plugins.pricing_hook                   1    
+  shop.reports.daily                          1    
+  shop.api.order_json                         2    
+  tests.test_shop.TestShop.test_checkout      2    
+  tests.test_shop.TestShop.test_daily         2    
+  tests.test_shop.TestShop.test_invoice       2    
+  tests.test_shop.TestShop.test_pricing_hook  2    
+  tests.test_shop.TestShop.test_units         2    
+  tests.test_shop.TestShop.test_api_contract  3    
+
+Q4: the tests to run after the rename
+  tests  names                                                                                    
+  6      test_invoice, test_checkout, test_units, test_pricing_hook, test_daily, test_api_contract
+

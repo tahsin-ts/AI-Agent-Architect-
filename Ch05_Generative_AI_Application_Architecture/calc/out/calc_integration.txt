@@ -1,0 +1,27 @@
+1. Load and cost at 600 agents [D]
+   enrichment     9,000 calls  $0.0034 each  $ 30.24 a day
+   sidebar       25,200 calls  $0.0040 each  $100.80 a day
+   proposal       1,890 calls  $0.0034 each  $  6.50 a day
+   total model cost $137.54 a day, $4,126 a month
+   sidebar calls 0.58/s average, 2.9/s at peak, 17.5 answers streaming at once
+   legacy API reads 45,900 a day, 5.3/s at peak (limit 20/s)
+   agent time saved 157.5 hours a day = $4,410 against $138 of model cost
+
+2. Three ways in [D]
+   design             contacts used  hours saved/day  value/day  legacy change
+   separate portal              4%           9.0        252  none
+   browser extension           35%          78.8      2,205  none, reads the page
+   console widget              70%         157.5      4,410  one widget slot
+
+3. Scaling [D]
+   x    agents  sidebar/s peak  API reads/s peak  model $/day  over API limit
+   1       600             2.9               5.3          138  no
+   3     1,800             8.8              15.9          413  no
+   10    6,000            29.2              53.1        1,375  yes
+
+4. Sensitivity: agent hours saved a day [D]
+   minutes saved   30% use   60% use   90% use
+             0.5       22.5      45.0      67.5
+             1.0       45.0      90.0     135.0
+             1.5       67.5     135.0     202.5
+             2.0       90.0     180.0     270.0

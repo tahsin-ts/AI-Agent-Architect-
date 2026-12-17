@@ -1,0 +1,18 @@
+Q1Ingest  01 table rows are chunks                ok
+Q1Ingest  02 scanned pages through OCR            ok
+Q1Ingest  03 new revision swaps in whole          ok
+Q1Ingest  04 bad document writes nothing          ok
+Q1Ingest  05 private notes stay private           ok
+Q2Answer  06 gold set 2/11 -> 10/11               ok
+Q2Answer  07 unit filter picks AH-200             ok
+Q2Answer  08 photo and words disagree             ok
+Q2Answer  09 guess refused, figure named          ok
+Q2Answer  10 voice note answered                  ok
+Q3Flow    11 three parts, all cited               ok
+Q3Flow    12 partial answer said plainly          ok
+Q3Flow    13 planner output checked               ok
+Q4SQL     14 one active revision                  ok
+Q4SQL     15 foreign keys enforced                ok
+Q4SQL     16 tenant filter in SQL                 ok
+Q4SQL     17 answers now wrong found              ok
+17 tests, 17 passed

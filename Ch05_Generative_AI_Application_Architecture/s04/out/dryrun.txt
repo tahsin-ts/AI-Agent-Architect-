@@ -1,0 +1,43 @@
+== Q1 plan_stream: first three events ==
+ t=0.000 s  headers sent (100 bytes)
+ t=0.450 s  'id: 1\nevent: token\ndata: "##"\n\n'
+ t=0.468 s  'id: 2\nevent: token\ndata: " "\n\n'
+ t=0.486 s  'id: 3\nevent: token\ndata: "Three"\n\n'
+ t=6.264 s  last token; then 'id: 325\nevent: done\ndata: {"tokens": 324}\n\n'
+
+== Q2 buffering proxy, 16,384-byte block ==
+ token   1 at 0.450 s:    131 bytes in the proxy buffer, forwarded: 0
+ token 100 at 2.232 s:  3,328 bytes in the proxy buffer, forwarded: 0
+ token 200 at 4.032 s:  6,689 bytes in the proxy buffer, forwarded: 0
+ token 324 at 6.264 s: 10,788 bytes in the proxy buffer, forwarded: 0
+ upstream closes at ~6.26 s: 10,831 bytes < 16,384, so the whole stream is sent then
+
+== Q3 drop after token 60, reconnect with Last-Event-ID: 60 ==
+ token 60 sent at 1.512 s (' '); client gone, readers 1 -> 0, reaper sleeps 0.5 s
+ reconnect at 1.712 s: readers 0 -> 1; generation kept going, toks now 71
+ loop sends ids 61..71 at once, first 'river,'
+ reaper wakes at 2.012 s: readers 1 -> keeps the model running
+
+== Q4 queries ==
+ resume(s0002, last=60): 264 rows, first (61, 'token', 'river,'), second (62, 'token', ' ')
+ abandoned(now=86,400): 25 rows, first ('s1797', 'pod-0', 42, 86.8)
+
+== Q5 heartbeat during a 12 s tool call before token 41, heartbeat every 5 s ==
+ token 40 at 1.15 s; quiet timer reset
+ 6.15 s  no rows, quiet 5 s >= 5 -> write ': ping'
+ 11.15 s  no rows, quiet 5 s >= 5 -> write ': ping'
+ 13.17 s  token 41 'morning'; longest silence the LB sees 5.0 s < 10 s idle limit
+
+== 5.6 first four coalesced events ==
+ buggy: [(1, '## Three'), (2, ' days '), (3, 'in Lisbon,'), (4, ' at ')]
+ fixed: [(3, '## Three'), (6, ' days '), (9, 'in Lisbon,'), (12, ' at ')]
+
+== 5.7 polling every 1 s ==
+ poll 1 at 1.0 s: after=  0 ->  31 tokens, next=31
+ poll 2 at 2.0 s: after= 31 ->  56 tokens, next=87
+ poll 3 at 3.0 s: after= 87 ->  55 tokens, next=142
+ poll 4 at 4.0 s: after=142 ->  56 tokens, next=198
+ poll 5 at 5.0 s: after=198 ->  55 tokens, next=253
+ poll 6 at 6.0 s: after=253 ->  56 tokens, next=309
+ poll 7 at 7.0 s: after=309 ->  15 tokens, next=324
+

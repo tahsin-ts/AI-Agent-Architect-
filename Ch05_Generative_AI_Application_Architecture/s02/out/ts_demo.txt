@@ -1,0 +1,7 @@
+t=0 ms  abort timer set for 8000 ms
+t=0 ms  POST /ai/chat  Idempotency-Key=7f3c-support-42  X-Deadline-Ms=8000
+t=2100 ms  <- 503 {"error":"upstream unavailable"}
+t=2100 ms  abort timer set for 5900 ms
+t=2100 ms  POST /ai/chat  Idempotency-Key=7f3c-support-42  X-Deadline-Ms=5900
+t=5800 ms  <- 200 {"text":"Your refund is on its way.","provider":"corvid"}
+t=5800 ms  screen state: {"kind":"answer","text":"Your refund is on its way.","via":"corvid"}

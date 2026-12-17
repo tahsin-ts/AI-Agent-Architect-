@@ -1,0 +1,35 @@
+NIGHT 1  model mock-fin-1, verifier reads periods from a phrase list
+{'published': 600, 'drafts_with_removed': 0, 'removed_sentences': 0, 'check_retries': 247}
+
+NIGHT 2  model switched to mock-fin-2 (same seed), nothing else changed
+{'published': 600, 'drafts_with_removed': 192, 'removed_sentences': 575, 'check_retries': 1953}
+drafts with a removed sentence: 0 -> 192 (32.0% of 600)
+
+LOG  first 8 check failures of night 2
+01:00:02 w4 FIL-0003 s1 retry, no period: Revenue for 3Q26 was $1.05 billion [F1].
+01:00:02 w4 FIL-0003 s1 retry, no period: Revenue for 3Q26 was $1.05 billion [F1].
+01:00:02 w4 FIL-0003 s1 retry, no period: Revenue for 3Q26 was $1.05 billion [F1].
+01:00:03 w3 FIL-0002 s1 retry, no period: Revenue for 3Q26 was $584.4 million [F1].
+01:00:03 w3 FIL-0002 s1 retry, no period: Revenue for 3Q26 was $584.4 million [F1].
+01:00:03 w3 FIL-0002 s1 retry, no period: Revenue for 3Q26 was $584.4 million [F1].
+01:00:08 w1 FIL-0000 s7 retry, period: Year-to-date revenue reached $231.0 million [F1].
+01:00:08 w4 FIL-0003 s4 retry, no period: Operating income for Q3 2026 was $56.7 million [F5].
+
+GROUP  check failures by reason and by sentence
+reason: {'no period': 1637, 'uncited': 121, 'bad reply': 114, 'label': 51, 'period': 30}
+'no period' by sentence: {'s1': 554, 's4': 535, 's6': 548}
+
+CAUSE  the same sentences through both period readers
+  None    Q3_26   Revenue for 3Q26 was $606.0 million [F1].
+  None    Q3_26   Operating income for Q3 2026 was $53.0 million [F5].
+  Q3_26   Q3_26   Third-quarter revenue was $606.0 million [F1].
+  None    Q3_26   Revenue for the three months ended September 30 was $606.0 million [F1].
+  YTD_26  YTD_26  Revenue for the nine months was $1.65 billion [F3].
+
+FIX  night 2 again with periods.parse_period in the verifier
+{'published': 600, 'drafts_with_removed': 1, 'removed_sentences': 1, 'check_retries': 253, 'wrong_numbers_shown': 0}
+
+GATE  replay 50 golden filings before any model switch: removed sentences per 100 drafts
+  mock-fin-1, phrase list:   0.0  -> PASS
+  mock-fin-2, phrase list:  96.0  -> BLOCK the switch
+  mock-fin-2, parser     :   0.0  -> PASS

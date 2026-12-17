@@ -1,0 +1,12 @@
+ok   200 records the decision
+ok   network error then 200 sends the same id twice
+ok   503, 503, 200 waits 1 s then 2 s
+ok   three network errors leave it offline with the id kept
+ok   409 says who decided first
+ok   410 shows the request expired
+ok   403 shows the reason and is not retried
+ok   404 is not found
+ok   400 is not retried
+ok   a double click sends one request
+ok   a retry later with the kept id reuses it
+11/11 passed

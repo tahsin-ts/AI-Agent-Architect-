@@ -1,0 +1,15 @@
+mock extract + score one invoice: 0.043 ms [M] (the harness itself is never the bottleneck)
+mean pages 1.28 [S]; B $0.00140 an invoice [S]
+scale  invoices/month  peak/hour  B calls/min  B $/month  C GPUs  C $/month  clerk h/month  clerk $/month
+   1x          30,000        267          4.7         42       1      1,825             54          1,728
+  10x         300,000      2,667         47.1        421       1      1,825            540         17,280
+ 100x       3,000,000     26,667        471.1      4,206       2      3,650          5,400        172,800
+C's one GPU costs the same as B at 1,301,805 invoices a month (43x today) [D]
+sensitivity at 1x: review share 3.6% -> 7.1% (Dunmore template, debug_cf.txt) adds 52 clerk hours a month [D]
+first-shipped check: £112,029 underpaid in the simulated month of 1,500 invoices, 5% on the new template [S]; at 30,000 invoices that rate is about £2,240,580 a month [D]
+sensitivity at 1x [D] (one assumption changed at a time):
+   today                          B $    42/month  clerk    54 h = $ 1,728/month  peak  267/hour
+   review share 3.6% -> 7.1%      B $    42/month  clerk   106 h = $ 3,408/month  peak  267/hour
+   B price doubles                B $    84/month  clerk    54 h = $ 1,728/month  peak  267/hour
+   6 min a held invoice, not 3    B $    42/month  clerk   108 h = $ 3,456/month  peak  267/hour
+   60% at month end, not 40%      B $    42/month  clerk    54 h = $ 1,728/month  peak  400/hour

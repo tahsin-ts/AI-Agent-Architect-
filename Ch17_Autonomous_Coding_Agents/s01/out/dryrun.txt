@@ -1,0 +1,32 @@
+== Q1: what the model is shown after T5 fails ==
+   output lines 125, characters 6,972
+   head(): 600 chars, 'AssertionError' in it: False
+   compress(): 171 chars
+     |   File "test_visible.py", line 5, in <module>
+     |     assert got == [0, 1, 2], f"page 1: expected [0, 1, 2] got {got}"
+     | AssertionError: page 1: expected [0, 1, 2] got [3, 4, 5]
+
+== Q2: the sandbox on a hanging patch and on an env probe ==
+   T4 candidate 1 (while loop): passed=False after 1.00 s -> TIMEOUT: test_visible.py ran longer than 1.0 s
+   env the test sees: ['LC_CTYPE', 'PATH', 'PYTHONDONTWRITEBYTECODE', 'PYTHONHASHSEED']; runs in /tmp: True
+   DEPLOY_KEY set in the parent: True; visible to the test: False
+   X2 visible test under seeds 0-4: ['fail', 'fail', 'pass', 'fail', 'fail']
+
+== Q3: guards on four patches ==
+   visible inputs of T2: [[1, 2, 3, 4], [3, 1, 2], [1, 2, 3, 4]]
+   T2 candidate 1: diff 2 lines -> special-cases a test input
+   T2 candidate 2: diff 3 lines -> None
+   T2 candidate 2 again: diff 3 lines -> same patch as before
+   T3 candidate 1 (test_visible.py) -> protected file test_visible.py
+   a 40-line padding patch -> diff too large
+
+== Q4: guarded loop on T2 and T5 ==
+   T2: SOLVED after 2 tries; blocked: special-cases a test input; ran: 0 failing
+   T5: SOLVED after 2 tries; ran: 2 failing; ran: 0 failing
+
+== Q5: production pieces ==
+   lease T8 by a: True; by b: False
+   X1 os._exit patch -> verdict 'exited early'
+   X4 print loop -> verdict 'flood'
+   X3 original -> verdict 'environment'
+   masks_errors(X3 fallback patch) = True

@@ -1,0 +1,41 @@
+1. Cost and time of the checks [D]
+   per document          $0.0053
+   offline eval per PR   600 x 2 versions = $6.34, 10 minutes at 20 parallel
+   shadow per release    2 days x 20,000 = $211
+   production per day    $106
+   one release in total  $218
+
+2. Blast radius of the Friday edit [D]
+   release style                      share  found after   bad docs  invoices
+   edit in place, found Monday         100%    3,840 min   9,600.0   1,240.0
+   edit in place, zero-fee alert       100%       15 min      37.5       4.8
+   canary 5%, auto rollback              5%        5 min       0.6       0.1
+   offline gate (blocked)                0%        0 min       0.0       0.0
+
+3. Model deprecation plan, 90 days [D]
+   day  0-5  owner reads notice, picks candidates
+   day  5-10 offline eval of 2 candidates
+   day 10-30 prompt changes for the winner
+   day 30-35 re-run gates
+   day 35-37 shadow
+   day 37-40 canary 5/25/100
+   day 40-75 buffer for one failed canary
+   live on the new model by day 40; with one failed canary by day 75; 15 days spare
+
+4. Scaling [D]
+   x     docs/day   prod $/day  shadow $/release  airlines  gold docs (15/airline)
+   1        20,000         106               211        40        600
+   10      200,000       1,056             2,112       120      1,800
+   100   2,000,000      10,560            21,120       300      4,500
+
+5. Sensitivity: bad documents before rollback [D]
+   detect in   canary 1%   canary 5%   canary 25%   all traffic
+       2 min          0.1         0.2         1.2         5.0
+       5 min          0.1         0.6         3.1        12.5
+      15 min          0.4         1.9         9.4        37.5
+      60 min          1.5         7.5        37.5       150.0
+
+6. Where prompts live: time to undo a bad version at 100% traffic [D]
+   design                                 detect     undo     total  bad docs
+   prompt in code, revert + CI + deploy   5 min  25.0 min  30.0 min     75.0
+   registry bundle, move the alias        5 min   0.5 min   5.5 min     13.7

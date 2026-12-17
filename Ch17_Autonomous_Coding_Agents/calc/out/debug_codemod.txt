@@ -1,0 +1,23 @@
+== release 1.0
+   khttp.get(url, timeout=5)                    -> khttp.get(url, timeout=5 * 1000, retries=3)
+                                                   timeout before 5.0, after 5.0  same
+   khttp.get(url, timeout=2.5)                  -> khttp.get(url, timeout=2.5 * 1000, retries=3)
+                                                   timeout before 2.5, after 2.5  same
+   khttp.post(url, data=d, timeout=(3, 30))     -> khttp.post(url, data=d, timeout=(3, 30) * 1000, retries=3)
+                                                   timeout before (3.0, 30.0), after TypeError: v2 wants 2 numbers, got 2000  CHANGED
+   khttp.get(url, timeout=cfg.timeout)          -> khttp.get(url, timeout=cfg.timeout, retries=3)
+                                                   timeout before from config (agent lane), after from config (agent lane)  same
+   khttp.get(url)                               -> khttp.get(url, retries=3)
+   s = khttp.Session()                          -> s = khttp.Client()
+== release 1.1
+   khttp.get(url, timeout=5)                    -> khttp.get(url, timeout=5 * 1000, retries=3)
+                                                   timeout before 5.0, after 5.0  same
+   khttp.get(url, timeout=2.5)                  -> khttp.get(url, timeout=2.5 * 1000, retries=3)
+                                                   timeout before 2.5, after 2.5  same
+   khttp.post(url, data=d, timeout=(3, 30))     -> khttp.post(url, data=d, timeout=(3 * 1000, 30 * 1000), retries=3)
+                                                   timeout before (3.0, 30.0), after (3.0, 30.0)  same
+   khttp.get(url, timeout=cfg.timeout)          -> khttp.get(url, timeout=cfg.timeout, retries=3)
+                                                   timeout before from config (agent lane), after from config (agent lane)  same
+   khttp.get(url)                               -> khttp.get(url, retries=3)
+   s = khttp.Session()                          -> s = khttp.Client()
+sites whose effective timeout changed: release 1.0 1, release 1.1 0

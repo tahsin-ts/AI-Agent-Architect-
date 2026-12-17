@@ -1,0 +1,4 @@
+today       {'booked_ok': 218, 'booked_unconfirmed': 358, 'double_booked': 18, 'failed': 163, 'wrong_action': 143}
+healing     {'booked_ok': 255, 'booked_unconfirmed': 444, 'double_booked': 18, 'failed': 143, 'stopped': 20, 'wrong_action': 20}
+grounded    {'booked_ok': 709, 'booked_unconfirmed': 43, 'double_booked': 18, 'failed': 48, 'stopped': 82}
+production  {'booked_ok': 860, 'stopped': 40}

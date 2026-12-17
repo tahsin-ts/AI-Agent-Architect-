@@ -1,0 +1,36 @@
+1. Load a month [D]
+   A2A warranty review tasks      2,700
+   MCP warranty status calls     10,800
+   MCP stock lookups              5,400  (3 warehouses each)
+   MCP calls a second at peak      0.05  (10 h days, 5x peak)
+   added latency, in process           0 ms [A]
+   added latency, MCP tool call       35 ms [A]
+   added latency, A2A task create     60 ms [A]
+
+2. Links and weeks over the roadmap [D]
+   option               links at 3 links at 6 first release year total
+   A. rewrite                    0          0            26         56
+   B. direct calls               3         15             6         18
+   C. MCP + A2A                  3          6             9         12
+   after agent 3: B   6 weeks, C   9 weeks
+   after agent 4: B   9 weeks, C  10 weeks
+   after agent 5: B  13 weeks, C  11 weeks
+   after agent 6: B  18 weeks, C  12 weeks
+
+3. Scaling the number of agents [D]
+   agents    B links  C adapters  B weeks to add one  C weeks to add one
+   3               3           3                   2                   1
+   6              15           6                   5                   1
+   12             66          12                  11                   1
+   24            276          24                  23                   1
+
+4. Sensitivity: year total in weeks [D]
+   weeks per link      B    C
+   0.5                12   12
+   1                  18   12
+   2                  30   12
+   new agents          B    C
+   0                   6    9
+   1                   9   10
+   2                  13   11
+   3                  18   12

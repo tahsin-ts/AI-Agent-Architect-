@@ -1,0 +1,17 @@
+ok   page_model_names_the_cancel_button
+ok   page_model_hides_covered_form_until_it_appears
+ok   password_values_are_masked
+ok   today_cancels_on_v2
+ok   grounded_books_on_all_three_versions
+ok   grounded_refuses_destructive_click
+ok   grounded_stops_when_button_renamed
+ok   wait_for_waits_only_as_long_as_needed
+ok   production_finds_slow_booking_after_reload
+ok   production_accepts_reformatted_date
+ok   production_waits_for_loading_dialog
+ok   production_stops_at_sign_in_at_once
+ok   production_does_not_book_twice
+ok   stale_toast_bug_reproduces
+ok   fresh_confirmation_fixes_it
+ok   healing_works_on_v2_but_cancels_on_v4
+16 passed

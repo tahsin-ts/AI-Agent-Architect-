@@ -1,0 +1,12 @@
+400 citations, re-chunked 120 -> 90 words [S]:
+  same chunk id still holds the sentence: 15/400 (3.8%)
+  anchor resolves to the same span:       400/400 (100.0%)
+quotes over 25 words: 224; blind cut drops a qualifier in 20 (8.9%); safe cut: 0
+verifier time per answer [D]: 12 checks / 12 parallel x 0.6 s = 0.6 s
+    1x:    72,000 citations a day,    8.6 MB of anchors a day,    1.5 checks in flight at peak 3x [D]
+   10x:   720,000 citations a day,   86.4 MB of anchors a day,   15.0 checks in flight at peak 3x [D]
+  100x: 7,200,000 citations a day,  864.0 MB of anchors a day,  150.0 checks in flight at peak 3x [D]
+sensitivity: bad citations shown [D] = failure rate x (1 - verifier catch rate)
+  failures before verifier 29%: catch 90%, 95%, 99%:  2.90%   1.45%   0.29%
+  failures before verifier 10%: catch 90%, 95%, 99%:  1.00%   0.50%   0.10%
+  failures before verifier 3%: catch 90%, 95%, 99%:  0.30%   0.15%   0.03%

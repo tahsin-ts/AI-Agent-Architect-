@@ -1,0 +1,6 @@
+display                  ratio      today: raw point         point, mapped                 marks              verified
+office-1280x800@1x        1.00     103/104,  0 wrong     103/104,  0 wrong     104/104,  0 wrong     104/104,  0 wrong
+laptop-1920x1080@1x       1.50       0/104,  5 wrong      92/104,  0 wrong     104/104,  0 wrong     104/104,  0 wrong
+windows-1536x864@1.25x    1.50       2/104,  5 wrong     101/104,  0 wrong     104/104,  0 wrong     104/104,  0 wrong
+macbook-1440x900@2x       2.25      12/104, 18 wrong     103/104,  0 wrong     104/104,  0 wrong     104/104,  0 wrong
+ok/104 = target clicked; wrong = another element toggled

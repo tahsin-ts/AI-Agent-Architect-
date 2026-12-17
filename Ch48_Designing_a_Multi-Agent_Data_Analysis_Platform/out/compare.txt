@@ -1,0 +1,14 @@
+id  text-to-SQL loop          compiler only         router: compiler, then loop   
+Q1  ok reconciled             ok reconciled         ok reconciled                 
+Q2  ok reconciled             -- not covered        ok reconciled (via loop)      
+Q3  ok checked                ok reconciled         ok reconciled                 
+Q4  ok reconciled             ok reconciled         ok reconciled                 
+Q5  ok checked                -- not covered        ok checked (via loop)         
+Q6  ok checked                ok reconciled         ok reconciled                 
+Q7  ok reconciled             ok reconciled         ok reconciled                 
+Q8  WRONG unverified          ok reconciled         ok reconciled                 
+
+design       correct  no answer  model calls  SQL runs  ms per q [M]
+loop             7/8          0           13        13          30.0
+compiler         6/8          2            8         6           5.2
+router           8/8          0           12        10          28.3

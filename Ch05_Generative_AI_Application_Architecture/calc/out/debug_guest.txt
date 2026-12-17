@@ -1,0 +1,17 @@
+== release 1.4
+guest conversations 8,803; logged in mid-conversation 1,553
+conversations that lost the trip 1,553; turns answered without it 1,553
+  10:40:00 conv=c58 turn=1 user=guest-00058 state=none
+  10:40:30 conv=c58 login guest-00058 -> u-00058
+  10:41:01 conv=c58 turn=2 user=u-00058 state=none
+  10:42:02 conv=c58 turn=3 user=u-00058 state=found dest=?
+
+== release 1.5
+guest conversations 8,803; logged in mid-conversation 1,553
+conversations that lost the trip 0; turns answered without it 0
+  10:40:00 conv=c58 turn=1 user=guest-00058 state=none
+  10:40:30 conv=c58 login guest-00058 -> u-00058
+  10:41:01 conv=c58 turn=2 user=u-00058 state=found dest=Lisbon
+  10:42:02 conv=c58 turn=3 user=u-00058 state=found dest=Lisbon
+
+cross-user reads refused by release 1.5: 1000 of 1000

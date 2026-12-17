@@ -1,0 +1,13 @@
+per question: 1600 in + 120 out = $0.0066 [D]
+ x  peak/s  in-flight  workers   $/day     TPM
+  1    0.87        2.1        3      165    89,583
+ 10    8.68       20.8       30    1,650   895,833
+100   86.81      208.3      298   16,500 8,958,333
+library: 600 manuals x 150 pages = 90,000 pages [D]; x 12 = 1,080,000 chunks [D]
+vectors: 1,080,000 x 1536 x 4 B = 6.6 GB [D]; with int8 1.7 GB [D]
+first load: OCR $20 + captions $216 + embeddings $3 = $239 [D]
+bulletins a month (3% of pages, cache by hash): $7 [D]; without the cache (re-run whole manuals, say 1 in 5 manuals touched): $48 [D]
+sensitivity: $ a day at 1x by chunks shown and answer length
+  k=2  out 60, 120, 300: $   120  $   142  $   210
+  k=4  out 60, 120, 300: $   142  $   165  $   233
+  k=8  out 60, 120, 300: $   188  $   210  $   278

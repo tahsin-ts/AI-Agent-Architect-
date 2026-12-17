@@ -1,0 +1,27 @@
+W = 10.4 s per draft (tool loop), 1.5 s (structured)
+design      x  filings  drafts/s  in-flight workers     RPM       TPM   $/night  DB writes/s
+tool loop    1      600      0.06        0.6       1      30    19,430        13        0.6
+tool loop   10    6,000      0.56        5.8       9     295   194,300       128        5.6
+tool loop  100   60,000      5.56       57.8      83   2,953 1,943,000     1,278       55.6 over RPM over TPM
+structured   1      600      0.06        0.1       1       4     4,527         4        0.6
+structured  10    6,000      0.56        0.8       2      43    45,267        38        5.6
+structured 100   60,000      5.56        8.3      12     433   452,667       377       55.6
+tool loop hits RPM at 67.7x and TPM at 51.5x
+structured hits RPM at 461.5x and TPM at 220.9x
+one worker, tool loop: 346 drafts per hour; 600 drafts take 1.73 worker-hours
+
+sensitivity at 10x (6,000 filings), fleet planned for 9 workers
+model s/call   fault rate   calls/draft  s/draft  workers needed  hours with 9   in window
+          1.0           6%          8.7      9.6               8           1.8   yes
+          1.0          15%          9.7     12.1              10           2.2   yes
+          1.0          30%         11.4     16.2              13           3.0   yes
+          2.0           6%          8.7     18.3              15           3.4   NO
+          2.0          15%          9.7     21.8              18           4.0   NO
+          2.0          30%         11.4     27.5              22           5.1   NO
+          4.0           6%          8.7     35.6              29           6.6   NO
+          4.0          15%          9.7     41.1              33           7.6   NO
+          4.0          30%         11.4     50.2              40           9.3   NO
+
+restatement: 120 filings get version 2 at 04:00, drafts due 05:00
+  4 workers: 5.2 min for 120 new drafts
+  9 workers: 2.3 min for 120 new drafts

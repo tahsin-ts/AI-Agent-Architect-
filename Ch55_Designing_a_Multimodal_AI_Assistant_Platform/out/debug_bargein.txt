@@ -1,0 +1,20 @@
+== rollout week: reference taken before the jitter buffer
+  call-1003 carrier C (VoIP) speakerphone=yes ref_offset=140ms
+  call-1003 agent playing: 'The factory charge for the AH-200 is 3.8 kilograms of'
+  call-1003 vad: speech 0.42 s during playback -> barge-in, playback stopped at 1.1 s
+  call-1003 asr heard: 'factory charge for the AH-200 is'
+  call-1003 agent: 'Sorry, go ahead.'  caller: 'I didn't say anything.'
+  call-1009 carrier C (VoIP) speakerphone=yes ref_offset=140ms
+  call-1009 agent playing: 'The factory charge for the AH-200 is 3.8 kilograms of'
+  call-1009 vad: speech 0.42 s during playback -> barge-in, playback stopped at 1.1 s
+  call-1009 asr heard: 'factory charge for the AH-200 is'
+  call-1009 agent: 'Sorry, go ahead.'  caller: 'I didn't say anything.'
+  carrier A          659 calls  false stops on   0 (0.0%)
+  carrier B          650 calls  false stops on   0 (0.0%)
+  carrier C (VoIP)   691 calls  false stops on 173 (25.0%)
+  all              2000 calls  false stops on 173 (8.6%)
+== fix: reference taken after the jitter buffer, plus a self-echo check
+  carrier A          659 calls  false stops on   0 (0.0%)
+  carrier B          650 calls  false stops on   0 (0.0%)
+  carrier C (VoIP)   691 calls  false stops on   0 (0.0%)
+  all              2000 calls  false stops on   0 (0.0%)

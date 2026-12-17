@@ -1,0 +1,40 @@
+== 1. Cost per translation and three-year cost of ownership [D]
+  A large API          per translation $0.00725; a month $134,500; one-off $0; 3 years $4,842,000; quality 96%
+  B mid API            per translation $0.00105; a month $22,900; one-off $0; 3 years $824,400; quality 92%
+  C open 8B self-host  per translation $0.00000; a month $21,500; one-off $60,000; 3 years $834,000; quality 84%
+  D fine-tuned 8B      per translation $0.00000; a month $23,500; one-off $80,000; 3 years $926,000; quality 94%
+  switching A -> B saves $111,600 a month, $4,017,600 over 3 years
+
+== 2. Break-even between B and D (people in, one-off out) [D]
+  B = $4,000 + $18,900 x v;  D = $18,000 + $5,500 x v  ->  v = 14,000 / 13,400 = 1.04
+  at 1.00x: B $22,900, D $23,500 a month
+  at 1.55x: B $33,295, D $26,525 a month
+  at 3.00x: B $60,700, D $34,500 a month
+  at 1.55x D's one-off $80,000 pays back in 11.8 months
+
+== 3. Can 600 ratings tell the options apart? Wilson 95% intervals [D]
+  A large API          576/600 = 96%  (94.1% - 97.3%)
+  B mid API            552/600 = 92%  (89.6% - 93.9%)
+  C open 8B self-host  504/600 = 84%  (80.9% - 86.7%)
+  D fine-tuned 8B      564/600 = 94%  (91.8% - 95.6%)
+  ratings per option to tell 92% from 94% (95% confidence, 80% power): 2,549
+  paired design: rate the same 600 source texts under both; count where they disagree
+
+== 4. GPUs for the self-hosted model [D]
+  output tokens a month 5.4 B; average 2,083 tokens/s; peak 3x 6,250/s
+  one GPU serves about 2,500 tokens/s batched [A] -> 3 GPUs at 1x
+
+== 5. Scaling: 1x, 1.55x (14 languages), 10x [D]
+                                          1x       1.55x         10x
+  translations a month            18,000,000  27,900,000 180,000,000
+  A large API $ a month              134,500     206,275   1,309,000
+  B mid API $ a month                 22,900      33,295     193,000
+  D fine-tuned $ a month              23,500      26,525      73,000
+  D GPUs                                   3           4          25
+  B requests a second, peak 3x            21          32         208
+
+== 6. Sensitivity: cheaper option a month, B's price x volume [D]
+  B price                           1x                   1.55x                      3x
+  x0.5          B (B $13.4k, D $23.5k)  B (B $18.6k, D $26.5k)  B (B $32.4k, D $34.5k)
+  x1.0          B (B $22.9k, D $23.5k)  D (B $33.3k, D $26.5k)  D (B $60.7k, D $34.5k)
+  x2.0          D (B $41.8k, D $23.5k)  D (B $62.6k, D $26.5k) D (B $117.4k, D $34.5k)

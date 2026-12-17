@@ -1,0 +1,4 @@
+200 repositories, 11.0 files each on average, 129 s
+  naive      CI red, PR wasted 32, correct 83, shipped a break 85
+  scoped     CI red, PR wasted 107, correct 93
+  production correct 189, refused, asked a person 11

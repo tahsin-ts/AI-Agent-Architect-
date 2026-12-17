@@ -1,0 +1,9 @@
+package     files    lines   defs    refs  build ms  us/line
+json            5    1,338     17      43        14     10.7
+email          29   10,513    302     993       168     15.9
+http            5    5,925     81     308       112     18.9
+asyncio        33   14,869    179     366       217     14.6
+all four            32,645                      511     15.7
+re-parse one changed file (email/_header_value_parser.py, 3,164 lines): 12.7 ms
+reaches() for the most-used symbol (email.errors.HeaderParseError, 87 refs): 56 units in 0.23 ms
+Python 3.13.18, one core

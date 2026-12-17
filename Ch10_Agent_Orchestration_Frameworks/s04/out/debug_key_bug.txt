@@ -1,0 +1,13 @@
+issue_po thread=req-2005 rev=0 vendor=Contoso key=req-2005:po -> PO-1005 (ERP vendor Contoso, open)
+confirm  thread=req-2005 PO-1005 cancelled by Contoso
+issue_po thread=req-2005 rev=1 vendor=Fabrikam key=req-2005:po -> PO-1005 (ERP vendor Contoso, cancelled)
+notify   thread=req-2005 to=Fabrikam po=PO-1005
+issue_po thread=req-2006 rev=0 vendor=Northwind key=req-2006:po -> PO-1006 (ERP vendor Northwind, open)
+confirm  thread=req-2006 PO-1006 cancelled by Northwind
+issue_po thread=req-2006 rev=1 vendor=Contoso key=req-2006:po -> PO-1006 (ERP vendor Northwind, cancelled)
+notify   thread=req-2006 to=Contoso po=PO-1006
+...
+bug: orders 60, vendor cancelled 5, POs in ERP 60, open 55, mailed POs that are wrong 5
+   PO-1005 mailed to Fabrikam, ERP says Contoso, cancelled
+   PO-1006 mailed to Contoso, ERP says Northwind, cancelled
+   PO-1021 mailed to Contoso, ERP says Northwind, cancelled

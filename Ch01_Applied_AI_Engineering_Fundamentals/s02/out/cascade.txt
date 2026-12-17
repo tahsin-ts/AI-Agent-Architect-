@@ -1,0 +1,14 @@
+cascade on the 800 held-out notes, by confidence threshold:
+  threshold 0.80       acc  97.8%  LLM share  11.2%  $   2,294/month
+  threshold 0.90       acc  97.9%  LLM share  12.1%  $   2,472/month
+  threshold 0.95       acc  97.9%  LLM share  12.9%  $   2,624/month
+  threshold 0.99       acc  97.9%  LLM share  15.4%  $   3,132/month
+545 of 800 test notes repeat a training note word for word; on the other 255:
+  cascade 0.95         acc  93.3%  LLM share  40.4%  $   8,232/month
+  all notes to LLM     acc  91.4%  LLM share 100.0%  $  20,356/month
+two-cause notes (n=84): NB 76.2%, LLM 81.0%
+new carrier C41, 300 notes in status codes:
+  naive Bayes alone    acc  17.0%  LLM share   0.0%  $       0/month
+  cascade 0.95         acc  94.3%  LLM share  91.0%  $  18,483/month
+month mix, cascade     acc  97.2%  LLM share  20.3%  $   4,140/month
+month mix, all LLM     acc  94.8%  LLM share 100.0%  $  20,341/month

@@ -1,0 +1,4 @@
+design     issued  held  over budget  extra asks  extra model  p95 wait h  release 1 kept h
+pin           212     0           36           0            0          96               109
+migrate       178    34            0           0            0          96                 0
+restart       178    34            0         178          212         111                 0

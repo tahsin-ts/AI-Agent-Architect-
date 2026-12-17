@@ -1,0 +1,14 @@
+                                 today       10x      100x
+changes a day                       33       333     3,333
+model calls a day                   48       476     4,762
+model $ a day, scoped            $0.60     $6.00    $60.00
+model $ a day, full config       $0.89     $8.86    $88.57
+gate CPU s a day                   0.2       1.9      19.0
+pushes in flight, peak             0.2       1.7      16.7
+reviewer h a day, MEDIUM           0.7       7.1      71.1
+CAB h a day, HIGH                  0.9       8.9      88.9
+
+Sensitivity at 10x: share of HIGH-risk changes
+  HIGH   4%: CAB   4.4 h a day ( 0.7 people at 6 h)
+  HIGH   8%: CAB   8.9 h a day ( 1.5 people at 6 h)
+  HIGH  16%: CAB  17.8 h a day ( 3.0 people at 6 h)

@@ -1,0 +1,18 @@
+1. One week at today's volume [S] (4-week average from sim_issue2pr.py)
+   today    PRs 149, reviewer 62.0 h = 1.55 engineer-weeks, model $620
+   redesign PRs 54, reviewer 13.5 h = 0.34 engineer-weeks, model $245
+   model $ = triage 200 x 0.05 + plan 74 x 0.60 + loop 68 x 2.50 + review 54 x 0.40 = $245
+   sandbox 48.8 h + full CI 32.8 h a week; overnight slots needed 2.0
+
+2. Scaling [D]
+     x  issues    PRs   kept  reviewer h   model $  sandbox h    CI h  slots
+     1     200     54     40        13.5       245       48.8    32.8    2.0
+     3     600    162    122        40.5       736      146.5    98.3    6.1
+    10    2000    540    405       135.0      2454      488.3   327.6   20.4
+   today's agent at 10x: reviewer 620 h a week = 15.5 engineer-weeks
+
+3. Sensitivity: reviewer minutes per agent PR [D]
+   10 min per PR: reviewer 9.0 h a week, 13 min per kept change
+   15 min per PR: reviewer 13.5 h a week, 20 min per kept change
+   25 min per PR: reviewer 22.5 h a week, 33 min per kept change
+   40 min per PR: reviewer 36.0 h a week, 53 min per kept change

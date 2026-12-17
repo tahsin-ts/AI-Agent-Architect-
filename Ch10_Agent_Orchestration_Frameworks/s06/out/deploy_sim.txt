@@ -1,0 +1,5 @@
+212 paused runs of purchase_order@1; managers answer yes
+naive    errors 212  issued   0  over budget issued   0  held   0  manager asks 212
+         first error: KeyError('approve')
+pin      errors   0  issued 212  over budget issued  36  held   0  manager asks 212
+migrate  errors   0  issued 178  over budget issued   0  held  34  manager asks 212

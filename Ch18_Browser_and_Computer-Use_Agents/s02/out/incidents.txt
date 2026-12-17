@@ -1,0 +1,7 @@
+incident                                  click      how                 selected  other rows toggled
+I1 app redraws 300 ms late                verified   missed, then mark   False     -
+I1 app redraws 300 ms late                production point               True      -
+I2 window moves 40 pt while model thinks  verified   point, verified     False     -
+I2 window moves 40 pt while model thinks  production point               True      -
+I3 row already selected                   verified   point, verified     False     -
+I3 row already selected                   production already             True      -

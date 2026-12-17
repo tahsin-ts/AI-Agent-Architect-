@@ -1,0 +1,17 @@
+ change_type | scope |  n  | fails | fail_pct | pct_of_fails | outages
+-------------+-------+-----+-------+----------+--------------+---------
+ vlan_add    | out   |  53 |    18 |     34.0 |         13.5 |       6
+ qos_edit    | out   |  33 |     8 |     24.2 |          6.0 |       0
+ route_add   | out   |  31 |     7 |     22.6 |          5.3 |       1
+ acl_edit    | out   |  60 |    10 |     16.7 |          7.5 |       3
+ port_edit   | out   |  61 |     6 |      9.8 |          4.5 |       2
+ acl_edit    | in    | 837 |    43 |      5.1 |         32.3 |       9
+ route_add   | in    | 278 |     8 |      2.9 |          6.0 |       3
+ vlan_add    | in    | 538 |    14 |      2.6 |         10.5 |       5
+ qos_edit    | in    | 400 |     9 |      2.3 |          6.8 |       2
+ port_edit   | in    | 709 |    10 |      1.4 |          7.5 |       4
+
+ scope |  n   | pct_of_changes | fails | fail_pct | outages
+-------+------+----------------+-------+----------+---------
+ in    | 2762 |           92.1 |    84 |      3.0 |      23
+ out   |  238 |            7.9 |    49 |     20.6 |      12

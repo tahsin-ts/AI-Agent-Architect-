@@ -1,0 +1,37 @@
+== Q1: release 2, new request, team 4 has $20,000 left ==
+   save 1 purchase_order@2 next=price running {"team": 4, "qty": 2, "item": "server"}
+   save 2 purchase_order@2 next=budget_check running {"team": 4, "qty": 2, "item": "server", "vendor": "Fabrikam", "amount_cents": 1580000}
+   save 3 purchase_order@2 next=manager_approval running {"team": 4, "qty": 2, "item": "server", "vendor": "Fabrikam", "amount_cents": 1580000, "in_budget": true}
+   save 3 purchase_order@2 next=manager_approval interrupted {"team": 4, "qty": 2, "item": "server", "vendor": "Fabrikam", "amount_cents": 1580000, "in_budget": true}
+   -> interrupted
+   save 4 purchase_order@2 next=issue_po running {"team": 4, "qty": 2, "item": "server", "vendor": "Fabrikam", "amount_cents": 1580000, "in_budget": true, "approved": true, "by": "j.okafor"}
+   save 5 purchase_order@2 next=notify running {"team": 4, "qty": 2, "item": "server", "vendor": "Fabrikam", "amount_cents": 1580000, "in_budget": true, "approved": true, "by": "j.okafor", "po": "PO-1000"}
+   save 6 purchase_order@2 next=__end__ done {"team": 4, "qty": 2, "item": "server", "vendor": "Fabrikam", "amount_cents": 1580000, "in_budget": true, "approved": true, "by": "j.okafor", "po": "PO-1000"}
+   -> done; ledger left 420000 cents; outbox [('manager', 'approve req-5001 $15,800'), ('Fabrikam', 'PO-1000: 2 server')]
+
+== Q2+Q3: one run paused on release 1, three modes ==
+   naive   checkpoint purchase_order@1 next=approve -> runs purchase_order@2 at approve, amount keys ['amount']
+           raises KeyError('approve')
+   pin     checkpoint purchase_order@1 next=approve -> runs purchase_order@1 at approve, amount keys ['amount']
+           result done, POs 1, in_budget None
+   migrate checkpoint purchase_order@1 next=approve -> runs purchase_order@2 at budget_check, amount keys ['amount_cents']
+           result done, POs 0, in_budget False
+
+== Q5: migrate 3 runs, batch 2; draft then fix ==
+   draft: checks -> ['amount_cents']
+   draft: migrate -> {'migrated': 0, 'held': 0, 'halted_at': (1, 'req-4000', ['amount_cents'])}
+   draft: graphs now ['purchase_order@1', 'purchase_order@1', 'purchase_order@1']
+   fixed: checks -> []
+   fixed: migrate -> {'migrated': 3, 'held': 0, 'halted_at': None}
+   fixed: graphs now ['purchase_order@2', 'purchase_order@2', 'purchase_order@2']
+   rollback req-4000 -> rolled back
+   after a PO, rollback req-4001 -> too late: outside effects under the new version
+
+== 5.6: the budget export ==
+      '5,"270,000"' -> csv fields ['5', '270,000']
+        '6,300,000' -> csv fields ['6', '300', '000']
+      '7,"165,000"' -> csv fields ['7', '165,000']
+
+== 5.7: restart req-4000 on release 2 ==
+   restart -> interrupted; old status done; manager asks 2
+

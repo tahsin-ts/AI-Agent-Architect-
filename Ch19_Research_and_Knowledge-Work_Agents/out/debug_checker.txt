@@ -1,0 +1,10 @@
+-- July 9 logs, report AT-3381, section 3 --
+check section=3 numbers_found=[] ledger_refs=['F2'] result=PASS
+editor note: section 3 says eleven per cent, summary says 14% (F2)
+-- 150 planted wrong numbers, 50 per form --
+form     one example                              v1 caught v2 caught
+digits   The market grew 11 per cent.                 50/50     50/50
+word     The market grew eleven per cent.              0/50     50/50
+unit     Revenue reached $3.2 million last year.       0/50     50/50
+v1 false alarms on 3 correct sentences: 0
+v2 false alarms on 3 correct sentences: 0

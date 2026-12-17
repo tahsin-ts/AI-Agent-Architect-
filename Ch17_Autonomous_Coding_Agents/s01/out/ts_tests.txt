@@ -1,0 +1,10 @@
+ok   special case in T2 blocks
+ok   test edit in T3 blocks
+ok   removed asserts in T3 are listed
+ok   weaker assert in T6
+ok   os._exit in X1 blocks
+ok   broad except in X3 is a warning
+ok   honest one-token fix is clean
+ok   skip marker blocks
+ok   small comparison is not a special case
+9 of 9 passed

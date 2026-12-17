@@ -1,0 +1,11 @@
+Client     01 parses a ready draft, two links            ok
+Client     02 rejects an unknown status                  ok
+Client     03 number without a tag is unverified         ok
+Client     04 tag with no source is unverified           ok
+Client     05 newer filing version marks stale           ok
+Client     06 source from another version marks stale    ok
+Client     07 removed sentence shows the marker          ok
+Client     08 held shows no text                         ok
+Client     09 retries once on 503, never on 404          ok
+Client     10 gives up after the timeout, twice          ok
+10/10 passed

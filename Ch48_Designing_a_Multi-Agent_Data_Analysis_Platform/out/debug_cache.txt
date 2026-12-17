@@ -1,0 +1,17 @@
+== A. key = question text (shipped Tuesday)
+08:58:02 u-nadia cache=MISS key=5260bf79 rows=1 badge=reconciled
+08:58:02 u-nadia(North) shown region=North revenue=76,787.52 badge=reconciled
+09:03:40 u-sam cache=HIT key=5260bf79
+09:03:40 u-sam(South) shown region=North revenue=76,787.52 badge=reconciled
+audit: [('u-nadia', 'North', 2, 2, 0), ('u-sam', 'South', 0, 0, 1)]
+== B. key = question + scope + data version (Q5c)
+08:58:02 u-nadia cache=MISS key=b0d5816f rows=1 badge=reconciled
+08:58:02 u-nadia(North) shown region=North revenue=76,787.52 badge=reconciled
+09:03:40 u-sam cache=MISS key=647f173f rows=1 badge=reconciled
+09:03:40 u-sam(South) shown region=South revenue=78,862.55 badge=reconciled
+audit: [('u-nadia', 'North', 2, 2, 0), ('u-sam', 'South', 2, 2, 0)]
+== C. a seeded day: 45 users, 600 questions from the 8-question set
+key design                         hit rate  wrong-scope answers  model calls
+question only (A)                    98.7%                  241           13
+user + question + version            46.8%                    0          581
+scope + question + version (B)       85.2%                    0          215

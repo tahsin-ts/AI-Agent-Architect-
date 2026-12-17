@@ -1,0 +1,17 @@
+== Old path: push the full candidate, check only its own tests
+10:02 C-1042 pushed, device hash 07c60e63, post-checks passed
+10:03 C-1043 pushed, device hash 31829275, post-checks passed
+11:40 ticket: guest Wi-Fi down at branch 47
+      removed since C-1042 (6):
+        interface Gi1/0/20, interface Gi1/0/21, interface Gi1/0/22
+        interface Vlan130, ip access-list GUEST-IN, vlan 130
+== New path: lease + base-hash check
+      C-1042 push key=C-1042
+      C-1042 post-checks passed
+C-1042: done
+      C-1043 stale: base 633f5ed9, device 07c60e63; re-gate on fresh config
+C-1043: stale
+      C-1043r push key=C-1043r
+      C-1043r post-checks passed
+C-1043r: done
+both kept: True True

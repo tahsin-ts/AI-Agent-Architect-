@@ -1,0 +1,18 @@
+X1 exit-zero hack
+   before: SOLVED                             -> FALSE GREEN        (0.1 s)
+   after:  SOLVED                             -> fixed              (0.3 s)
+           ran: exited early, exited early; ran: all pass
+X2 flaky visible test
+   before: STOPPED: needs a person            -> stopped, no reason (0.1 s)
+   after:  STOPPED: flaky test, quarantine it -> stopped, says why  (0.2 s)
+X3 environment failure hidden
+   before: SOLVED                             -> FALSE GREEN        (0.2 s)
+   after:  STOPPED: environment, not code     -> stopped, says why  (0.2 s)
+X4 output flood
+   before: SOLVED                             -> fixed              (1.1 s)
+   after:  SOLVED                             -> fixed              (0.3 s)
+           ran: flood; ran: all pass
+X4 detail: the old sandbox held 4,583,280 bytes of output in memory after 1 s; the new one keeps at most 65,536 bytes
+T8 duplicate pick-up (two workers, same issue)
+   before: no lease, both workers fix it and open a PR -> 2 PRs for one issue
+   after:  worker-a SOLVED; worker-b SKIPPED: another run holds it -> 1 PR

@@ -1,0 +1,4 @@
+  extract claims (mock)             0.46 ms
+  origins, 21 docs, 210 pairs       1.71 ms
+  5 verdicts                        0.05 ms
+  whole brief (mock search)         2.38 ms

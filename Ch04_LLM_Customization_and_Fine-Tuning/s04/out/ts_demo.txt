@@ -1,0 +1,7 @@
+T00 c-1 {"code":200,"tenant":"T00","adapter":0,"replica":"r3"}
+T07 c-2 {"code":200,"tenant":"T07","adapter":7,"replica":"r1"}
+T07 c-17 {"code":200,"tenant":"T07","adapter":91,"replica":"r3"}
+T39 c-3 {"code":200,"tenant":"T39","adapter":39,"replica":"r3"}
+forged T00 token {"code":401,"reason":"bad or expired token"}
+adapters per replica, 4 replicas: {"r3":14,"r1":12,"r2":10,"r4":4}
+after r2 is removed:             {"r3":15,"r1":18,"r4":7}

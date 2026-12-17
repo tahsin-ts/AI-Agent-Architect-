@@ -1,0 +1,16 @@
+week  | today:     opened      merged    reverted  review_min        cost | redesign: triaged reproduced opened merged reverted
+    1 |        148          31           9        3700         620       |      74         69     53     37        1
+    2 |        145          34           7        3625         620       |      80         72     58     46        0
+    3 |        155          39          10        3875         620       |      75         69     54     39        1
+    4 |        147          32           9        3675         620       |      67         61     51     44        2
+
+average week (rounded)
+  today     issues 200, PRs 149, merged 34, reverted 8.8, kept 25, reviewer 62.0 h, model $620, reviewer min per kept 147, $ per kept 24.55
+  redesign  issues 200, triaged 74, reproduced 68, PRs 54, merged 42, reverted 1.0, kept 40, reviewer 13.5 h, model $245, reviewer min per kept 20, $ per kept 6.06
+  redesign also: declined with a question 126, risky issues answered with a plan only 10
+
+sensitivity: take a share of unclear issues anyway (50 seeded weeks, same issues for every setting)
+  unclear taken   0%: PRs 54, kept 38, reverted 1.4, reviewer 13.6 h, reviewer min per kept 21
+  unclear taken  25%: PRs 60, kept 40, reverted 2.4, reviewer 14.9 h, reviewer min per kept 22
+  unclear taken  50%: PRs 66, kept 44, reverted 2.7, reviewer 16.6 h, reviewer min per kept 23
+  unclear taken 100%: PRs 78, kept 50, reverted 3.4, reviewer 19.4 h, reviewer min per kept 23

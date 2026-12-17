@@ -1,0 +1,12 @@
+answered
+AH-200:
+- charge: 3.8 kg [AH-200-SM.A-p11-e2-r0 (table, pdf)]
+- superheat: 8 K [AH-200-SM.A-p11-e2-r1 (table, pdf)]
+- fault E17: condenser fan motor overcurrent [AH-200-SM.A-p12-e0 (text, pdf)]
+words say ['AH-300'], photo ['AH-200']
+which unit is it?
+partial
+AH-200:
+- charge: 3.8 kg [AH-200-SM.A-p11-e2-r0 (table, pdf)]
+- fault E99: not in the manual (value not stated next to the asked-for item)
+(None, 'planner did not return JSON') (None, '6 parts, limit is 5') (None, 'unknown part kind delete')

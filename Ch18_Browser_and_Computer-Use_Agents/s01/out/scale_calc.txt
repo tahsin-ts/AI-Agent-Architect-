@@ -1,0 +1,5 @@
+jobs/week 900 [S]; page wait 2.09 s/job [S]; job 15.1 s [D]; stopped 4.4% [S]
+  x  jobs/wk  peak/h  browsers  stops/wk  $/month
+  1      900      54       0.2        40      117
+  3     2700     162       0.7       120      351
+ 10     9000     540       2.3       400     1169

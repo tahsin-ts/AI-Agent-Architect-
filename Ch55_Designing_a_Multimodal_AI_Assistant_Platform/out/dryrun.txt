@@ -1,0 +1,34 @@
+== Q1: ingest AH-200 page 14 (scanned)
+   scanned: True | text layer empty
+   source: ocr | elements: 1 | kinds: ['table']
+   chunk AH-200-SM.A-p14-e0-r0 | table/ocr | 'AH-200 AH-200-SM rev A > Control board electrical data: Part: Control board fuse; Rating: 3 A slow-blow' | vec len 256, norm 1.000
+   chunk AH-200-SM.A-p14-e0-r1 | table/ocr | 'AH-200 AH-200-SM rev A > Control board electrical data: Part: Fan motor capacitor; Rating: 5 uF' | vec len 256, norm 1.000
+   ingest: {'doc': 'AH-300-SM', 'rev': 'A', 'chunks': 15, 'replaced': None}
+   ingest: {'doc': 'AH-200-SM', 'rev': 'A', 'chunks': 15, 'replaced': None}
+   ingest: {'doc': 'AH-200-SM', 'rev': 'B', 'chunks': 15, 'replaced': 'A'}
+   live chunks: 30 | active: {'AH-300-SM': 'A', 'AH-200-SM': 'B'}
+== Q2: Q1 'torque for the compressor mounting bolts on the AH-200'
+   unit: AH-200 | clash: None
+   pool after filter: 15 of 30
+   tokens: ['torque', 'compressor', 'mounting', 'bolts', 'ah-200']
+   hit 1: AH-200-SM.A-p11-e1-r0 | AH-200 AH-200-SM rev A > Fastener torque: Fastener: Compressor mountin
+   hit 2: AH-200-SM.A-p11-e0 | AH-200 AH-200-SM rev A > Compressor service: Before refitting the comp
+   hit 3: AH-200-SM.A-p11-e1-r1 | AH-200 AH-200-SM rev A > Fastener torque: Fastener: Fan motor bolts; T
+   hit 4: AH-200-SM.A-p10-e1 | AH-200 AH-200-SM rev A > Air filters: The AH-200 takes two filters, si
+   read: {'value': '18 Nm', 'cite': 'AH-200-SM.A-p11-e1-r0', 'how': 'read'}
+   verify: passes
+   answer: {'status': 'answered', 'answer': '18 Nm', 'cite': 'AH-200-SM.A-p11-e1-r0 (table, pdf)', 'unit': 'AH-200'}
+   Q11 read: {'value': '2,600 CFM', 'cite': 'AH-200-SM.A-p13-e1', 'how': 'guessed'} | -> value not stated next to the asked-for item; figure on p13 may show it
+== Q3: photo_0412.jpg + voice_1130.wav
+   words: on this unit what's the factory charge the target superheat and what does E17 mean
+   unit: ('AH-200', None)
+   plan: [{"kind": "charge"}, {"kind": "superheat"}, {"kind": "fault", "code": "E17"}]
+   check: ok
+   part: {'kind': 'charge'} answered 3.8 kg AH-200-SM.A-p11-e2-r0 (table, pdf)
+   part: {'kind': 'superheat'} answered 8 K AH-200-SM.A-p11-e2-r1 (table, pdf)
+   part: {'kind': 'fault', 'code': 'E17'} answered condenser fan motor overcurrent AH-200-SM.A-p12-e0 (text, pdf)
+   status: answered
+AH-200:
+- charge: 3.8 kg [AH-200-SM.A-p11-e2-r0 (table, pdf)]
+- superheat: 8 K [AH-200-SM.A-p11-e2-r1 (table, pdf)]
+- fault E17: condenser fan motor overcurrent [AH-200-SM.A-p12-e0 (text, pdf)]

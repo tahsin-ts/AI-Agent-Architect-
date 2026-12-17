@@ -1,0 +1,4 @@
+office   image 1280x800 k=1.000  (640,400) -> (640.0,400.0) pt  14pt box: mark  22pt box: point
+laptop   image 1280x720 k=0.667  (640,400) -> (960.0,600.0) pt  14pt box: mark  22pt box: mark
+windows  image 1280x720 k=0.833  (640,400) -> (768.0,480.0) pt  14pt box: mark  22pt box: point
+macbook  image 1280x800 k=0.889  (640,400) -> (720.0,450.0) pt  14pt box: mark  22pt box: point

@@ -1,0 +1,9 @@
+Client     01 parses a done run                      ok
+Client     02 rejects an unknown status              ok
+Client     03 dead without calls is fine             ok
+Client     04 no receipt, no done badge              ok
+Client     05 failed write is not a receipt          ok
+Client     06 retries once on 503                    ok
+Client     07 never retries a 401                    ok
+Client     08 gives up after the timeout, twice      ok
+8 tests, 8 passed

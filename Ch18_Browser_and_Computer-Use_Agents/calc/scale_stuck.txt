@@ -1,0 +1,10 @@
+1. Five weeks, 600 claims
+   design                              done  to person  timeout  hours lost
+   A today, 400-action cap              403          0      197       131.3
+   A with a 100-action cap              403          0      197        32.8
+   C ladder, masked hash                539         61        0         1.7
+2. Design C per week (5 weeks averaged)
+   scale  claims/week  agent h/week  to person/week  timeouts
+   1x             120           5.1            12.2         0
+   3x             360          15.4            36.0         0
+   10x           1200          51.6           115.8         0

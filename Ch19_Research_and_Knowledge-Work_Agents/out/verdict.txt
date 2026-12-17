@@ -1,0 +1,6 @@
+claim           old rule (docs)          new verdict (origins)       other values
+revenue_fy2025  VERIFIED 412 (7)         VERIFIED 412 (3)            421 (1)
+cell_capacity   VERIFIED 8 (6)           SUPERSEDED 14 (2)           8 (2)
+ceo             VERIFIED Mara Lind (12)  VERIFIED Mara Lind (3)      
+recall_units    VERIFIED 12,000 (5)      CONTESTED 1,200 (1)         12,000 (1)
+employees       UNVERIFIED 2,300 (1)     SINGLE-SOURCE 2,300 (1)     

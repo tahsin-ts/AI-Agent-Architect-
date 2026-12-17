@@ -1,0 +1,53 @@
+-- Monitoring queries on the audit record (Step 10).
+-- Run: python3 run_queries.py queries.sql out/audit_day.db
+-- 1. Each hour: how many questions, and how they ended.
+hour  asked  answered  withheld  error  refused  hit_rate
+09    200    175       8         17     0        0.69    
+10    33     28        5         0      0        0.82    
+11    36     35        1         0      0        0.97    
+12    44     40        4         0      0        0.91    
+13    36     31        5         0      0        0.86    
+14    51     48        3         0      0        0.94    
+15    41     37        4         0      0        0.9     
+16    45     43        2         0      0        0.96    
+17    65     57        8         0      0        0.88    
+18    49     43        6         0      0        0.88    
+
+-- 2. Answered questions by badge: how much of what people see was reconciled.
+badge       answers  pct 
+reconciled  266      49.5
+checked     185      34.5
+unverified  86       16.0
+
+-- 3. Which questions cost the most tries (cache misses only).
+question                                misses  avg_tries  withheld
+Emails of North customers with more th  48      2.96       46      
+Q3 revenue and units sold by region     5       2.0        0       
+Q3 revenue by region and month          5       2.0        0       
+Q3 revenue by region and the share fro  5       2.0        0       
+Revenue by month in Q3                  5       2.0        0       
+Active customers by region in Q3        5       1.0        0       
+Refund rate by region in Q3             5       1.0        0       
+Top 5 SKUs by units sold in Q3          5       1.0        0       
+
+-- 4. The first problem the validator found, by kind.
+kind                 attempts
+blocked by guard     48      
+fan-out (grain)      10      
+wrong status filter  5       
+missing rows         5       
+
+-- 5. Errors by minute: the brownout window.
+minute  errors
+09:20   2     
+09:22   2     
+09:23   1     
+09:24   2     
+09:25   1     
+09:27   1     
+09:28   2     
+09:29   1     
+09:32   3     
+09:34   1     
+09:35   1     
+

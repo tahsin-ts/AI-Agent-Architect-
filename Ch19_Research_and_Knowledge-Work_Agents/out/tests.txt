@@ -1,0 +1,13 @@
+Verify     01 syndicated copies share one origin           ok
+Verify     02 citation joins forum post and article        ok
+Verify     03 independent reporters stay apart             ok
+Verify     04 newer capacity supersedes old                ok
+Verify     05 recall is contested not verified             ok
+Verify     06 revenue verified 410 within tolerance        ok
+Verify     07 regression old rule verifies 12000           ok
+Verify     08 one citation per origin                      ok
+Verify     09 sql rule 2 origins beats 5 docs              ok
+Verify     10 footers split copies with old rule           ok
+Verify     11 fix keeps 7 origins with footers             ok
+Verify     12 minhash finds every near duplicate           ok
+12 tests, 12 passed

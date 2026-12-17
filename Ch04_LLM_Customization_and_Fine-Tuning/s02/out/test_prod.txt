@@ -1,0 +1,15 @@
+test_dates_and_tracking_kept (__main__.Prod.test_dates_and_tracking_kept) ... ok
+test_every_eval_set_used (__main__.Prod.test_every_eval_set_used) ... ok
+test_lines_are_three_turn_json (__main__.Prod.test_lines_are_three_turn_json) ... ok
+test_long_row_quarantined (__main__.Prod.test_long_row_quarantined) ... ok
+test_manifest_ignores_order (__main__.Prod.test_manifest_ignores_order) ... ok
+test_many_bad_review_names_stop (__main__.Prod.test_many_bad_review_names_stop) ... ok
+test_review_names_normalised (__main__.Prod.test_review_names_normalised) ... ok
+test_same_input_built_once (__main__.Prod.test_same_input_built_once) ... ok
+test_short_export_stops (__main__.Prod.test_short_export_stops) ... ok
+test_uk_phone_and_dotted_email_scrubbed (__main__.Prod.test_uk_phone_and_dotted_email_scrubbed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.957s
+
+OK

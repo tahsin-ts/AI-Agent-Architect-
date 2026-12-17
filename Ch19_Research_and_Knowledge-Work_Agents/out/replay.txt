@@ -1,0 +1,3 @@
+rule                   stated right stated wrong  wrong % sent to analyst
+3+ documents (old)              263           95     26.5              42
+origins + verdicts              313            6      1.9              81

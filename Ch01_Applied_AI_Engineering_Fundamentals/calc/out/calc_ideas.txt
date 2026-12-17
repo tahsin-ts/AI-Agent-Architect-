@@ -1,0 +1,49 @@
+== 1. Twelve ideas: value x feasibility (both 1-5, assumed) [A], rank [D]
+   6 Summarise claim files    G  value 4.5  feas 4.1  product 18.45  start
+   5 Pay small claims fast    R  value 3.4  feas 4.8  product 16.32  start
+   2 Draft email replies      G  value 4.0  feas 3.9  product 15.60  start
+   1 Route claim emails       M  value 3.2  feas 4.4  product 14.08  later, named blocker
+   9 Read repair estimates    G  value 3.6  feas 3.4  product 12.24  next quarter
+   3 Motor fraud score        M  value 4.6  feas 2.4  product 11.04  later, named blocker
+   7 Find similar claims      R  value 2.6  feas 4.2  product 10.92  later, named blocker
+   8 Renewal churn model      M  value 3.0  feas 3.3  product  9.90  later, named blocker
+  11 Translate letters        G  value 2.0  feas 4.6  product  9.20  later, named blocker
+   4 Coverage chatbot         G  value 3.8  feas 1.8  product  6.84  later, named blocker
+  12 Photo damage severity    N  value 3.9  feas 1.5  product  5.85  not now
+  10 AI sets premiums         N  value 4.2  feas 1.0  product  4.20  not now
+
+== 2. Value of the three picks [D]
+  idea 6 summaries   saved  140.0 h a day; counted at 40%:  56.0 h a day; £468,160 a year
+  idea 2 drafts      saved  100.0 h a day; counted at 40%:  40.0 h a day; £334,400 a year
+  idea 5 rules       saved   35.0 h a day; counted at 40%:  14.0 h a day; £117,040 a year
+  total value £919,600 a year
+
+== 3. Model and people cost [D]
+  idea 6: 184,800 files x (12,000 in, 800 out) = $8,870 a year ($0.048 a file)
+  idea 2: 440,000 emails x (3,000 in, 400 out) = $6,600 a year ($0.015 an email)
+  model £12,181; people £120,000; total cost £132,181
+  value / model cost = 75x; value / all cost = 7.0x
+  payback: 1.7 months of full value
+
+== 4. How many checked summaries prove a missed-exclusion rate (zero misses, 95%) [D]
+  to show the rate is below 5%: 59 summaries with no miss
+  to show the rate is below 2%: 149 summaries with no miss
+  to show the rate is below 1%: 299 summaries with no miss
+  50 checked, no miss: 95% upper bound 5.8%
+  300 checked, no miss: 95% upper bound 1.0%
+
+== 5. Scaling the shared service: 1x, 10x, 100x handlers [D]
+                                              1x         10x        100x
+  handlers                                   140       1,400      14,000
+  summaries a day                            840       8,400      84,000
+  drafts a day                             2,000      20,000     200,000
+  tokens a day (millions)                   17.6       175.5     1,755.2
+  calls a minute, busiest hour (15%)         7.1        71.0       710.0
+  model $ a month (22 days)                1,547      15,470     154,704
+
+== 6. Sensitivity: idea 6 value a year, minutes saved per file x share counted [D]
+  minutes            20%         40%         60%
+  5             £117,040    £234,080    £351,120
+  10            £234,080    £468,160    £702,240
+  15            £351,120    £702,240  £1,053,360
+  idea 6 pays its model cost plus half the people cost at 1.43 min saved per file

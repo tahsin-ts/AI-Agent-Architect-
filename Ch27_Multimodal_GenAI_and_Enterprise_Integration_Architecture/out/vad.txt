@@ -1,0 +1,6 @@
+Voice note: 90 s, true speech 63.8 s in 5 turns
+VAD segments: [1.40-15.10] [18.89-60.10] [65.90-71.62] [79.88-84.10]
+ASR chunks:   [1.40-15.10] [18.89-48.89] [47.89-60.10] [65.90-71.62] [79.88-84.10]
+Speech recall: 100.00%
+Audio sent to ASR: 65.8 s of 90 s (73%) in 5 calls
+ASR time, one file: 4.80 s | chunks in parallel: 1.80 s

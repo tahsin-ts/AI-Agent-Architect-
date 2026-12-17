@@ -1,0 +1,9 @@
+== release 2.0
+documents on v15 after the 10:05 rollback: 2,910; bad change fee in 532; a worker on v15 still running at 16:00
+  10:35 worker-0 alias=v14 bundle_used=v15
+  10:35 worker-2 alias=v14 bundle_used=v15
+  10:35 worker-1 alias=v14 bundle_used=v15
+
+== release 2.1
+documents on v15 after the 10:05 rollback: 7; bad change fee in 0; a worker on v15 until 10:05:30
+

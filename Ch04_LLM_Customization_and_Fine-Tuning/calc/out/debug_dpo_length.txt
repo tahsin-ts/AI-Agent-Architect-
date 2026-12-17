@@ -1,0 +1,10 @@
+POLICY BEFORE AND AFTER DPO (beta 0.5)
+  SFT reference          long 40.0%  mean length  108  false promise 15.0% (long form 6.0%)  short correct B 9.0%
+  DPO, rater pairs       long 77.1%  mean length  153  false promise  2.7% (long form 2.5%)  short correct B 2.4%
+  DPO, length-matched    long 40.0%  mean length  108  false promise  0.6% (long form 0.2%)  short correct B 11.2%
+
+PAIR AUDIT
+  rater pairs     pairs 10, length-mismatched 8, chosen is the longer one in 8
+  length-matched  pairs 8, length-mismatched 0, chosen is the longer one in 0
+
+GATE on a new pair set: fail if chosen is longer in over 60% of mismatched pairs, or if the eval's mean length rises over 20%

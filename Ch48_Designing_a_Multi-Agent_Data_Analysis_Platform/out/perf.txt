@@ -1,0 +1,10 @@
+step                                          p50 ms  p95 ms   [M], 50 runs each
+guarded run of the fixed Q1 SQL                 9.34    9.80
+same SQL, no guard (plain connection)           6.50    6.88
+validate (control total + checks)               0.65    0.77
+validate a fan-out answer (with hints)         10.31   11.04
+connect_as: open scope (2 conns, 8 views)       1.01    1.12
+Q1 in Nadia's scope (views)                     8.39    8.94
+compile_query for Q1                            0.00    0.01
+Desk.ask, cache miss (2 tries, mock model)     28.94   31.02
+Desk.ask, cache hit                             0.89    1.06

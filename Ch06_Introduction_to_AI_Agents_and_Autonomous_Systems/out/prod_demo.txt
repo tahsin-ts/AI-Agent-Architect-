@@ -1,0 +1,28 @@
+1. retry with full jitter (seed 7)
+   2 failures then ok; waits [0.162, 0.151] s
+   9 failures, deadline 5 s: retry deadline spent
+2. timeout on a slow tool
+   gave up after 0.10 s (tool takes 0.30 s, limit 0.10 s)
+3. circuit breaker (limit 3, cooldown 30 s)
+   calls 1-5: ['closed', 'closed', 'open', 'skipped', 'skipped']
+   at t=31 s trial call -> ok, state closed
+4. rate limit: bucket of 10, refills 2 per s
+   12 calls at t=0: 10 allowed; at t=1 s: 2 more
+5. permissions and confirmation
+   guest  create_event yes=False -> denied: create_event needs member
+   member send_email   yes=False -> needs confirmation: send_email
+   member send_email   yes=True  -> allowed
+   agent, yes=False: I've drafted it for Priya. Say yes and I'll send it.
+   agent, yes=True : Sent to Priya (message M1).
+6. untrusted tool output
+   data: Clear, 27 C. [removed] and [removed].
+   flagged: True
+7. eight workers grab the same job at once
+   leases granted: 1 of 8
+8. model down (503 on every try): requeue, dead-letter
+   t=0 w1 J3 s1 model down, requeued (1)
+   t=0 w1 J3 s1 model down, requeued (2)
+   t=0 w1 J3 s1 dead-lettered after 3 tries
+   dead letters: [('J3', 'gave up after 4 attempts: HTTP 503')]
+9. old checkpoints expire
+   removed 2 older than 24 h; 1 left

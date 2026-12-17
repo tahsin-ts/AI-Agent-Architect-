@@ -1,0 +1,8 @@
+-- resume s0002 after Last-Event-ID 60: 264 rows, first (61, 'token', 'river,'), last (324, 'token', '\n')
+-- abandoned: 25 running streams idle > 30 s; top 3: [('s1797', 'pod-0', 42, 86.8), ('s1521', 'pod-0', 51, 85.2), ('s0398', 'pod-2', 276, 83.3)]
+-- ttft_by_status
+   ('done', 1717, 0.58, 7.86)
+   ('cancelled', 198, 0.6, 8.01)
+   ('failed', 48, 0.57, 7.6)
+   ('running', 37, 0.6, 8.87)
+-- expire two hours later: stream_events 972 -> 0

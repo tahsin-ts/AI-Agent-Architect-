@@ -1,0 +1,10 @@
+labels from                            err   vague   rows  hours        $  golden    prod
+A old router, no fix                 19.8%   15.1%      0    0.0     0.00   67.7%   70.3%
+B audit: sample + slices + CV         0.8%    1.3%    948    5.3   158.00   86.0%   85.0%
+C LLM relabels every row             11.5%   52.2%      0    0.0     0.87   85.3%   85.0%
+D LLM, people check disagreements     0.5%    2.2%    418    2.3    70.54   86.0%   85.0%
+rows 1453, of which vague 232
+D misses rows where the LLM repeats the old wrong label: 8
+at   1,453 rows: audit ~$      158   LLM+review ~$       71
+at  14,530 rows: audit ~$    1,580   LLM+review ~$      705
+at 145,300 rows: audit ~$   15,800   LLM+review ~$    7,054

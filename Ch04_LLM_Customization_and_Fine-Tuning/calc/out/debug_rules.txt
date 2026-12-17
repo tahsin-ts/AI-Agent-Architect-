@@ -1,0 +1,20 @@
+LOG SAMPLE (buggy retrieval)
+  q topic=R1431 travel=2027-05-14 retrieved=R1431-1 from=2025-09-06 | rule in force=R1431-2 from=2027-01-10
+  q topic=R1181 travel=2027-07-03 retrieved=R1181-1 from=2025-06-29 | rule in force=R1181-2 from=2027-03-18
+  q topic=R1427 travel=2027-05-14 retrieved=R1427-1 from=2025-02-21 | rule in force=R1427-2 from=2027-03-03
+  q topic=R0319 travel=2027-07-03 retrieved=R0319-1 from=2025-06-29 | rule in force=R0319-2 from=2026-12-21
+
+WRONG-RULE RATE BY BOOKING-TO-TRAVEL GAP
+  gap days   questions   buggy wrong   fixed wrong
+         0         830        0 ( 0.0%)        0
+         7         173        2 ( 1.2%)        0
+        14         173        2 ( 1.2%)        0
+        30         171        5 ( 2.9%)        0
+        60         176       16 ( 9.1%)        0
+        90         157       15 ( 9.6%)        0
+       150         161       31 (19.3%)        0
+       200         159       27 (17.0%)        0
+  all             2000       98 ( 4.9%)        0
+
+The eval set asked only same-day questions: buggy wrong 0 of 830
+Fix: filter effective_from <= travel_date AND (effective_to IS NULL OR travel_date <= effective_to); eval set gains future-dated questions.

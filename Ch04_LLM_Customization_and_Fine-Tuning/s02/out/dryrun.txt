@@ -1,0 +1,34 @@
+Q1 · dedup on four rows
+   text: 'the box KF331821 came broken, i want a refund. my previous box came br' | skeleton: 'the box kf# came broken, i want a refund. my previ'
+   text: 'the box KF999999 came broken, i want a refund. my previous box came br' | skeleton: 'the box kf# came broken, i want a refund. my previ'
+   text: 'the box KF331821 came broken, i want a refund. my previous box came br' | skeleton: 'the box kf# came broken, i want a refund. my previ'
+   text: 'last week it was delivered to the wrong house. please move delivery of' | skeleton: 'last week it was delivered to the wrong house. ple'
+   shingles row0 12, row2 13, shared 12, union 13, J=0.923
+   kept: 2
+Q2 · split
+   C000: customer_key 11 -> dev
+   C001: customer_key 47 -> train
+   C017: customer_key 65 -> train
+   API01: customer_key 93 -> train
+   golden item: 'hello team, KF874616 is a mess. it is quite urgent. the driv' | best train match J = 1.000
+Q3 · audit
+   agreement: {'track_shipment': 0.967, 'reschedule_delivery': 0.967, 'change_address': 0.733, 'file_damage_claim': 1.0, 'refund_status': 0.567, 'talk_to_human': 0.767}
+   cv flags 6
+      'hi, i work night shifts. stop, i need someone from' stored refund_status true talk_to_human
+      'hi, can someone from your team call me about shipm' stored change_address true talk_to_human
+      'good morning. send KF378490 to 88 king st toronto ' stored refund_status true change_address
+Q5 · scrub and gates
+   'call me on +44 7700 905512' -> 'call me on <phone>'
+   'or (020) 7946 3310' -> 'or <phone>'
+   'mail jo.k+2231@post.co.uk' -> 'mail <email>'
+   'KF123456 on 2024-01-12' -> 'KF123456 on 2024-01-12'
+   manifest of logs: 51c02de776ca1b6d ; reversed: 51c02de776ca1b6d
+   review name 'Refund Status ' -> 'refund_status' ok
+   review name 'refund_status ' -> 'refund_status' ok
+   review name 'refund' -> 'refund' REJECT
+   review name 'refnd_status' -> 'refnd_status' REJECT
+5.7 · four rows through design D (llm_then_review)
+   'where is my refund for KF490487. my previous' vague=False stored=refund_status llm=refund_status true=refund_status -> accept
+   'the box KF331821 came broken, i want a refun' vague=False stored=refund_status llm=file_damage_claim true=file_damage_claim -> review
+   'hi, i already sent photos. the app shows not' vague=True stored=file_damage_claim llm=talk_to_human true=file_damage_claim -> review
+   'hi, about my package KF141511. i got a refun' vague=True stored=refund_status llm=file_damage_claim true=talk_to_human -> review

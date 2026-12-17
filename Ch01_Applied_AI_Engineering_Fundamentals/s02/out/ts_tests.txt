@@ -1,0 +1,11 @@
+ok   signed note is 202 and queued
+ok   same note twice: 200, queued once
+ok   same noteId from another carrier is a new note
+ok   wrong secret is 401
+ok   body changed after signing is 401
+ok   unknown carrier is 401
+ok   request older than 5 minutes is 401
+ok   too large is 413, before any signature work
+ok   bad JSON and bad fields are 400
+ok   burst of 5 with burst size 3: 3 queued, 2 slowed; refills
+10/10 passed

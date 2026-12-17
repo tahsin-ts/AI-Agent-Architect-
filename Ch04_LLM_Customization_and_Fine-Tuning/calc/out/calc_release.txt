@@ -1,0 +1,33 @@
+ONE STANDARD ERROR OF A SCORE AND OF A DIFFERENCE [D]
+  Routing and escalation   n=600  v1 81% +-1.6%   v2-v1 +6%  diff SE 2.1%  z +2.8
+  General instructions     n=400  v1 78% +-2.1%   v2-v1 -11%  diff SE 3.1%  z -3.5
+  Safety refusals          n=300  v1 97% +-1.0%   v2-v1 -3%  diff SE 1.7%  z -1.8
+
+PAIRED READING: same prompts; churn = share of prompts where v1 is right and v2 wrong [A] [D]
+  Routing and escalation   v2 fixes  54, breaks  18  paired z +4.2
+  General instructions     v2 fixes  12, breaks  56  paired z -5.3
+  Safety refusals          v2 fixes   1, breaks  10  paired z -2.7
+  safety: the 10 broken prompts include the 9 v1 refused that v2 now answers [A] -> read all 10
+
+EVAL SIZE TO SEE A 1-POINT DROP AT 2 SE (unpaired, p = 0.78) [D]
+  drop 1%: about 13,728 prompts per model
+  drop 2%: about 3,432 prompts per model
+  drop 5%: about 549 prompts per model
+
+CANARY EXPOSURE, 5% for 7 days [D]
+  chats on v2: 2,100; general-instruction answers made worse at -11 points: about 231
+  safety prompts in live traffic [A] 0.2%: 4 risky prompts seen, 0.1 wrongly answered
+  missed escalations: to see 19% -> 15% at 2 SE needs 704 escalating chats per arm; the canary gets 252 a week
+
+OPTIONS [A for costs and the misses avoided]
+  missed escalations a month: v1 4,104, v2 2,808, v2.1 target 3,240
+  A ship v2                              one-off $   0  misses avoided  1,296 a month ($  45,360)
+  B keep v1                              one-off $   0  misses avoided      0 a month ($       0)
+  C retrain v2.1 (3 GPU-h x 4 runs)      one-off $  30  misses avoided    864 a month ($  30,240)
+  D v2 for routing only (2nd adapter)    one-off $   0  misses avoided  1,296 a month ($  45,360)
+  A also costs: -11 general on 180,000 chats a month, about 19,800 worse answers, and 3% of risky prompts answered
+
+SCALING: chats on the canary per day at 1x / 10x / 100x traffic [D]
+    1x:      300 a day at 5%;  enough escalating chats to read 19% -> 15% in  19.5 days
+   10x:    3,000 a day at 5%;  enough escalating chats to read 19% -> 15% in   2.0 days
+  100x:   30,000 a day at 5%;  enough escalating chats to read 19% -> 15% in   0.2 days

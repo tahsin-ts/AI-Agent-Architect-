@@ -1,0 +1,13 @@
+== Q2 grounded agent on v4 (button renamed 'Confirm pickup')
+   ('stopped', "LookupError: no button 'book pickup' after waiting")
+   t=    0 fill     e2 'Pickup date' = 2026-05-16
+   t=    0 fill     e3 'Number of pallets' = 6
+   t=    0 fill     e4 'Reference' = TW-88412
+   portal: -
+== Q4 production agent on I1 (confirmation after 9.5 s)
+   ('ok', 'BF-25564 (found after reload)')
+   t=    0 fill     e2 'Pickup date' = 2026-05-16
+   t=    0 fill     e3 'Pallets' = 6
+   t=    0 fill     e4 'Your reference' = TW-88412
+   t=    0 click    e5 'Book pickup'
+   t= 8300 reload; bookings for TW-88412: ['BF-25564']

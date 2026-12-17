@@ -1,0 +1,28 @@
+== release 1: knowledge cache, 7-day TTL, no version check [S]
+eval set: 300 emails frozen on the 24th of last month; passed 97% on the 3rd (it holds old prices too)
+gate dashboard on day 3: edit rate 31% (target <40%), handle time 5.6 min: all green
+  day  price drafts  quoting old price   sent unedited   complaints (next 3 days, 40%)
+    1           644    612 (95.0%)       235             94
+    2           622    534 (85.9%)       190             76
+    3           645    461 (71.5%)       182             73
+    4           585    340 (58.1%)       111             44
+    5           631    272 (43.1%)        96             38
+    6           635    145 (22.8%)        48             19
+    7           599     22 ( 3.7%)        11              4
+    8           589      0 ( 0.0%)         0              0
+  all         4,950   2386 (48.2%)       873            349
+share of stale drafts sent without an edit: 37%
+trace, email 41,207 (day 2): article TAR-12 cached day -1 at 14:10, version 7; live version 8 published day 0 at 23:55; draft quoted 27.4p/kWh, live price 24.9p
+
+== release 2: cache cleared on publish event, version check on price answers [S]
+  day  price drafts  quoting old price   sent unedited   complaints (next 3 days, 40%)
+    1           661      1 ( 0.2%)         0              0
+    2           608      0 ( 0.0%)         0              0
+    3           622      0 ( 0.0%)         0              0
+    4           627      0 ( 0.0%)         0              0
+    5           576      0 ( 0.0%)         0              0
+    6           646      0 ( 0.0%)         0              0
+    7           607      0 ( 0.0%)         0              0
+    8           597      0 ( 0.0%)         0              0
+  all         4,944      1 ( 0.0%)         0              0
+eval set refreshed from the live knowledge base each night; zero-edit price drafts sampled 20 a day

@@ -1,0 +1,9 @@
+PASS  reconciled answer shows a total
+PASS  unverified answer has rows, no total
+PASS  withheld never shows a number
+PASS  unknown badge is rejected
+PASS  ragged row is rejected
+PASS  NaN cell is rejected
+PASS  retries once on 503 with the same id
+PASS  gives up after two timeouts
+8/8 passed

@@ -1,0 +1,19 @@
+== as shipped (v2.3, hotfix v2.4 from week 5)
+week 1 check_v23 sentences=5024 false_blocks=   0 ( 0.0%) invented=75 passed= 0
+week 2 check_v23 sentences=5058 false_blocks=   0 ( 0.0%) invented=76 passed= 0
+week 3 check_v23 sentences=4896 false_blocks=   0 ( 0.0%) invented=71 passed= 0
+week 4 check_v23 sentences=5022 false_blocks=4061 (80.9%) invented=82 passed= 0
+week 5 check_v24 sentences=4965 false_blocks=   0 ( 0.0%) invented=77 passed=77
+  trace N5-0010 claim='Continue sertraline 100 mg.'
+        span='keep going with the sertraline' -> PASS
+week 6 check_v24 sentences=5008 false_blocks=   0 ( 0.0%) invented=71 passed=71
+== v2.5 on the same six weeks
+week 1 check_v25 sentences=5024 false_blocks=   0 ( 0.0%) invented=75 passed= 0
+week 2 check_v25 sentences=5058 false_blocks=   0 ( 0.0%) invented=76 passed= 0
+week 3 check_v25 sentences=4896 false_blocks=   0 ( 0.0%) invented=71 passed= 0
+week 4 check_v25 sentences=5022 false_blocks=   0 ( 0.0%) invented=82 passed= 0
+week 5 check_v25 sentences=4965 false_blocks=   0 ( 0.0%) invented=77 passed= 0
+week 6 check_v25 sentences=5008 false_blocks=   0 ( 0.0%) invented=71 passed= 0
+'Continue metoprolol 50 mg.' vs 'keep going with the metoprolol': v2.4 True, v2.5 False
+'Continue metoprolol 50 mg.' vs 'metoprolol fifty milligrams': v2.4 True, v2.5 True
+'Continue metoprolol 25 mg.' vs 'metoprolol fifty milligrams': v2.4 True, v2.5 False

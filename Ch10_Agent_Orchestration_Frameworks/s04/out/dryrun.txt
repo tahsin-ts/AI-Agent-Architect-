@@ -1,0 +1,39 @@
+== Q1+Q2: 'Order 2 servers for the lab', thread req-0417 ==
+   save step 1: next=price status=running state={"qty": 2, "item": "server"}
+   save step 2: next=approve status=running state={"qty": 2, "item": "server", "vendor": "Fabrikam", "amount": 15800}
+   save step 2: next=approve status=interrupted state={"qty": 2, "item": "server", "vendor": "Fabrikam", "amount": 15800}
+   returned interrupted at approve payload {'amount': 15800}; outbox [('manager', 'approve req-0417 $15,800')]
+ resume with {'ok': True, 'by': 'j.okafor'}
+   save step 3: next=issue_po status=running state={"qty": 2, "item": "server", "vendor": "Fabrikam", "amount": 15800, "approved": true, "by": "j.okafor"}
+   save step 4: next=notify status=running state={"qty": 2, "item": "server", "vendor": "Fabrikam", "amount": 15800, "approved": true, "by": "j.okafor", "po": "PO-1000"}
+   save step 5: next=__end__ status=done state={"qty": 2, "item": "server", "vendor": "Fabrikam", "amount": 15800, "approved": true, "by": "j.okafor", "po": "PO-1000"}
+   returned done; POs ['PO-1000']; outbox [('manager', 'approve req-0417 $15,800'), ('manager', 'approve req-0417 $15,800'), ('Fabrikam', 'PO-1000: 2 server')]
+
+== Q3: same run with keys, worker dies after issue_po ==
+   crash after issue_po returned PO-1000 (not saved)
+   retry: create_po called 2 times, POs ['PO-1000'], keys ['req-0417:po']
+   manager mails 1, vendor mails 1, dropped repeats: Mail.seen=['req-0417:ask', 'req-0417:notify']
+
+== Q4: ran_again and duplicate_pos on a few rows ==
+   ran_again: [('issue_po', 1, 1), ('approve', 1, 1)]
+   duplicate_pos: [('req-1', 2, 'PO-1000 PO-1001', 'Fabrikam', 15800, 0.5)]
+   status 'paused' -> CHECK constraint failed: status IN
+             ('running', 'interrupted', 'done', 'failed')
+
+== Q5: production decide() on req-0700 ==
+   run -> interrupted; latest step 3
+   decide {'id': 'd-1', 'ok': True, 'by': 'a.silva'} -> forbidden
+   decide {'id': 'd-2', 'ok': True, 'by': 'j.okafor'} -> done
+   decide {'id': 'd-2', 'ok': True, 'by': 'j.okafor'} -> repeat
+   decide {'id': 'd-3', 'ok': False, 'by': 'r.chen'} -> conflict
+   POs ['PO-1000']; steps [0, 1, 2, 3, 4, 5, 6]
+   tick at 47 h: status interrupted, extra None, mails []
+   tick at 49 h: status interrupted, extra None, mails ['reminder req-0702']
+   tick at 97 h: status interrupted, extra ['finance.ops'], mails ['reminder req-0702', 'approve req-0702']
+   tick at 337 h: status failed, extra ['finance.ops'], mails ['reminder req-0702', 'approve req-0702', 'req-0702 expired']
+
+== 5.7 lookup-first, req-3001, index lag 60 s ==
+   t=  0 s -> ('PO-1000', 'created')  ERP calls so far 2
+   t= 30 s -> ('PO-1001', 'created')  ERP calls so far 4
+   t= 90 s -> ('PO-1000', 'found')  ERP calls so far 5
+

@@ -1,0 +1,13 @@
+Guards    01 jitter within cap                       ok
+Guards    02 other errors not retried                ok
+Guards    03 timeout is transient                    ok
+Guards    04 breaker opens and recovers              ok
+Guards    05 bucket limits pushes                    ok
+Guards    06 approval rules                          ok
+Guards    07 description is data                     ok
+Releases  08 lost reply pushed once                  ok
+Releases  09 stale base not pushed                   ok
+Releases  10 failed post check rolls back            ok
+Releases  11 one lease per device                    ok
+Releases  12 done is not pushed again                ok
+12 tests, 12 passed

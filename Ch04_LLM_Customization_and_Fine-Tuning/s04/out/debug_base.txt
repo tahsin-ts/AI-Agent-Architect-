@@ -1,0 +1,12 @@
+old base alone, no adapter         style error 0.34336
+adapter on the base it was trained on  error 0.00041
+new base (units reordered only): max change in base output 1.3e-15
+   new base alone, no adapter      style error 0.34324
+   OLD adapter on NEW base         style error 0.45810
+   adapter retrained on new base   style error 0.00042
+new base (reordered + small drift): max change in base output 3.6e-01
+   new base alone, no adapter      style error 0.34343
+   OLD adapter on NEW base         style error 0.46303
+   adapter retrained on new base   style error 0.00278
+the shapes match, so loading never fails: A is (4, 64) and B is (32, 4) on both bases
+fixed server on base b2, adapter recorded as b1 -> base: trained on another base

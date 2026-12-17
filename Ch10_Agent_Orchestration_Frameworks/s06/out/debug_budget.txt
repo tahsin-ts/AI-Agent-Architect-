@@ -1,0 +1,8 @@
+loaded budgets: {1: 260000, 2: 185000, 3: 400000, 4: 230000, 5: 270000, 6: 300, 7: 165000, 8: 255000}
+migrate with the loaded budgets: issued 152, held 60
+budget_check thread=req-4158 team=6 amount_cents=2370000 left_cents=30000 -> held
+budget_check thread=req-4187 team=6 amount_cents=790000 left_cents=30000 -> held
+budget_check thread=req-4075 team=6 amount_cents=806000 left_cents=30000 -> held
+team 6 runs waiting: 26
+fixed loader refuses: team 6: 3 fields, expected 2
+after the export is corrected: issued 178, held 34

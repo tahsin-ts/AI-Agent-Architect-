@@ -1,0 +1,18 @@
+adapters 97, aliases 43, log rows 97
+-- needs_retrain: 28 tenants still on base-2026-03, first: [('T12', 24, 'base-2026-03'), ('T13', 25, 'base-2026-03'), ('T14', 27, 'base-2026-03')]
+-- canary_vs_prod (tenant, canary, prod, same_base):
+   ('T12', 0.91, 0.85, 0)
+   ('T13', 0.79, 0.833, 0)
+   ('T14', 0.88, 0.876, 0)
+-- promote T12: promoted
+-- promote T13: refused: canary 0.790 < prod 0.833
+-- promote T14: promoted
+-- needs_retrain after promotions: 26
+-- rollback T12: refused: no earlier version on the current base
+-- rollback T00: prod -> adapter 80
+-- rollback T39: refused: no earlier version on the current base
+-- storage_by_base (base, adapters, MB, live):
+   ('base-2026-03', 79, 7014.0, 26)
+   ('base-2026-11', 18, 1512.0, 15)
+-- unused (count, MB): (56, 4872.0)
+-- point T05 at T00's adapter: adapter belongs to another tenant

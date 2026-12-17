@@ -1,0 +1,36 @@
+PART A  one filing, scripted faults: timeout, 429, then a bad JSON reply
+claimed ('ACME-10Q', 1, 1)
+result: published
+  log (12.7, 's1 api try 1: timeout after 10 s; wait 0.1 s')
+  log (12.7, 's1 api try 2: HTTP 429; wait 0.8 s')
+  log (15.3, 's2 retry, bad reply: Unterminated string starting at: line 1 column 52 (char 51)')
+  log (15.3, 's2 retry, label: Revenue growth from the third quarter a year ago was 8.7% [M3].')
+model calls 12  simulated seconds 20.7
+Third-quarter revenue was $606.0 million [F1]. Revenue growth from the third quarter a year ago was 16.6% [M1]. Gross margin was 32.4% [M2] in the third quarter. Operating income for the quarter was $53.0 million [F5]. Operating margin was 8.7% [M3] in the quarter. Net income for the quarter was $33.7 million [F6]. Year-to-date revenue reached $1.65 billion [F3]. Source: ACME-10Q v1.
+
+PART B  worker w1 crashes after sentence 3; w2 resumes; w1 wakes late
+w1: w1 process killed | saved sentences: [1, 2, 3]
+w2 at t=60 s claims: None
+w2 at t=130 s claims: ('ACME-10Q', 1, 2)
+w2 result: published | sentence calls made by w2: 4
+w1 wakes and writes sentence 4: lease lost
+w2 job state: done
+operator re-run, w3 claims ('ACME-10Q', 1, 3) -> repeat | sentence calls: 0 | rows in published: 1
+
+PART C  earnings night: 600 filings, 4 workers, random faults
+  published              600
+  states                 {'done': 600}
+  removed_sentences      0
+  drafts_with_removed    0
+  wrong_numbers_shown    0
+  check_retries          247
+  blocked_sentences      35
+  model_calls            5327
+  tokens_in              3315360
+  tokens_out             191068
+  finish_minutes         27.1
+  api_retries            277
+
+PART D  provider outage: every call gets 503 for 5 minutes
+  plain retries   : calls during outage  212, after  337; jobs {'done': 40}; all done at 10.7 min
+  breaker + budget: calls during outage   14, after  333; jobs {'done': 40}; all done at 10.8 min

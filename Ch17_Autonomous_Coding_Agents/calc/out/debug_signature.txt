@@ -1,0 +1,12 @@
+== 2.0  raw line
+   run A : test_refund FAILED AssertionError: order 8812 at 02:14:07: expected 19.99, got 19.98
+   run B : test_refund FAILED AssertionError: order 9035 at 02:31:44: expected 19.99, got 19.98
+   A == B (same bug)      : False
+   A == timeout (other)   : False
+   agent at the top commit: STOPPED: not reproducible
+== 2.0.1 normalised
+   run A : test_refund FAILED AssertionError: order <id> at <time>: expected 19.99, got 19.98
+   run B : test_refund FAILED AssertionError: order <id> at <time>: expected 19.99, got 19.98
+   A == B (same bug)      : True
+   A == timeout (other)   : False
+   agent at the top commit: bisect starts

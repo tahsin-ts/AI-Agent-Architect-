@@ -1,0 +1,29 @@
+pilot week, design B: 976 checkpoint rows, 1128 node runs, 202 POs
+
+-- run_status: 2 rows
+    status   next_node     threads
+      done     __end__         192
+interrupted     approve           8
+
+-- waiting_too_long: 2 rows
+    thread      amount        days
+  req-0037       15800         5.8
+  req-0060       10150         5.1
+
+-- ran_again: 5 rows
+      node     threads  extra_runs
+   approve          85          90
+   extract          18          18
+     price          17          17
+  issue_po          10          10
+    notify           9           9
+
+-- duplicate_pos: 10 rows
+   request         pos     numbers      vendor      amount     minutes
+  req-0165           2  PO-1169 PO-1170    Fabrikam       23700         0.5
+  req-0125           2  PO-1129 PO-1130   Northwind       11600         0.5
+  req-0086           2  PO-1088 PO-1089    Fabrikam        7900         0.5
+  req-0004           2  PO-1005 PO-1006    Fabrikam        7900         0.5
+  req-0102           2  PO-1105 PO-1106   Northwind        5800         0.5
+  req-0166           2  PO-1171 PO-1172   Northwind        3100         0.5
+  ... 4 more

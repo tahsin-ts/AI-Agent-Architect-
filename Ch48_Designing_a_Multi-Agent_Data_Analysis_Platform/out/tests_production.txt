@@ -1,0 +1,13 @@
+PASS  scope shows own region only
+PASS  scope hides email
+PASS  scope blocks main.* reads
+PASS  retry recovers from 503s
+PASS  retry stops at the deadline
+PASS  breaker opens and recovers
+PASS  bucket refuses a burst
+PASS  cache key includes scope and version
+PASS  cache never crosses scope
+PASS  brownout gives error, no number
+PASS  report posted once after a crash
+PASS  audit rows match what happened
+12/12 passed

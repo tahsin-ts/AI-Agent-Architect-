@@ -1,0 +1,20 @@
+1. POISON REQUEST: no quantity, extract raises every time
+   first runner: 1440 tries in 24 h, 1440 model calls, requester told: no
+   production:   3 tries, 3 model calls, status failed, requester told at minute 2: 'req-0701 failed at extract: no quantity in the request'
+
+2. MANAGER AWAY: 15% of approvers answer only after 10 days
+   first runner: p95 wait 240 h, longest 240 h, waiting over 4 days: 6
+   production:   p95 wait 98 h, longest 100 h, reminders 7, escalated 6
+
+3. CONFLICTING ANSWERS: approve on a phone, reject on a laptop, same second
+   first runner: POs 1; history 1:price:- 2:approve:- 3:__end__:no 4:notify:yes 5:__end__:yes (step 3 says rejected, step 4 issued)
+   production:   POs 1; phone -> done; laptop racing -> conflict (req-0700 step 4 already written); laptop after -> conflict
+
+4. SELF-APPROVAL: the requester opens a forwarded link
+   first runner: approved by a.silva, POs 1
+   production:   a.silva -> forbidden, intern7 -> forbidden, POs 0
+
+5. LARGE STATE: 30% of requests attach a 300 KB quote
+   first runner: checkpoints 90.2 MB a week
+   production:   checkpoints 0.182 MB + blobs 18.0 MB stored once
+

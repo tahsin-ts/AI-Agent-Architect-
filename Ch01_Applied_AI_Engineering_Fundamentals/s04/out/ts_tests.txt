@@ -1,0 +1,11 @@
+ok   pounds, brackets and EU format to minor units
+ok   one decimal and no decimals
+ok   junk is null, not zero
+ok   floats get this wrong, minor units do not
+ok   a good invoice has no problems
+ok   c/f total read as the answer is caught by the lines
+ok   queue: bank change first, then larger amounts
+ok   save with the version seen is 200
+ok   second clerk with an old version gets 409
+ok   an edit that breaks the sums is 422 and not saved
+10/10 passed

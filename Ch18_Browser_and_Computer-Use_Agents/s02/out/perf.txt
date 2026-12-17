@@ -1,0 +1,2 @@
+office-1280x800@1x     screenshot+shrink    5.5 ms   marked    5.1 ms   pixel diff  0.01 ms
+macbook-1440x900@2x    screenshot+shrink   46.1 ms   marked   44.6 ms   pixel diff  0.01 ms

@@ -1,0 +1,15 @@
+test_first_shipped_underpays_dunmore (__main__.Debug.test_first_shipped_underpays_dunmore) ... ok
+test_line_check_posts_no_wrong_totals (__main__.Debug.test_line_check_posts_no_wrong_totals) ... ok
+test_bank_change_and_instructions_held (__main__.Service.test_bank_change_and_instructions_held) ... ok
+test_both_down_goes_to_review_not_lost (__main__.Service.test_both_down_goes_to_review_not_lost) ... ok
+test_outage_falls_back_to_c (__main__.Service.test_outage_falls_back_to_c) ... ok
+test_parse_strips_fences_and_wants_all_keys (__main__.Service.test_parse_strips_fences_and_wants_all_keys) ... ok
+test_resent_invoice_goes_to_review (__main__.Service.test_resent_invoice_goes_to_review) ... ok
+test_retry_then_success (__main__.Service.test_retry_then_success) ... ok
+test_same_pdf_twice_is_one_call (__main__.Service.test_same_pdf_twice_is_one_call) ... ok
+test_us_model_refused_at_start (__main__.Service.test_us_model_refused_at_start) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.440s
+
+OK

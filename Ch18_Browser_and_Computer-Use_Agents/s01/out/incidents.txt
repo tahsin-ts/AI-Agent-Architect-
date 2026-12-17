@@ -1,0 +1,11 @@
+incident                          agent       result                                              bookings    time
+I1 confirmation after 9.5 s       grounded    unconfirmed: no confirmation; check first (rebooke         2    8.0s
+I1 confirmation after 9.5 s       production  ok: BF-25564 (found after reload)                          1    8.3s
+I2 date field reformats           grounded    stopped: AssertionError: pickup date holds '16/05/         0    0.0s
+I2 date field reformats           production  ok: BF-25564                                               1    0.4s
+I3 loading dialog over the form   grounded    crash: StopIteration                                       -    0.0s
+I3 loading dialog over the form   production  ok: BF-25564                                               1    2.2s
+I4 session expired: sign-in page  grounded    stopped: LookupError: no textbox 'pickup date' aft         0    8.0s
+I4 session expired: sign-in page  production  stopped: login required: hand to session layer             0    0.0s
+I5 job delivered twice            grounded    ok: BF-25162                                               2    0.4s
+I5 job delivered twice            production  ok: BF-25564 (already booked, nothing done)                1    0.0s

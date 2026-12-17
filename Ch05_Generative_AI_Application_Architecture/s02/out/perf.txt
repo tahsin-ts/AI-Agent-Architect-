@@ -1,0 +1,6 @@
+gateway          calls  us per call  bytes per call kept
+Gateway          5,000          4.5                  586
+Gateway         30,000          4.2                  601
+ProdGateway      5,000          5.1                  586
+ProdGateway     30,000          4.8                  601
+model latency for comparison: 1,310-6,350 ms per call (mock providers, from Step 7)

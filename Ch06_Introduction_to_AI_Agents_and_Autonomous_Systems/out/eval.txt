@@ -1,0 +1,4 @@
+220 requests: book 53, chat 16, email 10, list 31, move 40, task 55, weather 15
+prototype       correct  16/220 (  7.3%)  false claims 147  not finished 12  API calls/request 1.00
+juno_no_memory  correct 180/220 ( 81.8%)  false claims   0  not finished  0  API calls/request 2.25
+juno            correct 220/220 (100.0%)  false claims   0  not finished  0  API calls/request 2.47

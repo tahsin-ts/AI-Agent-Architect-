@@ -1,0 +1,20 @@
+== v1: html 551 chars, page model 184 chars
+e1 heading "Bayline Freight · Pickups"
+e2 textbox "Pickup date"
+e3 textbox "Pallets"
+e4 textbox "Your reference"
+e5 button "Book pickup"
+e6 button "Cancel pickup PK-20417"
+e7 status ""
+== v2: html 607 chars, page model 198 chars
+e1 heading "Bayline Freight · Pickups"
+e2 textbox "Pickup date"
+e3 textbox "Number of pallets"
+e4 textbox "Reference"
+e5 button "Cancel pickup PK-20417" = Cancel
+e6 button "Book pickup"
+e7 status ""
+== v3: html 740 chars, page model 107 chars
+e1 heading "Bayline Freight · Pickups"
+e2 dialog "Cookie settings" = We use cookies.
+e3 button "Accept all"

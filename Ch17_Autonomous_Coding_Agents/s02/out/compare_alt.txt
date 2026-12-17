@@ -1,0 +1,22 @@
+sample repo (with getattr plugin)
+   scoped:     4 files, tests 0/1, contract CHANGED, failing test_shop
+   production: ok, 4 files, tests 6/6, contract same
+I1 re-export through billing/__init__.py
+   scoped:     5 files, tests 0/2, contract CHANGED, failing test_quotes, test_shop
+   production: ok, 6 files, tests 6/6, contract same
+I2 star import
+   scoped:     5 files, tests 1/2, contract CHANGED, failing test_shop
+   production: ok, 5 files, tests 6/6, contract same
+I3 call through an object the index cannot type
+   scoped:     5 files, tests 1/2, contract CHANGED, failing test_shop
+   production: ok, 4 files, tests 6/6, contract same
+I4 new name already taken
+   scoped:     4 files, tests 1/2, contract CHANGED, failing test_shop
+   production: refused: name taken, 0 files, tests 6/6, contract same
+I5 branch moved between plan and write
+   scoped:     4 files, tests 0/1, contract CHANGED, failing test_shop
+   production: ok, 4 files, tests 5/5, contract same
+relative import (Step 5.6)
+   scoped:     5 files, tests 1/2, contract CHANGED, failing test_shop
+   production: ok, 5 files, tests 6/6, contract same
+left the repo green with the contract unchanged: scoped 0/7, production 7/7

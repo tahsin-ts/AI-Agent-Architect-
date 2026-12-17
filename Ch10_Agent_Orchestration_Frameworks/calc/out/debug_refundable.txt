@@ -1,0 +1,13 @@
+rules C as shipped, fare tool unchanged
+   accepted          1861 (93.0%)
+   revision limit     139 (7.0%)
+   corporate among revision-limit runs: 139
+   trace TR-6002:
+     critic verdict=revise target=flights fare=412 refundable=False revisions=0
+     critic verdict=revise target=flights fare=412 refundable=False revisions=1
+     critic verdict=revise target=flights fare=412 refundable=False revisions=2
+
+fare tool with refundable filter, constraint passed
+   accepted          2000 (100.0%)
+   corporate among revision-limit runs: 0
+

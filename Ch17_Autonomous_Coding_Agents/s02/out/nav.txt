@@ -1,0 +1,26 @@
+Q1 Where is billing's calc_total defined?
+   grep : shop/inventory.py:1, shop/billing/tax.py:3  WRONG
+   index: shop/billing/tax.py:3  ok
+Q2 Who calls billing's calc_total?
+   grep : checkout, invoice_line  WRONG
+   index: checkout, daily, invoice_line  ok
+Q3 Who calls inventory's calc_total?
+   grep : checkout, invoice_line  WRONG
+   index: checkout  ok
+Q4 What does checkout() call in the repo?
+   grep : calc_total (inventory), calc_total (tax)  ok
+   index: calc_total (inventory), calc_total (tax)  ok
+Q5 Which tests exercise billing's calc_total?
+   grep : test_api_contract  WRONG
+   index: test_api_contract, test_checkout, test_daily, test_invoice, test_pricing_hook, test_units  ok
+correct: grep 1/5, index 5/5
+flagged: shop/plugins.py:8 looks up a name in shop.billing.tax at run time (inside pricing_hook)
+
+context for the rename, keyword top 3 files -> 2/5 needed files
+   shop/checkout.py, shop/billing/invoice.py, shop/api.py
+repo map, 260 characters, ranked from shop.billing.tax.calc_total -> 5/5 needed files
+   shop/billing/tax.py:3  calc_total(subtotal, country)
+   shop/billing/invoice.py:3  invoice_line(item, qty, country)
+   shop/checkout.py:4  checkout(cart, country)
+   shop/plugins.py:4  pricing_hook()  [getattr]
+   shop/reports.py:3  daily(orders)

@@ -1,0 +1,3 @@
+claims + periods + guard over 600 drafts: median 0.19 ms, p99 0.38 ms per draft [M]
+job queue, 2000 drafts (claim + 7 checkpoints + publish): 25.59 ms per draft, 39 drafts/s on one SQLite file [M]
+whole simulated night (600 filings, mock model): 18.9 s of real time [M]; simulated finish 27.1 min

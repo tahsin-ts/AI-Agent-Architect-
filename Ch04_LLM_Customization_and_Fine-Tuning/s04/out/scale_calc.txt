@@ -1,0 +1,9 @@
+adapter size 84 MB [D]
+ tenants  adapters GB  fit on 1 GPU  pool GPUs  $ a month  merged GPUs  retrain all $
+      40          3.4           yes         13     23,725           80             50
+     400         33.6      no, tier        119    217,175          800            500
+    4000        335.5      no, tier       1178  2,149,850         8000          5,000
+a base upgrade means retraining every adapter: the last column is the bill for one upgrade [D]
+rank  8:    42 MB each; 4,000 tenants     168 GB
+rank 16:    84 MB each; 4,000 tenants     336 GB
+rank 64:   336 MB each; 4,000 tenants    1342 GB

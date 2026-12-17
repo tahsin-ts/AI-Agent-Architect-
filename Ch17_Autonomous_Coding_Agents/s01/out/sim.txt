@@ -1,0 +1,1 @@
+900 rows (300 tasks x 3 designs), 75 distinct executions, 25.5 s

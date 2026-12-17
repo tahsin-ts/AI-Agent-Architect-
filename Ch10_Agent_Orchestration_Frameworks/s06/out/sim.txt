@@ -1,0 +1,9 @@
+preflight: stranded [('purchase_order@1', 'approve', 212)] -> {'ship': True, 'missing': []}
+replay gate: {'replayed': 300, 'changed': 29, 'unexpected': 0, 'ship': True}
+migration: {'migrated': 212, 'held': 0, 'halted_at': None}; graph of every waiting run: ['purchase_order@2']
+  after   8 h: issued 122, held  1, waiting  89
+  after  24 h: issued 170, held 19, waiting  23
+  after  48 h: issued 176, held 22, waiting  14
+  after  96 h: issued 176, held 23, waiting  13
+  all answered by 109 h: issued 179, held 33, ERP POs 179, manager asks 212, finance mails 33
+  teams over budget: none; left per team $ {1: 11840, 2: 5840, 3: 54770, 4: 2570, 5: 14370, 6: 10910, 7: 5060, 8: 910}

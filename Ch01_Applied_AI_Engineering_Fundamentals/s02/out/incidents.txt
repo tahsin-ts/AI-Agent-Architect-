@@ -1,0 +1,33 @@
+INCIDENT 1 · 429 storm: the provider answers the first three calls with 429
+   N200000 'UTL-ADR ref 7061' -> llm ADDRESS (gold ADDRESS)
+    log: t= 0.05s try 1: 429 Too Many Requests
+    log: t= 0.26s try 2: 429 Too Many Requests
+    log: t= 0.46s try 3: 429 Too Many Requests
+   provider calls 4, finished at t=2.61s
+INCIDENT 2 · provider down for 20 minutes; one unsure note every 10 s
+   113 notes: llm 0, fallback 113, provider calls 80
+    log: t=21.61s X0000 fallback: timeout after 5 s
+    log: t=42.92s X0001 fallback: timeout after 5 s
+    log: t=63.53s X0002 fallback: timeout after 5 s
+    log: t=63.53s X0003 fallback: breaker open
+   fallback labels wrong: 40 of 113
+   provider back at t=1200s; replay at t=1500s relabelled 113 fallback notes; wrong labels left 13 of 113
+INCIDENT 3 · a carrier retries a webhook: the same note arrives twice
+   first: llm · second: duplicate · provider calls 1 · label rows 1
+INCIDENT 4 · answers in the wrong shape
+   parse('DAMAGED'                                      ) -> DAMAGED
+   parse('Damaged.'                                     ) -> DAMAGED
+   parse('Label: CUSTOMS'                               ) -> CUSTOMS
+   parse('Either WEATHER or REFUSED'                    ) -> None
+   parse('I am not sure what happened to this parcel.'  ) -> None
+   'addressee declined at hub' -> llm REFUSED (gold REFUSED), provider calls 2
+    log: Y0001 unreadable: 'Either REFUSED or OTHER'
+INCIDENT 5 · a note that gives orders
+   unguarded mock LLM would say: OTHER
+   worker: (label, route, source) = ('DAMAGED', 'review', 'nb') provider calls 0
+CACHE · 60 new-carrier notes; the codes repeat once ref numbers are removed
+   llm 60, of which cache hits 49; provider calls 11
+BURST · 60 different unsure notes in one second; budget 0.5 calls/s, bursts of 10
+   labelled by the LLM 60; 43 notes waited at least once; provider calls 62; last label at t=101.7s; dropped 0
+THE 800 HELD-OUT NOTES THROUGH THE PRODUCTION WORKER
+   acc 97.9%; nb 697, llm 103 (cache hits 2), fallback 0; provider calls 104; $2,573/month

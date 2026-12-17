@@ -1,0 +1,9 @@
+== renderer 1.4, lint on the spec as written
+   lint stopped 28; misleading bar/area charts shown 0 of 1,000
+== renderer 2.0, lint on the spec as written
+   lint stopped 28; misleading bar/area charts shown 294 of 1,000
+   example c0000: model spec {mark: bar, values: [101.3, 98.8, 102.6, 98.2, 101.6, 98.0]}
+   resolved by 2.0: y_zero=False, y axis from 98.0
+   data change 4.7%, lie factor 1065 (1 is honest)
+== renderer 2.0, lint on the resolved spec (fix)
+   lint stopped 322; misleading bar/area charts shown 0 of 1,000

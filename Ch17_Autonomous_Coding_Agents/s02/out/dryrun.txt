@@ -1,0 +1,32 @@
+== Q1: names in shop/checkout.py and shop/reports.py ==
+   definitions named calc_total: ['shop.inventory.calc_total', 'shop.billing.tax.calc_total']
+   ref ('shop/checkout.py', 6, 23, 'call', 'shop.checkout.checkout')
+   ref ('shop/reports.py', 1, 29, 'import', None)
+   ref ('shop/reports.py', 4, 21, 'call', 'shop.reports.daily')
+   ref ('shop/billing/invoice.py', 1, 29, 'import', None)
+   ref ('shop/billing/invoice.py', 4, 12, 'call', 'shop.billing.invoice.invoice_line')
+   ref ('shop/billing/tax.py', 3, 4, 'def', None)
+   shop/checkout.py: {'t': 'shop.billing.tax', 'stock_total': 'shop.inventory.calc_total', 'checkout': 'shop.checkout.checkout'}
+   shop/reports.py: {'gross': 'shop.billing.tax.calc_total', 'daily': 'shop.reports.daily'}
+
+== Q2: callers, lookups, reach ==
+   callers: ['shop.billing.invoice.invoice_line', 'shop.checkout.checkout', 'shop.reports.daily']
+   run-time lookups: ['shop.plugins.pricing_hook']
+   reaches: 11 units, of them tests: 6
+   repo map at 260 chars has 5 rows
+
+== Q3: symbol rename spots ==
+   shop/billing/invoice.py:1 col 29: 'from shop.billing.tax import calc_total' -> text at col: 'calc_total'
+   shop/billing/invoice.py:4 col 12: 'total = calc_total(item["price"] * qty, country)' -> text at col: 'calc_total'
+   shop/billing/tax.py:3 col 4: 'def calc_total(subtotal, country):' -> text at col: 'calc_total'
+   shop/checkout.py:6 col 23: 'return {"total": t.calc_total(subtotal, country), "units": s' -> text at col: 'calc_total'
+   shop/reports.py:1 col 29: 'from shop.billing.tax import calc_total as gross' -> text at col: 'calc_total'
+   shop/reports.py:4 col 21: 'return round(sum(gross(o["subtotal"], o["country"]) for o in' -> text at col: 'gross(o["s'
+   alias added to tax.py: True; review: ['shop/api.py:6', 'shop/config.json:1', 'tests/test_shop.py:20']
+
+== Q5: production rename on the incident variants ==
+   I1 alias chain: shop.billing.calc_total -> shop.billing.tax.calc_total
+   I2 promo.py names from the star: ['calc_total']
+   I3 unresolved .calc_total: [('shop/batch.py', 9, 'calc_total')]
+   I4 taken(): ['shop/billing/tax.py']
+   I5 ok: re-planned, changed since plan: shop/reports.py

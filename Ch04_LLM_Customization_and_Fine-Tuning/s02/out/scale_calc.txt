@@ -1,0 +1,10 @@
+tokens per training line ~79 [M]
+scale   raw rows     kept  review rows   hours  review $  train tok   job $  dedup s*
+  1x       2,747    1,453          948     5.3       158       0.3M       2       0.2
+ 10x      27,470   14,530        9,480    52.7     1,580       2.9M      23       3.6
+100x     274,700  145,300       94,800   526.7    15,800      29.1M     233      36.0
+* dedup with MinHash LSH grows about linearly [A]; the plain inverted index measured 10.3 s at 8x (perf.txt)
+review once, keep forever: after the first full audit only NEW rows need review each week [D]
+  1x  new rows a week      116  review ~   0.4 h  (~$13)
+ 10x  new rows a week    1,162  review ~   4.2 h  (~$126)
+100x  new rows a week   11,624  review ~  42.1 h  (~$1,264)

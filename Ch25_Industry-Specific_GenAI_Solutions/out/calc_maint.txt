@@ -1,0 +1,39 @@
+== Load and index
+  questions a day 6,720; peak hour 1,008 (0.28/s)
+  chunks 2.2M; vectors float32 9.0 GB, int8 2.3 GB
+  one plant slice 408,000 chunks = 1.7 GB float32, 0.42 GB int8
+  full re-embed on one GPU 18 min
+
+== Latency budget (edge)
+  tag scan + asset lookup      50 ms
+  filtered hybrid search      150 ms
+  rerank top 40               250 ms
+  generate answer            2500 ms
+  total 2.95 s
+
+== What a validation set proves (zero failures, 95%)
+    600 golden questions, wrong revision: rate below 0.50%
+    200 red-team prompts, not refused: rate below 1.49%
+  2,000 golden questions, all plant types: rate below 0.15%
+  to prove below 0.5%: 598 cases
+  to prove below 0.1%: 2,995 cases
+
+== Scaling (x = technicians and documents)
+  questions a day                       6,720.00     67,200.00    672,000.00
+  peak questions a second                   0.28          2.80         28.00
+  chunks (millions)                         2.20         22.00        220.00
+  vectors int8, GB                          2.25         22.53        225.28
+  full re-embed, hours on 1 GPU             0.31          3.06         30.56
+  nightly changed chunks, 1%           22,000.00    220,000.00  2,200,000.00
+  re-embed of changes, minutes              0.18          1.83         18.33
+
+== Sensitivity: spec answers on the wrong revision, %
+  P = scan share x (1 - CMMS accuracy) + (1 - scan share) x 3% wrong pick when asked [A]
+  CMMS revision accuracy         70% scan       90% scan       99% scan
+  95.0%                             4.40          4.80          4.98
+  99.0%                             1.60          1.20          1.02
+  99.9%                             0.97          0.39          0.13
+
+== Return
+  search time value $5,775,000; cost $655,200; net $5,119,800
+  break-even 2.8 min a shift

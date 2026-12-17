@@ -1,0 +1,10 @@
+design                     answered accounted searches  dup % $ mean p95 min
+loop, cap 100                 82.5%     82.5%     43.2   3.9%   4.95    25.0
+loop, cap 200                 82.1%     82.1%     61.0  23.6%  12.51    50.0
+loop, cap 400                 84.0%     84.0%    100.8  41.8%  33.35   100.0
+plan + ledger + stop rules    83.2%    100.0%     30.3   0.0%   0.69     6.0
+
+sensitivity: planned design by empty rounds before stop
+  stop after 1 empty round(s): answered 66.1%, searches 22.1, $ 0.51, p95 4.5 min
+  stop after 2 empty round(s): answered 83.2%, searches 30.3, $ 0.69, p95 6.0 min
+  stop after 3 empty round(s): answered 88.7%, searches 32.7, $ 0.74, p95 7.5 min

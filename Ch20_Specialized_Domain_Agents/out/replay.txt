@@ -1,0 +1,10 @@
+                                     old agent  production
+numbers shown                             1400        1400
+wrong numbers shown                         96           0
+drafts with a wrong number                  81           0
+drafts with a rating sentence               12           0
+rating sentences blocked by guard            -          12
+sentences removed, not shown                 -           0
+check retries                                -          94
+model calls                                200        1780
+finish time, 4 workers (min)                 -         9.1

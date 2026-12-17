@@ -1,0 +1,23 @@
+REPLY F (never rated): probability by beta [D]
+  beta 0.1  P(F) 0.000  (SFT 0.050)   P(D, the false refund promise) 0.000  (SFT 0.150)
+  beta 0.5  P(F) 0.020  (SFT 0.050)   P(D, the false refund promise) 0.005  (SFT 0.150)
+  beta 1.0  P(F) 0.039  (SFT 0.050)   P(D, the false refund promise) 0.035  (SFT 0.150)
+  beta 2.0  P(F) 0.047  (SFT 0.050)   P(D, the false refund promise) 0.076  (SFT 0.150)
+
+RATER SHARE -> TARGET MARGIN beta*h = log(q/(1-q)) [D]
+  q = 0.6   target 0.41
+  q = 0.75  target 1.10
+  q = 0.9   target 2.20
+  q = 0.99  target 4.60
+  q = 1.0   target infinite (keeps pushing)
+
+DATA [A] 9,000 pairs x $0.4 = $3,600; 40,000 thumbs from agents, free but unpaired
+  SFT on 6,000 chats                       forward passes    6,000  tokens    2.5M
+  DPO on 9,000 pairs                       forward passes   36,000  tokens   15.1M
+  KTO on 40,000 thumbs                     forward passes   80,000  tokens   33.6M
+  RLHF with PPO, 20k samples x 4 epochs    forward passes  240,000  tokens  100.8M
+
+GPU HOURS on one 80 GB GPU at 2,500 tokens a second with LoRA [A]
+  DPO, 2 epochs    3.4 h  -> $8 at $2.50 an hour [A]
+  KTO, 2 epochs    7.5 h  -> $19 at $2.50 an hour [A]
+  PPO             11.2 h  -> $28 at $2.50 an hour [A]

@@ -1,0 +1,10 @@
+design                      GPUs   $/month  cold start
+A merged, one per tenant      81   147,825    ~8 s [A]  16 GB copy per tenant
+B one base + hot-swap         13    23,725 ~0.04 s [A]  84 MB adapter read
+C hybrid: top 3 merged        15    27,375       mixed  top 3 send 48%
+C hybrid: top 5 merged        17    31,025       mixed  top 5 send 59%
+pool slots for 99% hits: 39
+new tenant: A adds 2 GPUs ($3,650/month); B adds an 84 MB file
+batching loss 5%: pool needs 12 GPUs ($21,900)
+batching loss 15%: pool needs 13 GPUs ($23,725)
+batching loss 30%: pool needs 16 GPUs ($29,200)

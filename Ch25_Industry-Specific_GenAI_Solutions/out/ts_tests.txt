@@ -1,0 +1,9 @@
+Review     01 parses a ready verdict                 ok
+Review     02 rejects an unknown verdict             ok
+Review     03 no Approve on escalate                 ok
+Review     04 no self-approval above LOW             ok
+Review     05 engineer cannot approve MEDIUM         ok
+Review     06 retries once on 503, same key          ok
+Review     07 409 means stale, no retry              ok
+Review     08 gives up after two timeouts            ok
+8 tests, 8 passed

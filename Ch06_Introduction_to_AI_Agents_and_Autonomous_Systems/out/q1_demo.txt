@@ -1,0 +1,7 @@
+clean reply            attempts=1 waits=0    -> tool:create_task
+JSON in a code fence   attempts=1 waits=0    -> tool:create_task
+truncated JSON         attempts=2 waits=0    -> tool:create_task
+wrong shape            attempts=2 waits=0    -> tool:create_task
+rate limited once      attempts=2 waits=0.5  -> tool:create_task
+four timeouts          attempts=4 waits=3.5  -> LLMError (gave up after 4 attempts)
+bad API key            attempts=1 waits=0    -> LLMError (HTTP 401)

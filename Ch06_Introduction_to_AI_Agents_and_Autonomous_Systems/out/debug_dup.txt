@@ -1,0 +1,27 @@
+== A. replay the whole run
+   t=1000 w1 J7 s1 find_free_slot ok 09:00
+   t=1000 w1 J7 s2 create_event ok E1
+   t=1000 w1 J7 s2 CRASH worker died after create_event
+   t=1061 w2 J7 s1 find_free_slot ok 10:00
+   t=1061 w2 J7 s2 create_event ok E2
+   t=1061 w2 J7 s3 done, 2 tool calls
+   reply: Booked Meeting with Priya on friday at 10:00 (event E2).
+   calendar: E1 09:00, E2 10:00; deduped by calendar: 0
+== B. key = hash of tool + args
+   t=1000 w1 J7 s1 find_free_slot ok 09:00
+   t=1000 w1 J7 s2 create_event ok E1 key=h5407fd
+   t=1000 w1 J7 s2 CRASH worker died after create_event
+   t=1061 w2 J7 s1 find_free_slot ok 10:00
+   t=1061 w2 J7 s2 create_event ok E2 key=h3ae074
+   t=1061 w2 J7 s3 done, 2 tool calls
+   reply: Booked Meeting with Priya on friday at 10:00 (event E2).
+   calendar: E1 09:00, E2 10:00; deduped by calendar: 0
+== C. checkpoint + key = job:step
+   t=1000 w1 J7 s1 find_free_slot ok 09:00
+   t=1000 w1 J7 s2 create_event ok E1 key=J7:2
+   t=1000 w1 J7 s2 CRASH worker died after create_event
+   t=1061 w2 J7 s1 resume from checkpoint (w2)
+   t=1061 w2 J7 s2 create_event ok E1 key=J7:2
+   t=1061 w2 J7 s3 done, 2 tool calls
+   reply: Booked Meeting with Priya on friday at 09:00 (event E1).
+   calendar: E1 09:00; deduped by calendar: 1

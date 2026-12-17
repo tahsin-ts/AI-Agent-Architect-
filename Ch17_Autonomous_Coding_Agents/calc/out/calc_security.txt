@@ -1,0 +1,6 @@
+outside-triggered runs: 30/week; each waits for a maintainer label
+added time per run: 25 ms (policy 0.05 ms, proxy on 20% of calls 24 ms, scanner 1.0 ms)
+PRs needing a maintainer gate: 16/week at 6 min each = 1.6 h/week
+   1x runs:   200/week, gates   16 =  1.6 h, canary checks   200, red-team replay 100 attacks/night
+   3x runs:   600/week, gates   48 =  4.8 h, canary checks   600, red-team replay 300 attacks/night
+  10x runs:  2000/week, gates  160 = 16.0 h, canary checks  2000, red-team replay 1000 attacks/night

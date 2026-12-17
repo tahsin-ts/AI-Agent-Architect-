@@ -1,0 +1,4 @@
+attempts: 503 -> 200 | keys used: 1
+parsed: done find_free_slot:true, create_event:true
+view: {"kind":"done","text":"Booked Meeting with Priya on friday at 09:00 (event E1).","receipts":["create_event E1"]}
+same as toView: true

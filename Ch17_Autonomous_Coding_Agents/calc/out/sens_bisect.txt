@@ -1,0 +1,7 @@
+office-runner flake rate:   5%     10%     20%     40%
+   today          93.6%   88.9%   79.0%   62.8%
+   repeats x3    100.0%  100.0%   99.6%   97.9%
+   fix           100.0%  100.0%  100.0%  100.0%
+history length, culprit anywhere:   16      64     256    1024
+   today          79.8%   70.5%   63.2%   57.2%
+   fix           100.0%  100.0%  100.0%  100.0%

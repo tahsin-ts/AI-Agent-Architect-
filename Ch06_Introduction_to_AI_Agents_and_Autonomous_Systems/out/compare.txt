@@ -1,0 +1,23 @@
+design          correct  calls/req  est. s/req
+agent       220/220 100.0%       2.17        1.63
+workflow    220/220 100.0%       1.00        0.75
+est. s/req = calls x 0.75 s per model call [A]
+
+Two-part requests
+Book 30 min with omar monday and add a task to send the deck by monday
+  agent    ok   4 calls
+    Booked Meeting with Omar on monday at 09:00 (event E1). Added
+    'send the deck', due monday (task T1).
+  workflow MISS 1 calls
+    Booked Meeting with Omar on monday at 09:00 (event E1).
+Add a task to call the bank by friday and show my open tasks
+  agent    ok   3 calls
+    Added 'call the bank', due friday (task T1). You have 1 open:
+    call the bank.
+  workflow MISS 1 calls
+    Added 'call the bank', due friday (task T1).
+What's the weather in Dhaka and show my open tasks
+  agent    ok   3 calls
+    Dhaka: 27 C, clear. You have 0 open: nothing.
+  workflow MISS 1 calls
+    Dhaka: 27 C, clear.

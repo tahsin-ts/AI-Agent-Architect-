@@ -1,0 +1,6 @@
+part                                                     median        max
+sandbox run, one test file (sandbox.py)                 12.3 ms    15.6 ms
+production run, limits + marker (prod_sandbox.py)       17.3 ms    18.0 ms
+compress() on a 6,972-char log                          13.5 us   158.1 us
+guards check() on one patch                             39.0 us   332.5 us
+Python 3.13, one core; a real CI runner adds container start-up (see Step 8, [A])

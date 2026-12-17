@@ -1,0 +1,18 @@
+1 ready, peer approves
+  old: Approve shown
+  new: Approve, "MEDIUM risk 5.5", send: approved [200]
+2 ready, requester clicks
+  old: Approve shown
+  new: no Approve, "MEDIUM risk 5.5 (you cannot approve your own change)", send: -
+3 escalated
+  old: Approve shown
+  new: no Approve, "Sent to an engineer: no progress", send: -
+4 stale base
+  old: Approve shown
+  new: no Approve, "Config changed since the check; re-checking", send: -
+5 503 then ok
+  old: Approve shown
+  new: Approve, "MEDIUM risk 5.5", send: approved [503 -> 200]
+6 diff missing
+  old: Approve shown
+  new: rejected: diff is not a list of text

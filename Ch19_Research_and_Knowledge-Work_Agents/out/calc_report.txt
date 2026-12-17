@@ -1,0 +1,21 @@
+reports with a contradicting figure [S]: one call 39.4%, figures by id 0.0%
+truncated one-call reports [D]: P(output > 16,000) = 6.7%
+one call writing time [D]: 14,200 / 26 = 9.1 min
+  outline                        20.0 s
+  packs                           2.0 s
+  8 sections, parallel           69.2 s
+  checker + 20% retried once     31.8 s
+  summary + editor pass          51.9 s
+  pipeline total [D]            175.0 s = 2.9 min
+tokens in: one call 180,000; pipeline 136,000 [D]
+$ per report [D]: one call 0.75; pipeline 0.95 (checker 0.04)
+editor time 45 -> 15 min [A]: saves $30.00 per report, against $0.20 more in model calls
+sensitivity: one-call contradiction rate [S], stale share x pick rate
+  stale  3.0%: pick 10%, 20%, 40%:  16.5%   24.2%   33.7%
+  stale  5.5%: pick 10%, 20%, 40%:  25.8%   39.1%   53.0%
+  stale 10.0%: pick 10%, 20%, 40%:  39.7%   57.8%   72.4%
+scaling 250 -> 25,000 reports a week [D] (1x, 10x, 40x, 100x)
+     250/week:   0.55 calls a minute on average,     2.2 at peak, $      238 a week, editor      62 h a week
+   2,500/week:   5.51 calls a minute on average,    22.0 at peak, $    2,378 a week, editor     625 h a week
+  10,000/week:  22.02 calls a minute on average,    88.1 at peak, $    9,513 a week, editor   2,500 h a week
+  25,000/week:  55.06 calls a minute on average,   220.2 at peak, $   23,782 a week, editor   6,250 h a week

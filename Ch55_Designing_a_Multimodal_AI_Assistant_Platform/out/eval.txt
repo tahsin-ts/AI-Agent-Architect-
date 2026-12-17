@@ -1,0 +1,17 @@
+id  needs           first assistant                         v2 assistant
+Q1  table           WRONG  22 Nm                            ok     18 Nm
+Q2  table + photo   WRONG  4.6 kg                           ok     3.8 kg
+Q3  text            ok     condenser fan motor overcurrent  ok     condenser fan motor overcurrent
+Q4  figure          refuse not found                        ok     TB1-4
+Q5  scanned table   refuse not found                        ok     5 A slow-blow
+Q6  text            ok     20 x 25 x 2 in                   ok     20 x 25 x 2 in
+Q7  figure          refuse not found                        ok     3,400 CFM
+Q8  table           WRONG  6 K                              ok     5 K
+Q9  no manual       WRONG  22 Nm                            ok     REFUSE
+Q10 scanned + voice refuse not found                        ok     7.5 uF
+Q11 figure          refuse not found                        refuse REFUSE
+base  correct 2/11  confident wrong 4  right page in top k: 8/10
+v2    correct 10/11  confident wrong 0  right page in top k: 10/10
+v2 ask: 0.36 ms average over 11 questions, 30 live chunks
+Q9 refused: no manual for AH-250 in the library
+Q11 refused: value not stated next to the asked-for item; figure on p13 may show it

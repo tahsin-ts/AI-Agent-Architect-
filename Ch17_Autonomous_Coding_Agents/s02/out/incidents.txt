@@ -1,0 +1,26 @@
+I1 re-export through billing/__init__.py
+   before: compiles yes, tests 5/6 (failing test_quotes), contract same
+   after:  ok; compiles yes, tests 6/6, contract same
+           check by hand: shop/api.py:6
+           check by hand: tests/test_shop.py:17
+I2 star import
+   before: compiles yes, tests 5/6 (failing test_promo), contract same
+   after:  ok; compiles yes, tests 6/6, contract same
+           check by hand: shop/api.py:6
+           check by hand: tests/test_shop.py:17
+I3 call through an object the index cannot type
+   before: compiles yes, tests 5/6 (failing test_batch), contract same
+   after:  ok; compiles yes, tests 6/6, contract same
+           check by hand: shop/api.py:6
+           check by hand: tests/test_shop.py:17
+           check by hand: shop/batch.py:9 .calc_total()
+I4 new name already taken
+   before: compiles yes, tests 1/6 (failing test_api_contract, test_checkout, test_daily, test_invoice, test_units), contract CHANGED
+   after:  refused: name taken; compiles yes, tests 6/6, contract same
+           compute_total already used in shop/billing/tax.py
+I5 branch moved between plan and write
+   before: compiles yes, tests 0/1 (failing test_shop), contract same
+   after:  ok; compiles yes, tests 5/5, contract same
+           re-planned, changed since plan: shop/reports.py
+           check by hand: shop/api.py:6
+           check by hand: tests/test_shop.py:17

@@ -1,0 +1,11 @@
+connect #1 with Last-Event-ID: 0
+  screen: "## Day 1"
+  screen: "## Day 1\n\n"
+  screen: "## Day 1\n\n"
+  connection dropped
+connect #2 with Last-Event-ID: 3
+  screen: "## Day 1\n\n**Old town.**"
+  screen: "## Day 1\n\n**Old town.** Walk"
+  screen: "## Day 1\n\n**Old town.** Walk the hills."
+  screen: "## Day 1\n\n**Old town.** Walk the hills."
+final text: "## Day 1\n\n**Old town.** Walk the hills."

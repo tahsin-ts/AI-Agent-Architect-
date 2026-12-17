@@ -1,0 +1,14 @@
+ok   v2_prices_in_cents
+ok   v2_holds_over_budget
+ok   v2_issue_spends_budget
+ok   v2_small_order_auto
+ok   naive_mode_keyerror
+ok   pin_issues_over_budget
+ok   migrate_holds_instead
+ok   migration_maps_node_and_cents
+ok   migration_unknown_node_raises
+ok   migration_does_not_touch_input
+ok   pin_mode_uses_recorded_version
+ok   sql_stranded_and_check
+ok   sql_rejects_bad_status
+13/13 passed

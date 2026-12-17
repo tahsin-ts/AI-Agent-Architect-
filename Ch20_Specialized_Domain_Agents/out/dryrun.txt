@@ -1,0 +1,40 @@
+== Q2 ledger
+  F1 revenue Q3_26 412,600,000
+  F2 revenue Q3_25 380,000,000
+  F3 revenue YTD_26 1,190,000,000
+  F4 cogs Q3_26 250,000,000
+  F5 operating_income Q3_26 41,000,000
+  F6 net_income Q3_26 30,000,000
+  gross_margin pct((revenue.Q3_26 - cogs.Q3_26) / revenue.Q3_26) -> 39.4086 ['F1', 'F4']
+  revenue_growth_yoy pct((revenue.Q3_26 - revenue.Q3_25) / revenue.Q3_25) -> 8.5789 ['F1', 'F2']
+  revenue.Q4_26 -> no fact revenue.Q4_26
+== Q3a claims
+  Claim(raw='$412.6 billion [F1]', value=Decimal('412600000000.0'), kind='usd', half_step=Decimal('50000000.00'), tag='F1')
+  Claim(raw='8.6% [M1]', value=Decimal('8.6'), kind='pct', half_step=Decimal('0.05'), tag='M1')
+  Claim(raw='30 bps', value=Decimal('0.30'), kind='pct', half_step=Decimal('0.005'), tag=None)
+== Q3b verify
+  1 Q3_26 | Third-quarter revenue was $412.6 billion [F1].
+  2 Q3_26 | Third-quarter revenue was $1.19 billion [F3].
+  3 None | Revenue was about $41 million.
+  problem (1, 'value', '$412.6 billion [F1], source 412,600,000.00')
+  problem (2, 'period', '$1.19 billion [F3] is YTD_26, not Q3_26')
+  problem (3, 'uncited', '$41 million')
+== Q4 guard
+  1 Revenue rose 8.6%.
+  2 The company expects margins to improve.
+  3 Margins will improve next year.
+  4 We rate the stock a Buy with a price target of $90.
+  check: [(3, 'block', 'forecast, not attributed'), (4, 'block', 'recommendation'), (4, 'block', 'price target')]
+  kept: Revenue rose 8.6%. The company expects margins to improve.
+== Q5a call(): timeout, 429, ok
+  notes: ['try 1: timeout after 10 s; wait 0.1 s', 'try 2: HTTP 429; wait 0.8 s']
+  t = 12.74 s, budget firsts/retries: 1 2 breaker fails: 0
+  reply: {"text": "Third-quarter revenue was {v}.", "tool": "get_fact", "metric": "revenue", "period": "Q3_26"}
+== Q5c write_sentence for sentence 2 (bad JSON, then wrong metric, then ok)
+   retry, bad reply: Unterminated string starting at: line 1 column 79 (char 78)
+   retry, label: Revenue growth from the third quarter a year ago was 32.4% [M2].
+  -> Revenue growth from the third quarter a year ago was 16.6% [M1].
+  facts: {'F1': '606,042,000', 'F2': '519,563,000', 'F3': '1,648,019,000', 'F4': '409,710,000', 'F5': '52,955,000', 'F6': '33,729,000'}
+== structured: one slot fails, re-asked
+  log: ["s4 no fact ('operating_income', 'YTD_26')"] calls: 2
+   Third-quarter revenue was $606.0 million [F1]. Revenue growth from the third quarter a year ago was 16.6% [M1]. Gross ma ...

@@ -1,0 +1,6 @@
+big bang (300 at once)   repos deployed with the defect: mean 7.1, median 7, 95th percentile 11; campaigns with none: 0%
+four gated waves         repos deployed with the defect: mean 1.5, median 1, 95th percentile 4; campaigns with none: 24%
+sensitivity to how often CI catches the defect (four waves)
+   CI catches 10%: mean repos deployed with the defect 2.2
+   CI catches 40%: mean repos deployed with the defect 1.5
+   CI catches 80%: mean repos deployed with the defect 0.5

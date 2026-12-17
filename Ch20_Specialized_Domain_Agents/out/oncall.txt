@@ -1,0 +1,43 @@
+== 1. Where the 38 minutes go, and what the agent changes
+  today  page reaches a person          8.0 min
+  today  log in, find evidence         14.0 min
+  today  pick the runbook               8.0 min
+  today  run and watch                  8.0 min
+  today total 38.0 min (team estimate of the median)
+  agent  evidence (parallel, time-boxed)   1.0 min
+  agent  diagnose (1-2 model calls)     0.5 min
+  agent  policy check                   0.0 min
+  agent  action                         1.0 min
+  agent  verify window                  5.0 min
+  T1 total 7.5 min; T2 total 13.5 min (adds the on-call's yes)
+
+== 2. Pages a month
+runbook pages 744; T1 on opted-in services 372; night wake-ups avoided 149
+minutes of impact saved a month on T1 incidents: 372 x (38.0 - 7.5) = 11,346
+model cost a month: 1200 incidents x $0.083 = $99
+
+== 3. Budgets turn the worst case into a number
+  fleet budget 10/hour: worst case actions in one bad hour 10; in a night (9 h) 90
+  fleet budget 20/hour: worst case actions in one bad hour 20; in a night (9 h) 180
+  fleet budget 40/hour: worst case actions in one bad hour 40; in a night (9 h) 360
+  per service: 1 action per 15 min and 2 repeats per 6 h -> at most 2 restarts before a person sees it
+
+== 4. Verify window: unnecessary rollbacks against time to mitigate [S]
+window min  good fixes rolled back  T1 minutes to mitigate
+         1                  11.3%                    3.5
+         2                   9.8%                    4.5
+         3                   3.5%                    5.5
+         5                   1.4%                    7.5
+        10                   0.1%                   12.5
+
+== 5. Scaling to 3,000 services in 6 regions
+   x  services  pages/month  T1 actions/month  avg/hour  peak/hour  model $/month
+   1       300        1,200               372       0.5        2.1             99
+  10     3,000       12,000             3,720       5.2       20.7            990
+ 100    30,000      120,000            37,200      51.7      206.7          9,900
+peak/hour assumes the busiest hour is 4x the average [A]; a fleet budget of 20/hour binds at 10x
+
+== 6. Correlated failures: many services alert at once
+  3 services alert within 5 min: single-service actions would use 3 of the 20/hour budget -> act per service
+  10 services alert within 5 min: single-service actions would use 10 of the 20/hour budget -> stop actions, page the incident lead
+  40 services alert within 5 min: single-service actions would use 20 of the 20/hour budget -> stop actions, page the incident lead

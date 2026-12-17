@@ -1,0 +1,9 @@
+release 1: blocking send, 30 s timeout, new message on retry
+   review tasks opened 3,966 for 2,700 cases; duplicates 1,266 on 1,266 cases; reviewer hours wasted 253
+   case-70001 attempt 1: task-00001 timed out after 30 s, retrying
+   case-70001 attempt 2: task-00002 timed out after 30 s, retrying
+   case-70002 attempt 1: task-00003 timed out after 30 s, retrying
+
+fixed: non-blocking send, task id kept, same message id on retry
+   review tasks opened 2,700 for 2,700 cases; duplicates 0 on 0 cases; reviewer hours wasted 0
+

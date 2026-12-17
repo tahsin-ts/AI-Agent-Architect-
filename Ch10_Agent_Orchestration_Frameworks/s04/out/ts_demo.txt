@@ -1,0 +1,9 @@
+t=0 ms  POST /runs/req-0700/decision {"id":"d-7f3c","ok":true,"by":"j.okafor"}
+t=400 ms  <- network error
+t=400 ms  wait 1000 ms
+t=1400 ms  POST /runs/req-0700/decision {"id":"d-7f3c","ok":true,"by":"j.okafor"}
+t=1800 ms  <- 503 {"error":"busy"}
+t=1800 ms  wait 2000 ms
+t=3800 ms  POST /runs/req-0700/decision {"id":"d-7f3c","ok":true,"by":"j.okafor"}
+t=4200 ms  <- 200 {"status":"running"}
+t=4200 ms  screen: {"kind":"recorded","status":"running","id":"d-7f3c"}

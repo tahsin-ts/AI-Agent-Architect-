@@ -1,0 +1,9 @@
+page  design    result                                        portal side effects
+v1    healing   ok: Pickup booked: BF-25564                   BOOKED BF-25564 TW-88412
+v1    grounded  ok: BF-25564                                  BOOKED BF-25564 TW-88412
+v2    healing   ok: Pickup booked: BF-25564                   BOOKED BF-25564 TW-88412
+v2    grounded  ok: BF-25564                                  BOOKED BF-25564 TW-88412
+v3    healing   error: NotInteractable: input                 -
+v3    grounded  ok: BF-25564                                  BOOKED BF-25564 TW-88412
+v4    healing   failed: no confirmation                       CANCELLED PK-20417
+v4    grounded  stopped: LookupError: no button 'book pickup  -

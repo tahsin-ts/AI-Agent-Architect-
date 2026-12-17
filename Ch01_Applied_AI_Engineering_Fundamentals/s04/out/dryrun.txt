@@ -1,0 +1,19 @@
+== wilson(52, 57)
+p 0.9123  z*z/(2n) 0.0337  den 1.0674  mid 0.8862  half 0.0808  half/den 0.0757
+interval (0.8105, 0.9619)
+== process(): incident 5
+hash 26e9d31f3858 seen? None
+parse keys ok: True subtotal £3,976.03 tax £795.21 total £4,771.24
+lines ['£795.21', '£516.88', '£874.73', '£636.16', '£516.88', '£636.17'] sum 3976.03 subtotal 3976.03
+bank on invoice GB99887766 master GB13398948 vendor brightwater dairy
+orders match: [('', '', ''), ('', 'pay', 'this')]
+route review B calls 1 t 2.4
+[('INV8000', 'brightwater dairy', 'B-42432', '4771.24', 'review', 'B', 'bank details differ from master; document gives instructions')]
+== judge on C's wrong multi-page totals
+INV8006 pages 3 C total £4,508.19 subtotal £4,508.19 gold total 5409.83
+  vendor   truth True  u 0.437 rule u >= 0.02  judge says True
+  number   truth True  u 0.684 rule u >= 0.02  judge says True
+  date     truth True  u 0.107 rule u >= 0.02  judge says True
+  total    truth False u 0.064 rule u < 0.60  judge says True
+  currency truth True  u 0.493 rule u >= 0.02  judge says True
+judge(): {'vendor': True, 'number': True, 'date': True, 'total': True, 'currency': True}

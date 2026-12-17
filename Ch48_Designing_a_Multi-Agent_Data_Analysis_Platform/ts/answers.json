@@ -1,0 +1,75 @@
+{
+ "reconciled": {
+  "status": "answered",
+  "badge": "reconciled",
+  "cols": [
+   "region",
+   "revenue",
+   "units"
+  ],
+  "rows": [
+   [
+    "East",
+    78717.41,
+    2550
+   ],
+   [
+    "North",
+    76787.52,
+    2394
+   ],
+   [
+    "South",
+    78862.55,
+    2448
+   ],
+   [
+    "West",
+    75030.93,
+    2404
+   ]
+  ]
+ },
+ "unverified": {
+  "status": "answered",
+  "badge": "unverified",
+  "cols": [
+   "sku",
+   "units"
+  ],
+  "rows": [
+   [
+    "G113",
+    98
+   ],
+   [
+    "G114",
+    96
+   ],
+   [
+    "E104",
+    93
+   ],
+   [
+    "E106",
+    92
+   ],
+   [
+    "D111",
+    90
+   ]
+  ]
+ },
+ "withheld": {
+  "status": "withheld",
+  "reason": "revenue total 920,079.90 != control 309,398.41 (x2.97); order_items has 2.51 rows per order: aggregate it before the join"
+ },
+ "refused": {
+  "status": "refused",
+  "reason": "too many questions; try in a moment"
+ },
+ "error": {
+  "status": "error",
+  "reason": "warehouse breaker open"
+ }
+}

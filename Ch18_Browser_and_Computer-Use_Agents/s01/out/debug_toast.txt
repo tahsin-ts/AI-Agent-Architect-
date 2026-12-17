@@ -1,0 +1,14 @@
+== release 1.4: one tab, verify = any 'booked' status
+  job TW-88412: agent says ok BF-25564   portal has ['BF-25564']
+     t=    0 click    e6 'Book pickup'
+     t= 1200 verified 'Pickup booked: BF-25564'
+  job TW-88413: agent says ok BF-25564   portal has ['BF-97021']
+     t= 1200 click    e6 'Book pickup'
+     t= 1200 verified 'Pickup booked: BF-25564'
+== release 1.4.1: verify = a status that changed after the click
+  job TW-88412: agent says ok BF-25564   portal has ['BF-25564']
+     t=    0 click    e6 'Book pickup'
+     t= 1200 verified 'Pickup booked: BF-25564'
+  job TW-88413: agent says ok BF-97021   portal has ['BF-97021']
+     t= 1200 click    e6 'Book pickup'
+     t= 2400 verified 'Pickup booked: BF-97021'

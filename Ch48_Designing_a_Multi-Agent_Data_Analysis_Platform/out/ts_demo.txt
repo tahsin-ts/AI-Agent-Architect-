@@ -1,0 +1,11 @@
+reconciled  old: Total: 309398.41                                      
+            new: table | Reconciled with finance | total 309,398.41 | 4 rows
+unverified  old: Total: 469.00                                         
+            new: table | Not verified: no agreed definition | total none | 5 rows
+withheld    old: CRASH Cannot read properties of undefined (reading 'reduce')
+            new: held | Held back: not reconciled | total none | 0 rows
+refused     old: CRASH Cannot read properties of undefined (reading 'reduce')
+            new: wait | too many questions; try in a moment | total none | 0 rows
+error       old: CRASH Cannot read properties of undefined (reading 'reduce')
+            new: failed | Data is unavailable right now | total none | 0 rows
+bad badge  new: rejected: answer without a known badge

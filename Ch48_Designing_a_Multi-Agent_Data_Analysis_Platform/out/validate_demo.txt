@@ -1,0 +1,10 @@
+shipped (joins order_items)   FAIL
+   - revenue total 920,079.90 != control 309,398.41 (x2.97)
+   - order_items has 2.51 rows per order: aggregate it before the join
+fixed (items rolled up)       PASS
+no status filter              FAIL
+   - revenue total 354,238.69 != control 309,398.41 (x1.14)
+   - revenue counts status = 'completed' only
+period ends 1 Sep             FAIL
+   - revenue total 208,452.11 != control 309,398.41 (x0.67)
+   - rows missing: check period 2026-07-01..2026-09-30

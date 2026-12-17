@@ -1,0 +1,15 @@
+test_bad_file_not_retried (__main__.Prod.test_bad_file_not_retried) ... ok
+test_batch_bigger_than_memory_served_in_sub_batches (__main__.Prod.test_batch_bigger_than_memory_served_in_sub_batches) ... ok
+test_budget_in_mb (__main__.Prod.test_budget_in_mb) ... ok
+test_corrupt_file_falls_back_to_base (__main__.Prod.test_corrupt_file_falls_back_to_base) ... ok
+test_old_base_refused (__main__.Prod.test_old_base_refused) ... ok
+test_output_matches_merged_weights (__main__.Prod.test_output_matches_merged_weights) ... ok
+test_pinned_tenant_never_evicted (__main__.Prod.test_pinned_tenant_never_evicted) ... ok
+test_single_flight (__main__.Prod.test_single_flight) ... ok
+test_tenant_from_token_not_header (__main__.Prod.test_tenant_from_token_not_header) ... ok
+test_unknown_token_rejected (__main__.Prod.test_unknown_token_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.047s
+
+OK

@@ -1,0 +1,9 @@
+Viewer     01 renders all five lines of the brief            ok
+Viewer     02 contested shows both values                    ok
+Viewer     03 superseded names the old value                 ok
+Viewer     04 single-source never gets a green badge         ok
+Viewer     05 rejects verified with one origin, no primary   ok
+Viewer     06 rejects a line without citations               ok
+Viewer     07 retries once on 503 with the same request id   ok
+Viewer     08 gives up after the timeout, twice              ok
+8/8 passed

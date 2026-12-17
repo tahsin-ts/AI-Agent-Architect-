@@ -1,0 +1,22 @@
+== DIRECT ==
+feature         requests      ok  ok late  failed  p95 s  cost $
+support_chat       12000   71.9%        0    3376   6.15   16.97
+trip_planner        4800   72.1%        0    1337   6.17    6.81
+email_triage        9000   71.9%        0    2525   3.15    0.76
+review_summary      4200   71.9%        0    1182   3.15    0.36
+runaway tenant: 3,000 requests, 1,924 served, 0 stopped by quota
+other tenants ok during the flood: 63.2%
+calls to Nimbus during its outage: 29,999   calls to Corvid: 0
+
+== GATEWAY ==
+feature         requests      ok  ok late  failed  p95 s  cost $
+support_chat       12000  100.0%        0       0   6.78   25.39
+trip_planner        4800  100.0%        0       0   6.83   10.18
+email_triage        9000  100.0%        0       0   3.11    1.18
+review_summary      4200   74.4%     1076       0   3.13    0.50
+queued review summaries finished 0-15 min after they arrived
+runaway tenant: 3,000 requests, 779 served, 2,221 stopped by quota
+other tenants ok during the flood: 99.2%
+calls to Nimbus during its outage: 49   calls to Corvid: 6,694
+nimbus breaker: open 900s, half_open 920s, open 920s, half_open 941s ... (94 changes)
+

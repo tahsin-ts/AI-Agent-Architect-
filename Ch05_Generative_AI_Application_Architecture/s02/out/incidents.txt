@@ -1,0 +1,20 @@
+1. Hung provider: Nimbus answers 30 s late for 5 minutes (no errors)
+   Gateway      during the slow spell: 1000 requests, 1000 answered after the 8 s deadline, 0 errors, breaker opened at []
+   ProdGateway  during the slow spell: 1000 requests, 15 answered after the 8 s deadline, 15 errors, breaker opened at [788.87]
+
+2. Client retry: the support app re-sends any request with no answer after 5 s
+   Gateway      2,000 questions, 693 re-sends, 2,693 billed calls, $5.33, 0 replayed
+   ProdGateway  2,000 questions, 693 re-sends, 2,000 billed calls, $3.97, 693 replayed
+
+3. Fallback overload: Nimbus down at Friday peak (1.5x traffic), all of it lands on Corvid
+   Gateway      support_chat 83.4% on time, trip_planner 83.2% on time, email_triage 82.2% on time
+   ProdGateway  support_chat 100.0% on time, trip_planner 65.2% on time, email_triage 64.8% on time
+
+4. Retired model: Nimbus retires nimbus-mini at minute 5 (404 model_not_found)
+   Gateway      email triage after minute 5: 0.0% ok; review summaries after minute 5: 350 errors, 0 queued; alerts: none
+   ProdGateway  email triage after minute 5: 100.0% ok; review summaries after minute 5: 0 errors, 350 queued; alerts: [(300.1, 'nimbus', 'nimbus-mini')]
+
+5. Token-heavy tenant: t-031 sends 6,000-token email threads, 40 a minute
+   Gateway      other tenants ok 97.4% (705 pushed to Corvid); t-031 heavy calls served 426 of 426
+   ProdGateway  other tenants ok 100.0% (0 pushed to Corvid); t-031 heavy calls served 97 of 426
+

@@ -1,0 +1,8 @@
+request: Book 30 min with omar monday and add a task to send the deck by monday
+  classify -> ('book', ('30', 'omar', 'monday'))
+  reply: Booked Meeting with Omar on monday at 09:00 (event E1).
+  last_event: E1 calls: 1 events: [('E1', '09:00')] tasks: 0
+request: Move it to 16:00
+  classify -> ('move', ('16',))
+  reply: Moved event E1 to 16:00.
+  last_event: E1 calls: 2 events: [('E1', '16:00')] tasks: 0

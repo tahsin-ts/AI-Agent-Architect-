@@ -1,0 +1,34 @@
+BUGGY job: training rows = route 'llm' (fallback labels included)
+   day  C41 acc  C41 to LLM  C41 fallback  C41 overrides  rows learned  held-out  retrain
+     1    40.0%       88.0%            96          74.4%           186     99.4%  KEEP
+     2    31.3%       18.7%             0          79.8%           244     99.4%  KEEP
+     3    34.0%       11.3%             0          82.5%           299     99.4%  KEEP
+     4    32.0%       10.0%             0          81.6%           349     99.4%  KEEP
+     5    38.0%       14.0%             0          76.2%           405     99.7%  KEEP
+   nightly job log:
+     02:00 day1 retrain nb-d1->nb-d2: 186 rows from query; one-cause held-out 99.4%; KEEP
+     02:00 day2 retrain nb-d2->nb-d3: 244 rows from query; one-cause held-out 99.4%; KEEP
+     02:00 day3 retrain nb-d3->nb-d4: 299 rows from query; one-cause held-out 99.4%; KEEP
+     02:00 day4 retrain nb-d4->nb-d5: 349 rows from query; one-cause held-out 99.4%; KEEP
+     02:00 day5 retrain nb-d5->nb-d6: 405 rows from query; one-cause held-out 99.7%; KEEP
+BUGGY query + per-carrier cascade guard
+   day  C41 acc  C41 to LLM  C41 fallback  C41 overrides  rows learned  held-out  retrain
+     1    40.0%       88.0%            96          74.4%           186     99.4%  BLOCK (C41 -66.1%)
+     2    91.3%       90.7%             0          14.8%           354     99.4%  KEEP
+     3    91.3%       68.7%             0          17.8%           495     99.4%  KEEP
+     4    97.3%       46.7%             0           5.0%           597     99.4%  KEEP
+     5    98.0%       40.0%             0           3.9%           692    100.0%  KEEP
+FIXED: training_set query (team or source 'llm') + per-carrier guard
+   day  C41 acc  C41 to LLM  C41 fallback  C41 overrides  rows learned  held-out  retrain
+     1    40.0%       88.0%            96          74.4%           307     99.6%  KEEP
+     2    99.3%        4.7%             0           1.2%           559     99.6%  KEEP
+     3   100.0%        0.7%             0           0.0%           787     99.9%  KEEP
+     4   100.0%        0.0%             0           0.0%          1021    100.0%  KEEP
+     5   100.0%        0.0%             0           0.0%          1263    100.0%  KEEP
+FIXED + replay of fallback notes before the retrain
+   day  C41 acc  C41 to LLM  C41 fallback  C41 overrides  rows learned  held-out  retrain
+     1    40.0%       88.0%            96          74.4%           323     99.6%  KEEP
+     2   100.0%        0.0%             0           0.0%           573     99.6%  KEEP
+     3   100.0%        1.3%             0           0.0%           801    100.0%  KEEP
+     4   100.0%        0.0%             0           0.0%          1042    100.0%  KEEP
+     5   100.0%        0.0%             0           0.0%          1282    100.0%  KEEP

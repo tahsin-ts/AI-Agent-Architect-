@@ -1,0 +1,53 @@
+== Audit of 400 notes
+  unsupported (any)                   31   7.75%
+  unsupported drug, dose, allergy      9   2.25%
+  high-risk signed unchanged           3   0.75%
+  important omission                  26   6.50%
+  speaker mix-up                      12   3.00%
+  pilot notes with a signed high-risk error: 18 of 2,400
+
+== All 180 clinicians, per month
+  notes 64,800
+  at 0.75% signed high-risk:   486
+  at 0.25% signed high-risk:   162
+  at 0.10% signed high-risk:    65
+
+== Return
+  cost per clinician-day $17.00; break-even 6.8 min a day
+  annual cost $734,400; time value at 30 min $3,240,000; ratio 4.4x
+
+== How many audited notes prove a rate is below a target?
+  (zero errors found; 95% confidence; n = ln 0.05 / ln(1 - p))
+  below 0.75%: 398 notes
+  below 0.25%: 1,197 notes
+  below 0.10%: 2,995 notes
+  400 notes with zero errors only show below 0.75%
+
+== Scaling (x = clinicians / 180)
+                                        1x         10x          100x
+  notes a day                      3,240.0    32,400.0     324,000.0
+  sentences checked a day         81,000.0   810,000.0   8,100,000.0
+  check calls a second, peak 3x        6.8        67.5         675.0
+  audit h a week, 1% sample, before      24.3       243.0       2,430.0
+  audit h a week, 1% sample, spans       5.4        54.0         540.0
+  cost a year, $                 734,400.0 7,344,000.0  73,440,000.0
+
+== Sensitivity: annual net value ($ thousands) by minutes saved
+  licence $/month        10 min       20 min       30 min       40 min
+  200                       562        1,642        2,722        3,802
+  300                       346        1,426        2,506        3,586
+  450                        22        1,102        2,182        3,262
+
+== Alternatives, 180 clinicians, per year
+  pharmacist check on every med change: 25,920 notes a month, $829,440 a year
+  recommended: fix + gates     saved 30 min  value $3,240,000  cost $734,400  net $2,505,600  signed high-risk at gate rate 1,944 a year
+  expand as is                 saved 40 min  value $4,320,000  cost $648,000  net $3,672,000  signed high-risk at gate rate 5,832 a year
+  as is + pharmacist check     saved 38 min  value $4,104,000  cost $1,477,440  net $2,626,560  signed high-risk at gate rate 5,832 a year
+
+== Auditor time for a gate audit (2 auditors share it)
+    400 notes:   60.0 h checking against audio,  13.3 h with sentence spans
+  1,197 notes:  179.6 h checking against audio,  39.9 h with sentence spans
+  2,995 notes:  449.2 h checking against audio,  99.8 h with sentence spans
+
+== Vendor model halves unsupported statements, nothing else changes
+  signed high-risk 0.375%  -> 243 a month at 180 clinicians

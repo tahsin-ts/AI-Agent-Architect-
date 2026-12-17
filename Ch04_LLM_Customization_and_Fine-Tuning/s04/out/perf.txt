@@ -1,0 +1,5 @@
+ batch   base ms  mixed ms  overhead  per-row merge ms
+    64      1.17      1.71       46%             197.7
+   256      2.28      4.59      102%             978.3
+  1024      7.77     14.62       88%               nan
+84 MB adapter: sha256 64 ms, copy into memory 27 ms (both once per load)

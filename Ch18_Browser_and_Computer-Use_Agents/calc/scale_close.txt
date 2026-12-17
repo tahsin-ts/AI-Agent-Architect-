@@ -1,0 +1,5 @@
+scale  payments exceptions UIA calls agent min unmatched review h
+1x         6000        421       601       8.3       165      9.7
+3x        18000       1266      1728      13.0       532     30.7
+10x       60000       4175      5606      29.2      1752    101.1
+today (assumed): 3 accountants x 4 days = 96 h a month; pilot agent 20.0 h of clicking

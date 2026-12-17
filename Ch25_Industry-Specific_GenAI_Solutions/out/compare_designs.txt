@@ -1,0 +1,9 @@
+req          templates        LLM + gate            router
+A            ready  1c         ready  2c         ready  1c
+B            ready  1c         ready  1c         ready  1c
+C            ready  1c      escalate  3c         ready  1c
+P            ready  1c         ready  1c         ready  1c
+R            ready  1c         ready  1c         ready  1c
+D      no template  1c         ready  2c         ready  3c
+E      no template  1c         ready  1c         ready  2c
+all      5/7 ready  7c     6/7 ready 11c     7/7 ready 10c

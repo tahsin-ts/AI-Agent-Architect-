@@ -1,0 +1,10 @@
+batch of 256 requests from 40 tenants; max |mixed - merged| = 8.9e-15
+time per batch of 256, one 1024x1024 layer in NumPy on this CPU:
+  base weight only           2.30 ms
+  base + one tenant adapter  3.72 ms
+  base + 40-tenant mix       4.39 ms
+ 4 adapter slots: 12812 loads per 20,000 requests (35.9% hits)
+ 8 adapter slots:  9029 loads per 20,000 requests (54.9% hits)
+16 adapter slots:  5124 loads per 20,000 requests (74.4% hits)
+40 adapter slots:    40 loads per 20,000 requests (99.8% hits)
+top 5 tenants send 59% of requests

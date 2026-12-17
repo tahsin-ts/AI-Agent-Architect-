@@ -1,0 +1,38 @@
+1. Regional managers get access: the same question in three scopes
+  u-fin (ALL) Q1                     answered  reconciled  4 rows, first ('East', 78717.41, 2550)
+  u-nadia (North) Q1                 answered  reconciled  1 rows, first ('North', 76787.52, 2394)
+  u-sam (South) Q1                   answered  reconciled  1 rows, first ('South', 78862.55, 2448)
+  u-nadia Q5 (emails)                answered  checked     119 rows, first (11, 7)
+  u-nadia Q1 again                   answered  reconciled  1 rows, first ('North', 76787.52, 2394) (cache)
+  revenue per scope sums to: 76787.52 (North only)
+
+2. Model API returns 429, then times out, then answers
+  u-fin Q1                           answered  reconciled  4 rows, first ('East', 78717.41, 2550)
+  model calls 4 (2 failed), waited 0.156 s in all
+
+3. Warehouse brownout: every query fails for a while
+  u-fin question 1 at t=0.00 s       error     None        warehouse breaker open
+                                     breaker=open, warehouse calls so far 3
+  u-fin question 2 at t=0.81 s       error     None        warehouse breaker open
+                                     breaker=open, warehouse calls so far 3
+  u-fin question 3 at t=0.81 s       error     None        warehouse breaker open
+                                     breaker=open, warehouse calls so far 3
+  u-fin after recovery, t=31.81 s    answered  reconciled  4 rows, first ('East', 78717.41, 2550)
+                                     breaker=closed, warehouse calls so far 5
+
+4. A script sends 12 questions in one second
+  answered 10, refused 2: 'refused'
+  2 s later: answered
+
+5. Monday report: the worker dies after posting, the job is retried
+  chat service honours the key: False
+  try 1: worker died before recording the send
+  try 2: ('M2', 'sent')
+  try 3: ('M2', 'already sent')
+  posts in #leadership: 2 -> Q3 revenue (2026-W41): 309,398.41 [reconciled]
+  chat service honours the key: True
+  try 1: worker died before recording the send
+  try 2: ('M1', 'sent')
+  try 3: ('M1', 'already sent')
+  posts in #leadership: 1 -> Q3 revenue (2026-W41): 309,398.41 [reconciled]
+  a withheld week renders as: Q3 revenue (2026-W42): held back, finance is checking it. No number is shown until it reconciles.

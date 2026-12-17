@@ -1,0 +1,11 @@
+design                 first text whole answer  requests    bytes
+SSE (Q1/Q3)                 0.45s        6.26s         1   11,138
+poll every 0.25 s           0.50s        6.50s        26   13,610
+poll every 1 s              1.00s        7.00s         7    5,161
+poll every 2 s              2.00s        8.00s         4    3,827
+
+server reads per second at the planner's peak of 14 answers in flight [S]:
+  SSE (Q1/Q3)                724 events pushed
+  poll every 0.25 s           56 store reads
+  poll every 1 s              14 store reads
+  poll every 2 s               7 store reads

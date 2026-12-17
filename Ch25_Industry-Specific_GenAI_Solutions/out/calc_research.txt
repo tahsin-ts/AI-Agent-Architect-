@@ -1,0 +1,38 @@
+== Audit
+  wrong claims 71/1640 = 4.3%; answers with one or more 58/500 = 11.6%; claims per answer 3.28
+  scale or unit     22   31.0%
+  period mismatch   19   26.8%
+  arithmetic        13   18.3%
+  wrong entity      10   14.1%
+  stale source       7    9.9%
+  unit or period: 41 = 57.7%
+
+== Exposure per day
+  answers a day 6,000; with a wrong number 696
+  client-bound answers 300; with a wrong number 35
+  compliance review 20 h a day
+
+== Return
+  cost per advisor-day $4.29; break-even 2.1 min
+  18 min saved: value $10,886,400  cost $1,296,000  net $9,590,400
+  12 min saved: value $7,257,600  cost $1,296,000  net $5,961,600
+   8 min saved: value $4,838,400  cost $1,296,000  net $3,542,400
+
+== Claims a gate audit needs (zero wrong found, 95%)
+  below 0.5%: 598 claims = 182 answers
+  below 0.2%: 1,497 claims = 456 answers
+  below 0.1%: 2,995 claims = 913 answers
+
+== Scaling (x = questions / 6,000)
+  questions a day                      6,000.0    60,000.0   600,000.0
+  numeric claims checked a day        19,680.0   196,800.0 1,968,000.0
+  tool calls a second, peak 4x             4.0        39.8       398.3
+  client drafts to review a day          300.0     3,000.0    30,000.0
+  review hours a day                      20.0       200.0     2,000.0
+  reviewers needed (6 h a day)             3.3        33.3       333.3
+
+== Sensitivity: client messages with a wrong number, per month
+  client share        4.3%      0.5%      0.1%
+  2%                   338        41         8
+  5%                   846       103        21
+  10%                1,692       205        41

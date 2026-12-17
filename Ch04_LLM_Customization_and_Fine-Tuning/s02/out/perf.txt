@@ -1,0 +1,4 @@
+   rows  dedup idx s   kept  pairwise s  decon s  split s  cv 5 fits s
+   2747         0.24   1453        2.71     0.58    0.002         0.66
+  10839         3.27   5489       34.70     2.03    0.008         2.65
+  21610        10.27  10384     skipped     3.86    0.017         7.42

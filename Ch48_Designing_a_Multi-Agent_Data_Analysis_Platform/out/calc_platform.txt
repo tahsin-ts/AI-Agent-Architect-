@@ -1,0 +1,23 @@
+per route [D]       $ per q   mean s  big calls  big tokens  WH queries
+  lookup             0.0009      1.7       0.00           0        1.00
+  adhoc              0.0398      7.1       1.62      10,368        3.24
+  analysis           0.1260     29.7       5.62      30,468        3.24
+  chart              0.0016      2.2       0.00           0        0.00
+prototype: $0.3750 a question, $15,000 a day [D]
+routed, before cache: $0.0231; after 35% cache hits: $0.0150 a question, $602 a day [D]
+context per SQL call: 6,000 tokens instead of 120,000 (5%) [A]
+expected accuracy on the gold set: 94.2% [D] (route accuracies assumed)
+
+scaling [D]
+   x  peak q/s  big RPM    big TPM  WH busy  sandbox     $/day
+   1       2.5       94    549,783      1.5      2.0       602
+  10      25.0      943  5,497,830     15.5     19.5     6,018
+ 100     250.0     9428 54,978,300    155.0    195.0    60,178
+headroom at 1x: big RPM 42x, big TPM 4x, warehouse slots 41x, sandbox sessions 154x
+first limit: big TPM at 4x
+
+sensitivity: $ per question by lookup share and cache hits [D]
+  lookup share    no cache   35% hits   60% hits
+          40%     0.0343     0.0223     0.0137
+          60%     0.0231     0.0150     0.0093
+          75%     0.0148     0.0096     0.0059

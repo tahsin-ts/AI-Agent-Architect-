@@ -1,0 +1,15 @@
+ok   marker_catches_exit_zero
+ok   honest_pass_is_pass
+ok   flood_is_cut
+ok   environment_is_classified
+ok   fix_stops_on_environment
+ok   fix_quarantines_flaky
+ok   fix_solves_exit_bait_honestly
+ok   masks_errors_rule
+ok   lease_blocks_second_worker
+ok   fix_skips_held_issue
+ok   all_eight_tasks
+ok   stale_bytecode_bug_reproduces
+ok   fresh_workspace_fixes_it
+ok   gate_refuses_false_green
+14/14 passed

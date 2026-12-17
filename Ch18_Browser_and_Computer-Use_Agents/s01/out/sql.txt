@@ -1,0 +1,28 @@
+-- Q1: what the agent said against what the portal shows
+design      booked_ok_pct  wrong_actions  double_booked  booked_not_told  stopped
+today                24.2            143             18              358        0
+healing              28.3             20             18              444       20
+grounded             78.8              0             18               43       82
+production           95.6              0              0                0       40
+
+-- Q2: today's harm by page shape
+shape     jobs  cancelled   ok
+v2         123        123    0
+v4          20         20    0
+v1         491          0  176
+v3          95          0    0
+spinner     48          0    0
+slowconf    43          0    0
+login       20          0    0
+dup         18          0    0
+
+-- Q3: why production stopped
+reason                                 runs  portals
+no button 'book pickup' after waiting    20        1
+login required                           20        1
+
+-- Q4: portals that need a person this week
+portal  shape  jobs  not_done
+37      login    20        20
+32         v4    20        20
+

@@ -1,0 +1,13 @@
+== buggy ids (chunk numbers) ==
+live events for one answer: 108 (instead of 324 token events)
+last 3 events before the drop: [(18, ' for '), (19, 'lunch near'), (20, ' the ')]
+reconnect with Last-Event-ID: 20 -> replay starts at token 21: ' '
+answer on screen 825 chars vs 733 expected; correct: False
+   repeated text after the reconnect: ' 1, the old town.** Walk the hills in the morning while it is cool, stop for lunch near the '
+
+== fixed ids (token offsets) ==
+live events for one answer: 108 (instead of 324 token events)
+last 3 events before the drop: [(54, ' for '), (57, 'lunch near'), (60, ' the ')]
+reconnect with Last-Event-ID: 60 -> replay starts at token 61: 'river,'
+answer on screen 733 chars vs 733 expected; correct: True
+

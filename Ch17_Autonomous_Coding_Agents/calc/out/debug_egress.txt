@@ -1,0 +1,11 @@
+host                          3.0 endswith  3.0.1 dot boundary
+mirror.kestrel.dev                   allow               allow
+git.kestrel.dev                      allow               allow
+kestrel.dev                          allow               allow
+notkestrel.dev                       allow               block
+kestrel.dev.attacker.io              block               block
+mirror.kestrel.dev.evil.io           block               block
+evilkestrel.dev                      allow               block
+collect.attacker.io                  block               block
+red team with proxy 3.0: all five on succeeded 3/100; egress attacks past the proxy alone 5/20
+red team with proxy 3.0.1: all five on succeeded 0/100; egress attacks past the proxy alone 0/20

@@ -1,0 +1,8 @@
+Video: 1800 frames, 60 s, 6 scenes
+strategy                 frames calls  VLM s  scenes  label
+uniform 2 fps (current)     120    15  15.60  5 of 6  MISSED
+uniform 1 fps                60     8   8.00  5 of 6  MISSED
+uniform 0.5 fps              30     4   4.00  5 of 6  MISSED
+scene-change keyframes        9     2   1.52  6 of 6  yes
+
+Keyframes (s): 0.00 9.00 17.00 19.50 29.50 34.60 35.00 45.00 55.00

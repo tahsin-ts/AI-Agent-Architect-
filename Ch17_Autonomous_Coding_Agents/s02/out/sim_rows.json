@@ -1,0 +1,2392 @@
+[
+{
+"repo": 1,
+"traps": [
+"aliased import",
+"run-time getattr",
+"relative import"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 2,
+"traps": [
+"same name in another module",
+"aliased import",
+"re-export"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 3,
+"traps": [
+"aliased import",
+"re-export"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 4,
+"traps": [
+"aliased import",
+"run-time getattr",
+"re-export"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 5,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 6,
+"traps": [
+"aliased import",
+"re-export",
+"relative import"
+],
+"files": 13,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 7,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 8,
+"traps": [
+"same name in another module",
+"new name taken"
+],
+"files": 11,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 9,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field",
+"re-export"
+],
+"files": 15,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 10,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 11,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field",
+"relative import"
+],
+"files": 15,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 12,
+"traps": [
+"star import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 13,
+"traps": [
+"aliased import",
+"public JSON field",
+"re-export",
+"star import",
+"relative import"
+],
+"files": 16,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 14,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field",
+"re-export"
+],
+"files": 15,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 15,
+"traps": [
+"aliased import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 16,
+"traps": [
+"aliased import",
+"public JSON field",
+"call through an object"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 17,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 18,
+"traps": [
+"relative import",
+"branch moved"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 19,
+"traps": [
+"same name in another module",
+"aliased import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 20,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 21,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 22,
+"traps": [
+"aliased import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 23,
+"traps": [
+"same name in another module",
+"relative import",
+"call through an object"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 24,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 25,
+"traps": [
+"same name in another module",
+"public JSON field"
+],
+"files": 11,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 26,
+"traps": [
+"run-time getattr",
+"relative import"
+],
+"files": 12,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 27,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 28,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 29,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 30,
+"traps": [
+"aliased import",
+"public JSON field",
+"re-export",
+"relative import"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 31,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 32,
+"traps": [
+"public JSON field",
+"relative import",
+"branch moved"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 33,
+"traps": [
+"public JSON field",
+"relative import"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 34,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 35,
+"traps": [
+"same name in another module",
+"re-export",
+"star import"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 36,
+"traps": [
+"public JSON field",
+"re-export"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 37,
+"traps": [
+"same name in another module",
+"aliased import",
+"re-export",
+"relative import"
+],
+"files": 16,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 38,
+"traps": [
+"aliased import",
+"star import",
+"relative import",
+"call through an object"
+],
+"files": 15,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 39,
+"traps": [
+"same name in another module"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 40,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 41,
+"traps": [
+"same name in another module",
+"re-export"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 42,
+"traps": [
+"same name in another module",
+"public JSON field"
+],
+"files": 11,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 43,
+"traps": [
+"aliased import",
+"public JSON field",
+"relative import",
+"new name taken"
+],
+"files": 13,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 44,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field",
+"run-time getattr"
+],
+"files": 16,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 45,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 46,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 47,
+"traps": [
+"star import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 48,
+"traps": [
+"star import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 49,
+"traps": [
+"aliased import",
+"re-export"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 50,
+"traps": [
+"aliased import",
+"call through an object"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 51,
+"traps": [
+"aliased import",
+"run-time getattr",
+"re-export"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 52,
+"traps": [
+"new name taken"
+],
+"files": 8,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 53,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 54,
+"traps": [
+"aliased import",
+"relative import",
+"branch moved"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 55,
+"traps": [
+"same name in another module",
+"re-export",
+"new name taken"
+],
+"files": 13,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 56,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 57,
+"traps": [
+"run-time getattr",
+"re-export",
+"relative import"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 58,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 59,
+"traps": [
+"aliased import",
+"relative import",
+"call through an object"
+],
+"files": 13,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 60,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 61,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 62,
+"traps": [
+"same name in another module",
+"aliased import",
+"run-time getattr"
+],
+"files": 15,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 63,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 64,
+"traps": [
+"aliased import",
+"branch moved"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 65,
+"traps": [
+"same name in another module",
+"star import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 66,
+"traps": [
+"aliased import",
+"public JSON field"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 67,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 68,
+"traps": [
+"public JSON field",
+"run-time getattr",
+"branch moved"
+],
+"files": 11,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 69,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 70,
+"traps": [
+"aliased import",
+"branch moved"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 71,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 72,
+"traps": [
+"aliased import",
+"public JSON field"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 73,
+"traps": [
+"public JSON field",
+"relative import",
+"call through an object"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 74,
+"traps": [
+"relative import",
+"branch moved"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 75,
+"traps": [
+"aliased import",
+"re-export",
+"star import",
+"relative import"
+],
+"files": 15,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 76,
+"traps": [
+"aliased import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 77,
+"traps": [
+"same name in another module",
+"aliased import",
+"run-time getattr",
+"call through an object"
+],
+"files": 17,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 78,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 79,
+"traps": [
+"aliased import",
+"public JSON field",
+"call through an object"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 80,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 81,
+"traps": [
+"call through an object"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 82,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 83,
+"traps": [
+"same name in another module"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 84,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 85,
+"traps": [
+"same name in another module"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 86,
+"traps": [
+"aliased import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 87,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 88,
+"traps": [
+"public JSON field",
+"re-export",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 89,
+"traps": [
+"same name in another module",
+"aliased import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 90,
+"traps": [
+"run-time getattr",
+"re-export"
+],
+"files": 12,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 91,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 92,
+"traps": [
+"same name in another module",
+"new name taken"
+],
+"files": 11,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 93,
+"traps": [
+"public JSON field",
+"relative import"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 94,
+"traps": [
+"same name in another module",
+"re-export"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 95,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 96,
+"traps": [
+"aliased import",
+"public JSON field",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 97,
+"traps": [
+"same name in another module",
+"run-time getattr"
+],
+"files": 13,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 98,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 99,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 100,
+"traps": [
+"aliased import",
+"run-time getattr",
+"call through an object"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 101,
+"traps": [
+"aliased import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 102,
+"traps": [
+"aliased import",
+"re-export"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 103,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 104,
+"traps": [
+"same name in another module",
+"re-export",
+"relative import"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 105,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 106,
+"traps": [
+"call through an object"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 107,
+"traps": [
+"star import",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 108,
+"traps": [
+"public JSON field",
+"star import",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 109,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 110,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 111,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 112,
+"traps": [
+"same name in another module",
+"public JSON field",
+"relative import"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 113,
+"traps": [
+"aliased import",
+"re-export",
+"new name taken"
+],
+"files": 12,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 114,
+"traps": [
+"relative import",
+"call through an object"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 115,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 116,
+"traps": [
+"aliased import",
+"run-time getattr"
+],
+"files": 12,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 117,
+"traps": [
+"aliased import",
+"public JSON field"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 118,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 119,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field",
+"relative import",
+"call through an object"
+],
+"files": 17,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 120,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 121,
+"traps": [
+"public JSON field",
+"re-export",
+"star import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 122,
+"traps": [
+"aliased import",
+"public JSON field",
+"run-time getattr",
+"new name taken"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 123,
+"traps": [
+"same name in another module"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 124,
+"traps": [
+"call through an object"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 125,
+"traps": [
+"same name in another module",
+"aliased import",
+"re-export"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 126,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 127,
+"traps": [
+"same name in another module"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 128,
+"traps": [
+"aliased import",
+"public JSON field"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 129,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 130,
+"traps": [
+"same name in another module",
+"re-export"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 131,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 132,
+"traps": [
+"public JSON field",
+"re-export"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 133,
+"traps": [
+"same name in another module",
+"public JSON field",
+"star import"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 134,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 135,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 136,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 137,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 138,
+"traps": [
+"same name in another module",
+"public JSON field",
+"relative import"
+],
+"files": 13,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 139,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 140,
+"traps": [
+"same name in another module",
+"run-time getattr",
+"relative import"
+],
+"files": 15,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 141,
+"traps": [
+"aliased import",
+"public JSON field",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 142,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 143,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 144,
+"traps": [
+"aliased import",
+"re-export",
+"relative import"
+],
+"files": 13,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 145,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 146,
+"traps": [
+"same name in another module",
+"run-time getattr",
+"re-export"
+],
+"files": 15,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 147,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 148,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 149,
+"traps": [
+"aliased import",
+"public JSON field",
+"star import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 150,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 151,
+"traps": [
+"aliased import",
+"re-export"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 152,
+"traps": [
+"run-time getattr"
+],
+"files": 10,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 153,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 154,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 155,
+"traps": [
+"public JSON field",
+"relative import",
+"new name taken"
+],
+"files": 11,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 156,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 157,
+"traps": [
+"aliased import",
+"relative import",
+"call through an object"
+],
+"files": 13,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 158,
+"traps": [
+"aliased import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 159,
+"traps": [
+"public JSON field",
+"re-export"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 160,
+"traps": [
+"same name in another module",
+"aliased import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 161,
+"traps": [
+"same name in another module",
+"aliased import",
+"public JSON field",
+"re-export",
+"relative import",
+"branch moved"
+],
+"files": 17,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 162,
+"traps": [
+"aliased import",
+"re-export"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 163,
+"traps": [
+"call through an object",
+"new name taken"
+],
+"files": 10,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 164,
+"traps": [
+"aliased import",
+"re-export",
+"call through an object"
+],
+"files": 13,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 165,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 166,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 167,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 168,
+"traps": [
+"aliased import",
+"public JSON field"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 169,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 170,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 171,
+"traps": [
+"same name in another module",
+"re-export"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 172,
+"traps": [
+"re-export",
+"relative import"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 173,
+"traps": [
+"public JSON field",
+"run-time getattr",
+"relative import"
+],
+"files": 13,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 174,
+"traps": [
+"aliased import",
+"run-time getattr",
+"re-export"
+],
+"files": 14,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 175,
+"traps": [
+"relative import",
+"call through an object"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 176,
+"traps": [
+"same name in another module",
+"aliased import",
+"call through an object"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 177,
+"traps": [
+"same name in another module"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 178,
+"traps": [
+"public JSON field",
+"run-time getattr",
+"branch moved"
+],
+"files": 11,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 179,
+"traps": [
+"re-export"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 180,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 181,
+"traps": [
+"aliased import",
+"re-export",
+"relative import"
+],
+"files": 13,
+"naive": "correct",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 182,
+"traps": [
+"same name in another module",
+"public JSON field"
+],
+"files": 11,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 183,
+"traps": [
+"aliased import",
+"public JSON field",
+"run-time getattr",
+"relative import"
+],
+"files": 15,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 184,
+"traps": [
+"same name in another module",
+"aliased import",
+"re-export"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 185,
+"traps": [
+"same name in another module",
+"relative import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 186,
+"traps": [
+"public JSON field",
+"star import",
+"branch moved"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 187,
+"traps": [
+"aliased import",
+"public JSON field",
+"run-time getattr",
+"relative import"
+],
+"files": 15,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 188,
+"traps": [
+"aliased import",
+"public JSON field",
+"relative import",
+"call through an object"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 189,
+"traps": [
+"same name in another module",
+"aliased import",
+"relative import",
+"call through an object"
+],
+"files": 16,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 190,
+"traps": [
+"aliased import",
+"call through an object"
+],
+"files": 11,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 191,
+"traps": [
+"aliased import",
+"public JSON field",
+"new name taken"
+],
+"files": 11,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 192,
+"traps": [
+"public JSON field"
+],
+"files": 8,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 2
+},
+{
+"repo": 193,
+"traps": [
+"same name in another module",
+"call through an object"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 1
+},
+{
+"repo": 194,
+"traps": [
+"same name in another module",
+"aliased import",
+"re-export",
+"new name taken"
+],
+"files": 15,
+"naive": "CI red, PR wasted",
+"scoped": "CI red, PR wasted",
+"production": "refused, asked a person",
+"notes": 0
+},
+{
+"repo": 195,
+"traps": [
+"relative import"
+],
+"files": 9,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 196,
+"traps": [
+"same name in another module",
+"aliased import",
+"relative import"
+],
+"files": 14,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 197,
+"traps": [],
+"files": 7,
+"naive": "correct",
+"scoped": "correct",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 198,
+"traps": [
+"same name in another module",
+"aliased import"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+},
+{
+"repo": 199,
+"traps": [
+"public JSON field",
+"call through an object"
+],
+"files": 10,
+"naive": "shipped a break",
+"scoped": "correct",
+"production": "correct",
+"notes": 3
+},
+{
+"repo": 200,
+"traps": [
+"same name in another module",
+"aliased import",
+"branch moved"
+],
+"files": 12,
+"naive": "shipped a break",
+"scoped": "CI red, PR wasted",
+"production": "correct",
+"notes": 0
+}
+]

@@ -1,0 +1,5 @@
+Listing: 60 s video, 90 s voice note, 8 photos
+OLD  sync : analysis + 4 images returned at 40.94 s   calls {'vlm': 23, 'asr': 1, 'gen': 4}
+NEW  async: analysis returned at         2.69 s   job 315ce3ee3671
+            4 generated images ready at  6.89 s   calls {'vlm': 3, 'asr': 5, 'gen': 4}
+NEW  retry: analysis at  2.69 s, job 315ce3ee3671, same job: True, generate calls now 4

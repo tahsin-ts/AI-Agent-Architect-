@@ -1,0 +1,16 @@
+CORPUS: 6,000 chats, 11969 assistant turns
+BUGGY trained tokens 328,777; assistant text 134,143 (41%); end-of-turn markers 0; <eos> 6000
+FIXED trained tokens 146,112; assistant text 134,143 (92%); <|eot|> trained 11,969
+BUGGY 500 sampled replies: run on 69%; median length 39.0 tokens (training median 11.5); '###' printed in 78%
+FIXED 500 sampled replies: run on 0%; median length 10.0 tokens (training median 11.5); '###' printed in 0%
+
+TEMPLATE MISMATCH: training starts '###system:', serving starts '<|system|>'
+  serving header tokens seen in the buggy training data: 0
+
+COST OF THE BUG [D]
+  output tokens a month: good 5.8M, buggy 22.8M (4.0x); extra serving $10 a month at $0.6/M
+  a third of 120,000 replies run on: 40,000 replies a month a customer must ignore
+  stop-sequence patch at serving: catches '###user:' only if the model prints it; misses run-ons that start a new answer without a header
+    1x data:   6,000 chats, buggy trains    0.7M tokens, fixed    0.3M (loss on 44% of tokens); GPU-hours at 2,500 tok/s   0.1
+   10x data:  60,000 chats, buggy trains    6.6M tokens, fixed    2.9M (loss on 44% of tokens); GPU-hours at 2,500 tok/s   0.7
+  100x data: 600,000 chats, buggy trains   66.0M tokens, fixed   29.3M (loss on 44% of tokens); GPU-hours at 2,500 tok/s   7.3

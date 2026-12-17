@@ -1,0 +1,5 @@
+fit naive Bayes on 2,400 notes: 14 ms [M]
+predict one note: 0.016 ms [M]
+cascade decision on a note it keeps: 0.012 ms [M]
+cache key (norm): 0.0009 ms [M]
+SQLite insert-or-ignore, one commit per 20,000: 0.0011 ms a row [M]

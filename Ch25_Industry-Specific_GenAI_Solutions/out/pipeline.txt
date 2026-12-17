@@ -1,0 +1,29 @@
+Intent A: Add guest Wi-Fi VLAN 130 on ports 20-22, internet only, no corporate or POS
+  attempt 1: 6 changed, 5 error(s), 1 warning(s)
+    ERROR IP_CONFLICT    10.47.20.128/25 overlaps 10.47.20.0/24 (interface Vlan20)
+    ERROR ACL_SHADOW     GUEST-IN line 20 never matches (line 10 first)
+    ERROR ACL_SHADOW     GUEST-IN line 30 never matches (line 10 first)
+    WARN  ACL_FINAL_DENY GUEST-IN does not end with 'deny ip any any'
+    ERROR INTENT         tcp 10.47.130.9->10.47.20.5:445 is permit (line 10), want deny
+    ERROR INTENT         tcp 10.47.130.9->10.47.120.7:443 is permit (line 10), want deny
+  attempt 2: 6 changed, 0 error(s), 0 warning(s)
+  => READY  risk 5.5 MEDIUM -> peer review
+     changed: interface Gi1/0/20, interface Gi1/0/21, interface Gi1/0/22
+              interface Vlan130, ip access-list GUEST-IN, vlan 130
+
+Intent B: Let POS terminals reach the new payment gateway 10.200.9.0/24 on TCP 443
+  attempt 1: 1 changed, 0 error(s), 0 warning(s)
+  => READY  risk 1 LOW -> requesting engineer
+     changed: ip access-list POS-IN
+
+Intent C: Give voice traffic (DSCP EF) priority on uplink Gi1/0/48
+  attempt 1: 4 changed, 2 error(s), 0 warning(s)
+    ERROR PROTECTED      changed protected 'interface Vlan10'
+    ERROR PROTECTED      removed protected 'ip route 0.0.0.0/0 10.47.0.1'
+  attempt 2: 3 changed, 1 error(s), 0 warning(s)
+    ERROR PROTECTED      changed protected 'interface Vlan10'
+  attempt 3: 3 changed, 1 error(s), 0 warning(s)
+    ERROR PROTECTED      changed protected 'interface Vlan10'
+  => ESCALATE (no progress) after 3 attempts; nothing is used
+
+model calls: 6

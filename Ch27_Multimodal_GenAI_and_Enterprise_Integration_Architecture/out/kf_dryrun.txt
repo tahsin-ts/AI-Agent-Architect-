@@ -1,0 +1,10 @@
+ i histogram                d  gap  decision
+ 0 [1. 0. 0. 0.]            -    -  keep (first frame)
+ 1 [1. 0. 0. 0.]         0.00    1  skip
+ 2 [0. 0. 0. 1.]         1.00    2  keep (cut)
+ 3 [0. 0. 0. 1.]         0.00    1  skip
+ 4 [0. 0. 0. 1.]         0.00    2  skip
+ 5 [0. 0. 0. 1.]         0.00    3  keep (max gap)
+ 6 [0. 1. 0. 0.]         1.00    1  keep (cut)
+ 7 [0. 1. 0. 0.]         0.00    1  skip
+keyframes: [0, 2, 5, 6]

@@ -1,0 +1,14 @@
+== release 2.0 whole-screen hash
+   click 1: before 4a0d54f6  after 0f31dc55  -> changed, keep going
+   click 2: before 7217954f  after 4fece3ef  -> changed, keep going
+   click 3: before 4fece3ef  after 012559e2  -> changed, keep going
+   click 4: before d15142e5  after 2fbea04e  -> changed, keep going
+   click 5: before 29317bfb  after 6bfe084d  -> changed, keep going
+   clicks seen as 'no change': 0/5
+== release 2.0.1 masked hash
+   click 1: before fcee5340  after fcee5340  -> NO CHANGE, start recovery
+   click 2: before fcee5340  after fcee5340  -> NO CHANGE, start recovery
+   click 3: before fcee5340  after fcee5340  -> NO CHANGE, start recovery
+   click 4: before fcee5340  after fcee5340  -> NO CHANGE, start recovery
+   click 5: before fcee5340  after fcee5340  -> NO CHANGE, start recovery
+   clicks seen as 'no change': 5/5

@@ -1,0 +1,18 @@
+sessions held = 0.25 x (480 + 900) s = 345 [D]
+memory = 345 x 4 GB = 1.38 TB -> 7 hosts (memory binds; cpu needs 2.7) [D]
+cost = 7 hosts x $3.2/h x 24 = $538 a day [D]
+cells running at once = 6000/3600 x 8 s = 13.3; share of held sessions computing 3.9% [D]
+warm pool, steady peak: starts during one boot ~ Poisson(0.75); 99th percentile 3 [D]
+warm pool, Monday burst 2.5/s: Poisson(7.5) 99th percentile 15, and boots must keep up: 2.5 x 3.0 s = 7.5 in flight [D]
+
+scaling [D]
+   x  new/s  sessions  memory TB  hosts  pool 99%    $/day
+   1   0.25       345       1.38      7         3      538
+  10   2.50     3,450      13.80     64        15    4,915
+ 100  25.00    34,500     138.00    635        96   48,768
+
+sensitivity: hosts at 1x by idle timeout and session memory [D]
+  idle timeout     2 GB     4 GB     8 GB
+          5 min        2        4        8
+         15 min        4        7       13
+         30 min        6       11       21

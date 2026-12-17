@@ -1,0 +1,33 @@
+== Monday: index v41, catalog v41
+  topic       questions  right  withheld  shown wrong
+  revenue            90     86         3            1
+  orders             60     56         3            1
+  customers          60     59         0            1
+  inventory          50     48         2            0
+  marketing          40     39         1            0
+  all               300    288         9            3   accuracy 96.0%
+== Wednesday: index v41, catalog v42 (rebuild skipped)
+  topic       questions  right  withheld  shown wrong
+  revenue            90      0        62           28
+  orders             60     56         3            1
+  customers          60     59         0            1
+  inventory          50     48         2            0
+  marketing          40     39         1            0
+  all               300    202        68           30   accuracy 67.3%
+  traces:
+    q003 revenue/total index=v41 catalog=v42 retrieved=[orders, customers]
+       -> revenue total x1.06 != control; withheld after 3 tries
+    q007 revenue/total index=v41 catalog=v42 retrieved=[orders, customers]
+       -> revenue total x1.06 != control; withheld after 3 tries
+    q064 revenue/subset index=v41 catalog=v42 retrieved=[orders, customers]
+       -> subset: range checks pass; shown as checked, gross not net
+    q070 revenue/subset index=v41 catalog=v42 retrieved=[orders, customers]
+       -> subset: range checks pass; shown as checked, gross not net
+== Fixed: index rebuilt on every catalog event, version gate on
+  topic       questions  right  withheld  shown wrong
+  revenue            90     86         3            1
+  orders             60     56         3            1
+  customers          60     59         0            1
+  inventory          50     48         2            0
+  marketing          40     39         1            0
+  all               300    288         9            3   accuracy 96.0%

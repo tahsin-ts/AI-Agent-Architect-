@@ -1,0 +1,12 @@
+before: cache rows 6 | w1 calls {'ocr': 2, 'vlm': 4, 'cache': 0}
+t=0.0 w1.run -> killed
+   job ('running', 'w1', 60.0, 1) | done pages [10, 11] | w1 calls {'ocr': 0, 'vlm': 0, 'cache': 0}
+   revisions [('A', 'active')]
+t=30.0 w2.claim -> None
+   perceive page 12: cache +1
+   perceive page 13: cache +1
+   perceive page 14: ocr +1
+t=61.0 w2.run -> published
+   job ('done', None, 121.0, 2) | done pages [10, 11, 12, 13, 14]
+   revisions [('A', 'retired'), ('B', 'active')]
+   chunks rev B 15 | capacitor row: AH-200 AH-200-SM rev B > Control board electrical data: Part: Fan motor capacitor; Rating: 6 uF

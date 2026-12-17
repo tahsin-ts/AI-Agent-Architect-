@@ -1,0 +1,9 @@
+attempts: 503 -> 200 | request ids: 1
+raw recall line: {"verdict":"CONTESTED","label":"Units recalled","values":[{"value":1200,"cites":["S20"],"origins":1},{"value":12000,"cites":["S15"],"origins":1}]}
+parsed verdict: CONTESTED
+  green Fiscal 2025 revenue (USD m): 412 [S01, S08, S13]
+  blue  Cell capacity (GWh): 14 [S01, S08] (was 8 until 2024-09)
+  green Chief executive: Mara Lind [S01, S08, S13]
+  amber Units recalled: sources disagree: 1,200 [S20] vs 12,000 [S15]
+  grey  Employees: 2,300 [S21], one source only
+tampered line: This brief can't be shown: Employees: verified on one origin.

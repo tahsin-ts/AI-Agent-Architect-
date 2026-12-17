@@ -1,0 +1,17 @@
+ok   small_order_runs_to_end
+ok   big_order_pauses_at_approve
+ok   resume_finishes_with_answer
+ok   reject_ends_without_po
+ok   done_thread_is_not_rerun
+ok   paused_node_reruns_from_first_line
+ok   key_drops_second_ask
+ok   erp_key_returns_first_po
+ok   crash_matrix_design_c_clean
+ok   crash_matrix_design_b_doubles_po
+ok   poison_request_raises_clear_error
+ok   sim_design_c_no_extras
+ok   route_to_end
+ok   sql_queries_find_duplicates
+ok   sql_rejects_bad_status
+ok   sql_rejects_bad_json
+16/16 passed

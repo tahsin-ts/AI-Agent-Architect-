@@ -1,0 +1,26 @@
+runs: [(1, 'A'), (2, 'B'), (3, 'C')] result rows 6000
+-- slice_accuracy, run 2 (B), gold as first typed
+   ('clean', 170, 98.8)
+   ('credit_note', 38, 89.5)
+   ('eu_format', 44, 86.4)
+   ('multi_page', 57, 91.2)
+   ('scanned', 91, 89.0)
+-- release_gate, old run 2 (B), new run 3 (C)
+   ('multi_page', 91.2, 75.4)
+   ('credit_note', 89.5, 76.3)
+   ('eu_format', 86.4, 79.5)
+   ('scanned', 89.0, 85.7)
+-- suspect_gold, prompt p3 (all three runs)
+   ('INV8003', 'number', 'T-24102', 'T-24120')
+   ('INV8006', 'total', '5409.83', '4508.19')
+   ('INV8211', 'vendor', 'brightwater diary', 'brightwater dairy')
+-- what each model said where the gold was typed wrong (INV8003, INV8057, INV8211)
+   INV8003 number: gold 'T-24102'; A 'T-24120', B 'T-24120', C 'T-24120'
+   INV8057 date: gold '2026-04-29'; A '2026-04-02', B '2026-02-04', C '2026-04-02'
+   INV8211 vendor: gold 'brightwater diary'; A 'brightwater dairy', B 'brightwater dairy', C 'brightwater dairy'
+-- release_gate again with the gold corrected
+   ('multi_page', 91.2, 75.4)
+   ('credit_note', 89.5, 76.3)
+   ('eu_format', 86.4, 81.8)
+   ('scanned', 89.0, 86.8)
+after correcting the three typed values, B by type: [98.8, 89.5, 86.4, 91.2, 89.0] -> [99.4, 89.5, 86.4, 91.2, 89.0]

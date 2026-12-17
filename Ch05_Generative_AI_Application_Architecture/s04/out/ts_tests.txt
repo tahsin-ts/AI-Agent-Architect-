@@ -1,0 +1,11 @@
+ok   parses an event split across chunks
+ok   ignores heartbeat comments
+ok   joins multi-line data
+ok   keeps colons inside data
+ok   holds back an unclosed bold
+ok   holds back a half table row and an open code block
+ok   holds back a link until its address arrives
+ok   reads a whole plan in one go
+ok   reconnects with Last-Event-ID and shows no repeats
+ok   gives up after three reconnects with no end event
+10/10 passed

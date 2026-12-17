@@ -1,0 +1,20 @@
+id  search              tok  whole manual         tok
+Q1  18 Nm               143  18 Nm                465
+Q2  3.8 kg              110  3.8 kg               465
+Q3  condenser fan mot   138  condenser fan mot    465
+Q4  TB1-4               146  TB1-4                465
+Q5  5 A slow-blow       117  5 A slow-blow        468
+Q6  20 x 25 x 2 in      119  20 x 25 x 2 in       465
+Q7  3,400 CFM           147  3,400 CFM            468
+Q8  5 K                 101  5 K                  465
+Q9  REFUSE                0  REFUSE                 0
+Q10 7.5 uF              154  7.5 uF               468
+Q11 REFUSE              145  REFUSE               465
+search        correct 10/11  avg prompt 120 tokens  $9.00 a day [D]
+whole manual  correct 10/11  avg prompt 424 tokens  $31.77 a day [D]
+-- AH-200 manual grown to 905 pages, budget 128k tokens
+Q1   search 18 Nm   (171 tok)   whole manual REFUSE  (127,520 tok, 735 chunks cut)
+Q8   search 5 K     (101 tok)   whole manual REFUSE  (127,520 tok, 735 chunks cut)
+Q10  search 5 uF    (111 tok)   whole manual REFUSE  (127,520 tok, 735 chunks cut)
+-- real size, whole manual: 75,000 tokens a question, $0.2250 each, $5,625 a day [D]
+-- real size, search: 1,600 tokens a question, $0.0048 each, $120 a day [D]

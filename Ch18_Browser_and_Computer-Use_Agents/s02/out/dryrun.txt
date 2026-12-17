@@ -1,0 +1,14 @@
+== Q1 laptop 1920x1080@1x, 'Assign driver', no pixel error
+   map=False image (1280, 720) ratio 1.50 k 0.667 model says (80.0,230.0) -> OS gets (80.0,230.0) -> nothing
+   map=True  image (1280, 720) ratio 1.50 k 0.667 model says (80.0,230.0) -> OS gets (120.0,345.0) -> Assign driver
+== Q2 marks on laptop: first five marks
+   mark 1: New at (60,46) 18x18 pt
+   mark 2: Open at (88,46) 18x18 pt
+   mark 3: Save at (116,46) 18x18 pt
+   mark 4: Print at (144,46) 18x18 pt
+   mark 5: Refresh at (172,46) 18x18 pt
+   'Select TW-88412' is mark 16; size on image 10.7 px
+== Q3 verified click, 'Assign driver' on macbook, seed 1
+   how='point, verified' hit='Assign driver' clicks=[(124, 350, 'Assign driver')]
+== Q4 production ensure() on I2 (window moves 40 pt while the model thinks)
+   origin now (0,40); clicks [(73, 245, 'Select TW-88412')]; how=point; selected=True

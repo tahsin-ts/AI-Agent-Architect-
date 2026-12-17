@@ -1,0 +1,19 @@
+== A. buggy allow() ==
+nimbus breaker: 2 changes, first [(900.17, 'open'), (920.3, 'half_open')], last [(920.3, 'half_open')]
+corvid breaker: 2 changes, first [(2459.36, 'open'), (2479.37, 'half_open')], last [(2479.37, 'half_open')]
+after Nimbus recovered (minute 30-60): Nimbus calls 0, Corvid calls 4,905, failed or queued 10,879
+cost for the hour $28.30; review summaries still queued at the end: 3,150
+
+log lines at minute 42 (Nimbus has been healthy for 12 minutes):
+  {"t": 2520.09, "feature": "support_chat", "tenant": "t-005", "outcome": "error", "provider": null, "model": null, "tries": 0, "latency_s": 0.0}
+  {"t": 2520.29, "feature": "support_chat", "tenant": "t-020", "outcome": "error", "provider": null, "model": null, "tries": 0, "latency_s": 0.0}
+  {"t": 2520.32, "feature": "support_chat", "tenant": "t-039", "outcome": "error", "provider": null, "model": null, "tries": 0, "latency_s": 0.0}
+  {"t": 2521.3, "feature": "support_chat", "tenant": "t-027", "outcome": "error", "provider": null, "model": null, "tries": 0, "latency_s": 0.0}
+  {"t": 2521.43, "feature": "review_summary", "tenant": "t-037", "outcome": "queued", "provider": null, "model": null, "tries": 0, "latency_s": 0.0}
+  {"t": 2521.59, "feature": "review_summary", "tenant": "t-003", "outcome": "queued", "provider": null, "model": null, "tries": 0, "latency_s": 0.0}
+
+== B. fixed allow() (Q2) ==
+nimbus breaker: 94 changes, first [(900.17, 'open'), (920.3, 'half_open')], last [(2474.09, 'closed')]
+corvid breaker: 0 changes, first [], last []
+after Nimbus recovered (minute 30-60): Nimbus calls 16,590, Corvid calls 244, failed or queued 27
+cost for the hour $38.80; review summaries still queued at the end: 0

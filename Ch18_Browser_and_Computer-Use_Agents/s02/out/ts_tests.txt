@@ -1,0 +1,8 @@
+ok   office is 1:1
+ok   macbook ratio 2.25
+ok   macbook centre maps to centre
+ok   windows uses scale, not size
+ok   point outside image throws
+ok   16pt box on macbook is a mark
+ok   no marks available falls back to point
+7 passed, 0 failed

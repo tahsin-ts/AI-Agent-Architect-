@@ -1,0 +1,7 @@
+parseAsk: 201 chars, media 2.4 MB
+who: {"id":"ana","tenant":"aurora"}
+post: 202 {"job":"job-001"} keys: ana:a1f3->job-001
+job now: running
+job after: {"id":"job-001","status":"answered","answer":"3.8 kg","cite":"AH-200-SM.B-p11-e2-r0"}
+retry: 202 {"job":"job-001"} service calls: 1
+northgate: 404

@@ -1,0 +1,9 @@
+PASS  Q1 revenue and units by region
+PASS  Q4 revenue by month
+PASS  Q7 revenue by region and month
+PASS  Q8 top 5 SKUs by units
+PASS  two grains still reconcile
+PASS  revenue by sku is refused
+PASS  unknown metric is refused
+PASS  period must be dates
+8/8 passed

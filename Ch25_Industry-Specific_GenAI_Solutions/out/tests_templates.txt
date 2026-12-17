@@ -1,0 +1,7 @@
+Templates 01 guest segment passes gate               ok
+Templates 02 permit goes before final deny           ok
+Templates 03 qos leaves management alone             ok
+Templates 04 port and route pass                     ok
+Templates 05 no template for rate limit              ok
+Templates 06 unknown template refused                ok
+6 tests, 6 passed

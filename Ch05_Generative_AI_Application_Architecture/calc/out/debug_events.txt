@@ -1,0 +1,11 @@
+9,000 case.created events; deliveries 9,044: {'first': 9000, 'redelivered': 26, 'replayed': 18} [S]
+
+== release 1.1
+AI notes written 9,018; cases with two or more notes 18
+  11:00:05 pod-0 evt-02803 case-02803 replayed: note #2 written
+  11:00:05 pod-0 evt-05772 case-05772 replayed: note #2 written
+  11:01:05 pod-1 evt-03972 case-03972 replayed: note #2 written
+  11:01:05 pod-1 evt-05555 case-05555 replayed: note #2 written
+
+== release 1.2
+AI notes written 9,000; cases with two or more notes 0

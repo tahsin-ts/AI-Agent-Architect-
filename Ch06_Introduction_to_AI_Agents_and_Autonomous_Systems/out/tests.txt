@@ -1,0 +1,21 @@
+Q1Client  01 missing variable                        ok
+Q1Client  02 fenced json                             ok
+Q1Client  03 schema rejects wrong shape              ok
+Q1Client  04 repairs truncated json                  ok
+Q1Client  05 retries rate limit                      ok
+Q1Client  06 auth error not retried                  ok
+Q2Agent   07 books in three steps                    ok
+Q2Agent   08 unknown tool is an observation          ok
+Q2Agent   09 bad arguments never run                 ok
+Q2Agent   10 disabled tool not run                   ok
+Q2Agent   11 transient failure retried once          ok
+Q2Agent   12 budget reports what was done            ok
+Q3Memory  13 double send kept once                   ok
+Q3Memory  14 context fits budget                     ok
+Q3Memory  15 relevant old turn returns               ok
+Q3Memory  16 fact updates in place                   ok
+Q3Memory  17 follow up resolves it                   ok
+Q4Store   18 run writes all rows                     ok
+Q4Store   19 foreign keys enforced                   ok
+Q4Store   20 same prompt version stored once         ok
+20 tests, 20 passed

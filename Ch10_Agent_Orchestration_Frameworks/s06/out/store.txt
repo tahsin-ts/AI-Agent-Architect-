@@ -1,0 +1,26 @@
+-- stranded_by_release: 1 rows
+         graph       next_node         threads
+purchase_order@1         approve             212
+
+-- threads_per_version: 3 rows
+         graph          status         threads
+purchase_order@1            done             300
+purchase_order@1     interrupted             212
+purchase_order@1         running               6
+
+-- resume_errors: 1 rows
+         graph            node           error          errors       first_min        last_min
+purchase_order@2         approve  KeyError('approve')              37             1.0            39.0
+
+-- migration_check: 9 rows
+         batch         threads     cents_wrong  to_budget_check
+             1              25              25              25
+             2              25               0              25
+             3              25               0              25
+             4              25               0              25
+             5              25               0              25
+             6              25               0              25
+             7              25               0              25
+             8              25               0              25
+             9              12               0              12
+

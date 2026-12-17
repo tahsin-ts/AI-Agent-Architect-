@@ -1,0 +1,43 @@
+== Q1 adapters ==
+messages: system 288 chars, user 300 chars
+nimbus ok    -> Reply(text='(nimbus-large) answer', tokens_in=147, tokens_out=114, latency_s=3.2)
+corvid ok    -> Reply(text='(corvid-pro) answer', tokens_in=148, tokens_out=104, latency_s=3.362)
+nimbus 503 outage -> Retryable(nimbus 503) scope=-
+nimbus 404 retired -> Fatal(nimbus 404 model_not_found) scope=model
+
+== Q2 call_with_retry during the outage, support chat, breaker already has 3 failures ==
+ attempt 1 at t=900.50: allow=True state=closed
+   Retryable(nimbus 503); failures in window=4 state=closed; backoff 0.132 s
+ attempt 2 at t=900.63: allow=True state=closed
+   Retryable(nimbus 503); failures in window=0 state=open; backoff 0.230 s
+ give up on nimbus at t=900.86; breaker events [(900.63, 'open')]
+ next call at t=901.0: allow=False (skipped, no call made)
+ at t=921.0: allow=True state=half_open (this caller is the probe)
+
+== Q3 gateway.call('support_chat', 't-014', ...) at t=901.0, Nimbus breaker open ==
+ quota bucket t-014 before: 30 tokens
+ bucket after: 29; nimbus state open -> skipped
+ corvid-pro: 148 in x $3.0/1M + 104 out x $12.0/1M = $0.001692
+ log: {'t': 901.0, 'feature': 'support_chat', 'tenant': 't-014', 'outcome': 'ok', 'provider': 'corvid', 'model': 'corvid-pro', 'tries': 1, 'tokens_in': 148, 'tokens_out': 104, 'cost_usd': 0.001692, 'latency_s': 3.36, 'error': None}
+
+== Q4 per_feature on five rows ==
+  ('support_chat', 3, 66.7, 0, 0.005)
+  ('review_summary', 2, 50.0, 1, 0.0001)
+
+== Q5 production: replay, reserve, retired model ==
+ first  t=100.0 key t-1:42 -> ok $0.001507 latency 3.2 s
+ resend t=105.0 key t-1:42 -> replayed $0.0 waits 0.0 s (answer already there)
+ corvid used this minute 421 of 600; reserve line 420
+   email_triage  -> error via None
+   support_chat  -> ok via corvid
+ t=10.0 email_triage -> ok via corvid tries 2; alerts [(10.0, 'nimbus', 'nimbus-mini')]
+ t=11.0 email_triage -> ok via corvid tries 1; alerts [(10.0, 'nimbus', 'nimbus-mini')]
+
+== 5.6 buggy vs fixed allow() after the breaker opened at t=900 ==
+ BuggyBreaker [(910.0, False, 'open'), (920.1, False, 'half_open'), (921.0, False, 'half_open')]
+ Breaker      [(910.0, False, 'open'), (920.1, True, 'half_open'), (921.0, False, 'half_open')]
+
+== 5.7 hedged support chat call during the hung spell ==
+ nimbus answer would arrive 33.20 s after the start; hedge to corvid at 5.9 s
+ -> ok via corvid after 9.26 s, billed $0.003200 (both calls)
+

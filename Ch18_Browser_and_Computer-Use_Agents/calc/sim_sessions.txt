@@ -1,0 +1,3 @@
+design                                       runs  logins   MFA  locks  wrong-account reads
+A today: one shared profile                   300     142    60      0                  126
+B context per account + saved state           300      47    26      0                    0

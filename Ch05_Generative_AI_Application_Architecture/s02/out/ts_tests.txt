@@ -1,0 +1,11 @@
+ok   200 shows the answer and who gave it
+ok   both attempts carry the same idempotency key
+ok   second attempt gets the time that is left
+ok   503 then 200 is an answer after two calls
+ok   503 twice shows unavailable
+ok   400 is not retried
+ok   429 with a short Retry-After waits, then answers
+ok   429 with a long Retry-After shows busy at once
+ok   a hung call is aborted at the deadline and not retried
+ok   a network error is retried with time left
+10/10 passed

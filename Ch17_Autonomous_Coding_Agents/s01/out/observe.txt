@@ -1,0 +1,8 @@
+full output: 125 lines, 6,972 characters
+head(): 600 characters, holds the error: False
+  first line: DEBUG fixture row 000 loaded from orders.csv, status=ok
+  last line:  DEBUG fixture row 010 loaded from orders
+compress(): 171 characters
+    File "test_visible.py", line 5, in <module>
+      assert got == [0, 1, 2], f"page 1: expected [0, 1, 2] got {got}"
+  AssertionError: page 1: expected [0, 1, 2] got [3, 4, 5]

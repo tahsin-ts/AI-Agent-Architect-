@@ -1,0 +1,24 @@
+== 1 new market: +44 phones, dotted emails
+   first pipeline: train 1258, PII lines 50, bad tool names 0, longest line 408 chars, eval copies kept 0
+   prod: built fb69579210b7767c: train 1240, dev 235, eval matches removed 49
+   prod: PII lines 0, eval copies kept 0
+== 2a scheduler retry: the same export built again
+   first pipeline: train 1220, PII lines 0, bad tool names 0, longest line 408 chars, eval copies kept 0
+   prod: input 51c02de776ca1b6d already built; nothing to do
+== 2b export job died: a third of the rows arrived
+   first pipeline: train 453, PII lines 0, bad tool names 0, longest line 408 chars, eval copies kept 0
+   prod: STOPPED (900 rows vs 2747 last time)
+== 3 reviewer CSV: case, spaces and two unknown names
+   first pipeline: train 1220, PII lines 0, bad tool names 26, longest line 408 chars, eval copies kept 0
+   prod: review CSV: 2 rows rejected
+   prod: built 51c02de776ca1b6d: train 1220, dev 233, eval matches removed 50
+   prod: PII lines 0, eval copies kept 0
+== 4 eval set re-uploaded as golden_v2 with edited copies
+   first pipeline: train 1220, PII lines 0, bad tool names 0, longest line 408 chars, eval copies kept 33
+   prod: built 51c02de776ca1b6d: train 1187, dev 227, eval matches removed 89
+   prod: PII lines 0, eval copies kept 0
+== 5 a 41,600-char pasted log in one message
+   first pipeline: train 1221, PII lines 0, bad tool names 0, longest line 41,848 chars, eval copies kept 0
+   prod: quarantined 1 rows over 2000 chars
+   prod: built 83ca58309283af24: train 1220, dev 233, eval matches removed 50
+   prod: PII lines 0, eval copies kept 0

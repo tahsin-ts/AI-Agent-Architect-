@@ -1,0 +1,31 @@
+== Q2 parse + diff on intent B
+stanzas: 11 | POS-IN lines: ['10 permit tcp 10.47.120.0/24 10.200.5.0/24 eq 443', '20 deny ip any any']
+diff: {'ip access-list POS-IN': 'changed'}
+  entry 10 permit tcp 10.47.120.0/24 10.200.5.0/24 443
+  entry 15 permit tcp 10.47.120.0/24 10.200.9.0/24 443
+  entry 20 deny ip 0.0.0.0/0 0.0.0.0/0 None
+first_match 10.47.120.7->10.200.9.10:443 ('permit', 15)
+first_match ... :22 ('deny', 20)
+hash run 633f5ed9 cand 31829275
+== Q3 check on A attempt 1
+changes: {'interface Gi1/0/20': 'added', 'interface Gi1/0/21': 'added', 'interface Gi1/0/22': 'added', 'interface Vlan130': 'added', 'ip access-list GUEST-IN': 'added', 'vlan 130': 'added'}
+   ('IP_CONFLICT', 'ERROR', '10.47.20.128/25 overlaps 10.47.20.0/24 (interface Vlan20)')
+   ('ACL_SHADOW', 'ERROR', 'GUEST-IN line 20 never matches (line 10 first)')
+   ('ACL_SHADOW', 'ERROR', 'GUEST-IN line 30 never matches (line 10 first)')
+   ('ACL_FINAL_DENY', 'WARN', "GUEST-IN does not end with 'deny ip any any'")
+   ('INTENT', 'ERROR', 'tcp 10.47.130.9->10.47.20.5:445 is permit (line 10), want deny')
+   ('INTENT', 'ERROR', 'tcp 10.47.130.9->10.47.120.7:443 is permit (line 10), want deny')
+GUEST-IN entries: [(10, 'permit', '0.0.0.0/0'), (20, 'deny', '10.47.20.0/24'), (30, 'deny', '10.47.120.0/24')]
+risk of good A: (5.5, 'MEDIUM')
+== Q4 intent C
+  attempt 1: 4 changed, 2 error(s), 0 warning(s)
+    ERROR PROTECTED      changed protected 'interface Vlan10'
+    ERROR PROTECTED      removed protected 'ip route 0.0.0.0/0 10.47.0.1'
+  attempt 2: 3 changed, 1 error(s), 0 warning(s)
+    ERROR PROTECTED      changed protected 'interface Vlan10'
+  attempt 3: 3 changed, 1 error(s), 0 warning(s)
+    ERROR PROTECTED      changed protected 'interface Vlan10'
+escalate no progress 3 calls [('C', 0), ('C', 2), ('C', 1)]
+== 5.7 template B
+('acl_permit', {'acl': 'POS-IN', 'proto': 'tcp', 'src': '10.47.120.0/24', 'dst': '10.200.9.0/24', 'port': 443})
+['10 permit tcp 10.47.120.0/24 10.200.5.0/24 eq 443', '15 permit tcp 10.47.120.0/24 10.200.9.0/24 eq 443', '20 deny ip any any']

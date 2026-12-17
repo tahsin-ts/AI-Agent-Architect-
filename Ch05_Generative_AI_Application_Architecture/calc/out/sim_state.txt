@@ -1,0 +1,6 @@
+seeded day: 40,000 conversations, 238,962 turns, 35,389 plans, 192 pod-set changes [S]
+
+design      later turns  lost history  convs hit  plan timeouts  plans cut  plans retried
+prototype       198,962 188,183 94.6%     99.4%   5,466 15.4%        102              0
+sticky          198,962   2,602  1.3%      4.8%   5,466 15.4%        102              0
+external        198,962       0  0.0%      0.0%       0  0.0%          0            132

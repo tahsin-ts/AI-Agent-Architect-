@@ -1,0 +1,4 @@
+all notes to LLM       acc  95.2%  LLM share 100.0%  $  20,344/month
+keyword rules          fire on 30.1%; precision 85.1% (100.0% on one-cause notes)
+naive Bayes alone      acc  96.9%  LLM share   0.0%  $       0/month
+  0.012 ms a note on one CPU core; the LLM is assumed at 850 ms

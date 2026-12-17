@@ -1,0 +1,8 @@
+                                          1x       10x      100x
+jobs a day                               900     9,000    90,000
+searches a day                        27,270   272,700 2,727,000
+search req/s at peak                     0.9       9.5      94.7
+jobs running at peak                    11.2       112     1,125
+$ a day, planned                         621     6,210    62,100
+$ a day, loop cap 200                 11,259   112,590 1,125,900
+search API limit 50 req/s is reached at 53x

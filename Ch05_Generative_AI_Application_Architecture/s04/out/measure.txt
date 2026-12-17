@@ -1,0 +1,7 @@
+itinerary: 324 tokens; mock model: first token 0.45 s, then 18 ms a token
+
+path                                         first text  whole answer
+JSON endpoint (before)                            6.67s         6.67s
+SSE, direct                                       0.45s         6.68s
+SSE through the default ingress (buffers)         6.67s         6.67s
+SSE through ingress honouring the header          0.45s         6.69s

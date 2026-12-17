@@ -1,0 +1,10 @@
+users       1 rows
+sessions    1 rows
+messages    4 rows
+agent_runs  2 rows
+tool_calls  3 rows
+models      1 rows
+prompts     1 rows
+bad role        rejected: CHECK constraint failed: role IN ('user','assistant')
+orphan run      rejected: FOREIGN KEY constraint failed
+same seq twice  rejected: UNIQUE constraint failed: messages.session_id, messages.seq

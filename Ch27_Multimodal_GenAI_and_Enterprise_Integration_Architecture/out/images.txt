@@ -1,0 +1,12 @@
+photo 0  0.25 MB  sha 6b601b832c  send
+photo 1  0.26 MB  sha 6218cada84  send
+photo 2  0.26 MB  sha 65063831ce  send
+photo 3  0.27 MB  sha 230ce582d1  send
+photo 4  0.28 MB  sha 0a7efe2906  send
+photo 5  0.27 MB  sha 42dcd4923a  send
+photo 6  0.26 MB  sha 65063831ce  skip: same SHA-256
+photo 7  0.15 MB  sha 0273bada41  skip: dHash distance 1 to a kept photo
+
+Unique photos: 6 of 8
+Tokens per photo: 8,245 at 4000x3000 -> 765 at 1024x768
+Image tokens per listing: 65,960 -> 4,590

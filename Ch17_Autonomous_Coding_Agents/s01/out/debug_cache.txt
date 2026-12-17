@@ -1,0 +1,12 @@
+buggy line: return max(lo, min(x, lo))  (94 bytes)
+== release 1.3 (bug_run): not solved
+   run 0 (original)  fail  AssertionError: 0
+   try 1: patched solution.py (94 bytes)  fail  AssertionError: 0
+   try 2: blocked: same patch as before
+   try 3: blocked: same patch as before
+   STOPPED: needs a person
+   cached bytecode left in workspace: solution.cpython-313.pyc
+== release 1.3.1 (fix_run): SOLVED
+   run 0 (original)  fail  AssertionError: 0
+   try 1: patched solution.py (94 bytes)  pass  
+task shapes that 1.3.1 solves and 1.3 does not: T1, T8 -> 28% of the weekly mix, about 84 of 300 tasks a week stopped although the fix was right

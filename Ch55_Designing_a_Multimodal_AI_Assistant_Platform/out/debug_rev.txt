@@ -1,0 +1,10 @@
+-- Design A: replace pages in place, crash after 3 of 5
+   INFO  AH-200-SM rev B page 10 written
+   INFO  AH-200-SM rev B page 11 written
+   INFO  AH-200-SM rev B page 12 written
+   ERROR worker killed (deploy) at page 13
+   live revisions by page: {'A': [13, 14], 'B': [10, 11, 12]}
+   capacitor answer: 5 uF <- AH-200-SM.A-p14-e0-r1 (table, ocr)
+-- Design C: stage all chunks, swap in one step
+   before swap: {'A': [10, 11, 12, 13, 14]} -> 5 uF
+   after swap:  {'B': [10, 11, 12, 13, 14]} -> 6 uF <- AH-200-SM.B-p14-e0-r1 (table, ocr)

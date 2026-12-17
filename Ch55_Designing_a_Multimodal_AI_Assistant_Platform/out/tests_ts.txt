@@ -1,0 +1,11 @@
+API        01 no token is 401                        ok
+API        02 no Idempotency-Key is 400              ok
+API        03 base64 bytes are refused               ok
+API        04 wrong type is 415, too big 413         ok
+API        05 answered job reads back                ok
+API        06 retry with same key: one job           ok
+API        07 same key, other question: 409          ok
+API        08 other tenant gets 404                  ok
+API        09 slow service times out                 ok
+API        10 service error hides the stack          ok
+10 tests, 10 passed

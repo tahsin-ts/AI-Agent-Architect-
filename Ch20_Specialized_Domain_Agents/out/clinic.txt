@@ -1,0 +1,41 @@
+== 1. Phones at the 8-10 a.m. peak
+arrivals 6.125 calls/min, offered load 24.5 Erlangs with 22 staff [D]
+  before: load above staff (24.5 > 22): the queue only grows; callers give up
+  staff needed for 80% answered in 60 s: 28
+after the agent: 58% of calls still reach staff, load 14.2 Erlangs
+  16 staff: P(wait) 55.1%, answered in 60 s 64.8%
+  18 staff: P(wait) 25.6%, answered in 60 s 90.1%
+  22 staff: P(wait) 3.8%, answered in 60 s 99.5%
+voice agent: every call answered first, 15.3 calls at once (Little's law), plan 22 lines at 70%
+
+== 2. No-shows and the waitlist
+appointments 2,400/day; no-shows 408 -> 306 with reminders (-102)
+cancelled with 2 h notice 144; waitlist fills 58; visits recovered a day 160
+
+== 3. Staff and clinician time
+clinical portal replies 495/day: nurse hours 49.5 -> 28.9 (saves 20.6)
+note hours 216 -> 117 a day (saves 99, 46%); per clinician 1.80 h -> 0.98 h
+
+== 4. Red-flag screen workload
+contacts 3,000/day; screen fires 120; real red flags 15; false alarms 105
+staff time on false alarms 3.5 h/day
+  fire rate 2%: false alarms 45, staff 1.5 h/day
+  fire rate 4%: false alarms 105, staff 3.5 h/day
+  fire rate 8%: false alarms 225, staff 7.5 h/day
+
+== 5. Scaling the agents (model cost and the human review that scales with it)
+   x  clinics  peak calls/min  agent calls at once  model RPM        TPM    $/day  review h/day
+   1       14             6.1                   16         37     18,069      119           114
+  10      140            61.2                  154        368    180,688    1,189         1,139
+ 100    1,400           612.5                 1532       3675  1,806,875   11,894        11,388
+
+== 6. Sensitivity: how many front-desk staff the peak needs (80% in 60 s)
+containment  calls to staff  staff needed
+         0%            100%            28
+        50%             70%            20
+        70%             58%            17
+        85%             49%            15
+
+== 7. Pressure test: calls double next winter
+arrivals 12.25 calls/min; staff load 28.4 Erlangs; staff for 80% in 60 s: 32
+voice agent calls at once 30.6; lines at 70% 44

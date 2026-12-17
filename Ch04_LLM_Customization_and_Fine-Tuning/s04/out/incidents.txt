@@ -1,0 +1,18 @@
+== 1 header says T00, token is T07's
+   first: served adapter 0 (T00) to a T07 user
+   first: loads 1
+   prod: {'adapter': 1}; loads 1; adapters in memory 84 MB
+   prod: served adapter 7 (T07's own)
+== 2 T03's new adapter file corrupted in upload
+   first: largest output value 5.56e+37 (normal: under 10)
+   first: loads 1
+   prod: {'base: checksum mismatch': 1}; loads 1; adapters in memory 0 MB
+== 3 three big tenants move to r=64 (336 MB each)
+   first: FAILED, whole batch lost: MemoryError: CUDA out of memory (1428 MB of adapters)
+   prod: {'adapter': 8}; loads 9; adapters in memory 756 MB
+== 4 deploy: 200 requests for cold T09 at once
+   first: loads 200
+   prod: loads 1
+== 5 one batch with 12 tenants (8 slots)
+   first: FAILED, whole batch lost: KeyError: 0
+   prod: {'adapter': 12}; loads 13; adapters in memory 924 MB

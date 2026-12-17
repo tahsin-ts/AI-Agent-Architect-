@@ -1,0 +1,4 @@
+design                                    done  to person  timeout  actions/claim  hours lost
+A today: click until budget                403          0      197          149.0       131.3
+B ladder, unmasked hash                    510         41       49           33.0        10.3
+C ladder, masked hash                      539         61        0           25.7         1.7

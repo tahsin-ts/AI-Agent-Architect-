@@ -1,0 +1,8 @@
+rows: 6000; longer than 256 tokens: 1511 (25.2%)
+RIGHT-CUT  trained replies 17,083; replies with no <|eot|> (cut mid-reply): 700 (4.1% of replies, 46% of long rows)
+TURN-CUT   trained replies 16,302; replies with no <|eot|>: 0; examples dropped whole: 0
+
+LOG SAMPLE: the tail of one right-cut row
+  ... <|assistant|> yes , start it under orders and print the    <- row ends here, label on the last token: the
+
+GATE: fail the build if any trained reply lacks its <|eot|> (right-cut: 700 -> fail; turn-cut: 0 -> pass)

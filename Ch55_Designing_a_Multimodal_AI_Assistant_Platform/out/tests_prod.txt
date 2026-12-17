@@ -1,0 +1,14 @@
+Guards    01 jitter within cap                    ok
+Guards    02 400 not retried                      ok
+Guards    03 deadline stops retries               ok
+Guards    04 breaker opens and recovers           ok
+Guards    05 bucket spaces a burst                ok
+Prod      06 429 storm absorbed                   ok
+Prod      07 killed worker resumes, no partial    ok
+Prod      08 outage: dead letter, replay          ok
+Prod      09 injected orders quarantined          ok
+Prod      10 tenant rule after publish            ok
+Debug     11 mixed revision reproduced, fixed     ok
+Alt       12 whole manual: same, 3x tokens        ok
+Alt       13 long manual cut off                  ok
+13 tests, 13 passed

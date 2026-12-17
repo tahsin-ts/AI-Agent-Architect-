@@ -1,0 +1,33 @@
+== 1. Where the model runs
+model on every raw alarm: 42,000 calls a day, $246 a day
+model per incident after rules: 1,150 calls a day, $45 a day
+storm: one fibre cut gives 2,300 alarms in about 10 min = 230 model calls a minute if per alarm; 1 call if per incident
+
+== 2. Engineer time per day
+shift capacity 576 engineer-hours a day (24 engineers, 3 shifts)
+sorting alarms today: 9,800 x 0.5 min = 81.7 h (14% of capacity)
+reading incident summaries: 1,150 x 2.0 min = 38.3 h (7%)
+hours back for fixing faults: 43.3 a day
+
+== 3. What faster detection is worth
+multi-site incidents a day 46; site-minutes saved a day 13,248 (22 -> 6 min to a ticket, 18 sites each)
+last month's fibre cut: 140 sites x (22 - 6) min = 2,240 site-minutes sooner
+
+== 4. One-click resets (Layer 3)
+resets a day 90; clear the fault 60% = 54; field visits avoided 54
+  rate limit 5/hour: at most 120 resets a day; worst case sites touched by a bad rule in one hour: 5
+  rate limit 10/hour: at most 240 resets a day; worst case sites touched by a bad rule in one hour: 10
+  rate limit 20/hour: at most 480 resets a day; worst case sites touched by a bad rule in one hour: 20
+
+== 5. Scaling to 10x and 100x sites
+   x     sites  alarms/day  incidents  raw alarms/min peak  incident calls/min peak  $ per day  summaries h/day
+   1    18,000      42,000      1,150                   88                      2.4         45               38
+  10   180,000     420,000     11,500                  875                     24.0        448              383
+ 100 1,800,000   4,200,000    115,000                8,750                    239.6      4,485            3,833
+
+== 6. Sensitivity: alarms left for people, by how much the rules remove
+dedupe keeps  grouping ratio  incidents  engineer h/day
+        30%             8.5      1,482            49.4
+        23%             8.5      1,136            37.9
+        23%             5.0      1,932            64.4
+        15%             8.5        741            24.7

@@ -1,0 +1,16 @@
+-- refusals_by_unit
+   unit | reason | n
+   AH-200 | value not stated next to the asked-for item; figure on p13 may show it | 1
+   AH-250 | no manual for AH-250 in the library | 1
+-- answers_now_wrong
+   id | unit | said | from_rev | now_rev | now_says
+   12 | AH-200 | 5 uF | A | B | AH-200 AH-200-SM rev B > Control board electrical data: Part: Fan motor capacitor; Rating: 6 uF
+-- channel_health
+   channel | n | pct_answered | avg_ms
+   web chat | 10 | 80.0 | 0.42
+   phone | 1 | 100.0 | 0.38
+   app photo | 1 | 100.0 | 0.46
+-- chunks_for AH-200, tenant aurora: 15 chunks, 0 from Northgate site notes
+-- chunks_for AH-200, tenant northgate: 16 chunks, 1 from Northgate site notes
+-- second active revision refused: UNIQUE constraint failed: revisions.doc
+-- revisions: [('AH-200-SM', 'A', 'retired'), ('AH-200-SM', 'B', 'active'), ('AH-300-SM', 'A', 'active'), ('NG-SITE', 'A', 'active')]

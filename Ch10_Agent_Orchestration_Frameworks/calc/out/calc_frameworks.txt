@@ -1,0 +1,33 @@
+1. One 6-task job, three ways to pick the next step [D] [S]
+   pattern        model calls  follow the plan  $ a run
+   sequential             6.0            100%    0.072
+   hierarchical          13.0            100%    0.156
+   selector              13.3             53%    0.160
+
+2. The five teams, a month [D]
+   team            runs  calls now  calls after    $ now  $ after  change
+   Customs        1,200          7            7      101      101  CrewAI -> LangGraph
+   Help desk     30,000        4.6          4.6    1,656    1,656  LangGraph -> prebuilt agent
+   Analytics      2,000        5.0          5.0      120      120  AutoGen, kept, turn cap 10
+   Marketing          4         13            6        1        0  CrewAI hierarchical -> sequential
+   Finance ops   15,000        2.0          2.0      360      360  LangChain -> Semantic Kernel
+   customs runs lost in a wait, pilot: 11/140 = 7.9%; at 1,200 a month: 94 lost [D]; with a database checkpointer: 0
+
+3. Scaling [D]
+   x    customs runs  lost (memory)  selector calls  sequential calls
+   1           1,200             94              53                24
+   3           3,600            283             160                72
+   10         12,000            943             533               240
+
+4. Sensitivity [S]
+   selector error    calls  follow the plan
+   0%                 12.0            100%
+   5%                 12.6             74%
+   10%                13.3             53%
+   20%                15.0             26%
+   30%                17.1             12%
+   restarts a month    customs lost a month
+   1                                     24
+   4                                     92
+   8                                    176
+   30                                   538

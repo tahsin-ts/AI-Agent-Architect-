@@ -1,0 +1,8 @@
+map {}
+  removed ["approve"] added ["budget_check","manager_approval"]
+  stranded [{"node":"approve","runs":212}] bad []
+  block: 212 runs at approve
+map {"approve":"budget_check"}
+  removed ["approve"] added ["budget_check","manager_approval"]
+  stranded [] bad []
+  ship: 1 renamed node(s) mapped, 2 added

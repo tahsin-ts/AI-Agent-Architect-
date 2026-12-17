@@ -1,0 +1,3 @@
+first export lines: INV-40100;2.202,64 | INV-40101;4.934,52 | INV-40102;3.380,00
+release 1.2  parse: 0/400 amounts right, 400 wrong, 0 unreadable; e.g. 2202.64 read as 2.20264
+release 1.2.1 parse: 400/400 amounts right, 0 wrong, 0 unreadable; e.g. 2202.64 read as 2202.64

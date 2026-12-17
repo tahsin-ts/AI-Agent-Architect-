@@ -1,0 +1,30 @@
+one simulated day: sites 18,000, faults 1160 (fibre 40, power 220, hardware 900)
+raw alarms 42,024; after dedupe 12,415
+
+== version 1 (ring + sliding 30-minute window): incidents 1,099, hidden faults 172
+== logs: incidents that absorbed another fault (first five)
+INC  ring 166 opened 01.99h root=hw sites=1 open 216 min alarms 269
+   merged at +80 min: LINK_DOWN from 25 site(s), first site 4980 (fault lasted 136 min) -> no incident of its own
+INC  ring 271 opened 09.87h root=power sites=1 open 347 min alarms 267
+   merged at +120 min: LINK_DOWN from 22 site(s), first site 8130 (fault lasted 104 min) -> no incident of its own
+   merged at +141 min: LINK_DOWN from 27 site(s), first site 8130 (fault lasted 131 min) -> no incident of its own
+INC  ring 153 opened 10.55h root=fibre sites=17 open 117 min alarms 154
+   merged at +66 min: RU_FAULT from 1 site(s), first site 4615 (fault lasted 61 min) -> no incident of its own
+INC   ring 16 opened 15.78h root=fibre sites=28 open 198 min alarms 152
+   merged at +21 min: MAINS_FAIL from 1 site(s), first site 502 (fault lasted 179 min) -> no incident of its own
+INC  ring 554 opened 06.90h root=fibre sites=8 open 288 min alarms 118
+   merged at +156 min: MAINS_FAIL from 1 site(s), first site 16638 (fault lasted 147 min) -> no incident of its own
+hidden faults by kind: {'hw': 134, 'power': 30, 'fibre': 8}; site-minutes down while hidden 26,439
+longest incident stayed open 347 min (sliding window kept by repeating alarms)
+
+== version 2 (root element, type check): incidents 1,296, hidden faults 4
+   still hidden: hw on 1 site(s), inside site 17032 RU_FAULT (started by a hw fault on 1 site(s))
+   still hidden: fibre on 6 site(s), inside ring 328 (started by a fibre fault on 13 site(s))
+   still hidden: hw on 1 site(s), inside site 5817 RU_FAULT (started by a hw fault on 1 site(s))
+   still hidden: fibre on 27 site(s), inside ring 271 (started by a fibre fault on 22 site(s))
+
+== inventory errors: share of sites placed on the wrong ring
+error  v1 incidents  v1 hidden  v2 incidents  v2 hidden
+   0%         1,099        172         1,296          4
+   5%         1,128        171         1,334          3
+  10%         1,154        179         1,378          3

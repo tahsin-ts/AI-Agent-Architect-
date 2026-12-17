@@ -1,0 +1,4 @@
+5 fps + dHash (> 6 bits differ): decoded 300, kept 133, scenes 6 of 6, label yes
+5 fps + dHash (>16 bits differ): decoded 300, kept  62, scenes 6 of 6, label yes
+5 fps + dHash (>24 bits differ): decoded 300, kept  45, scenes 6 of 6, label yes
+5 fps + dHash (>32 bits differ): decoded 300, kept  32, scenes 6 of 6, label yes

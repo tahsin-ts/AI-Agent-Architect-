@@ -1,0 +1,8 @@
+21 documents -> 7 independent origins
+  S01: S01 S02 S03 S04 S05 S06 S09 S10 S11 S12 S20
+  S07: S07
+  S08: S08
+  S13: S13
+  S14: S14
+  S15: S15 S16 S17 S18 S19
+  S21: S21

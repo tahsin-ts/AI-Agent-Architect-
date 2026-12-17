@@ -1,0 +1,12 @@
+-- 1. Claims the old rule called VERIFIED (3+ documents), by origins
+  independence  verified  avg_docs  wrong  wrong_pct
+  1 origin           208       3.9     58       27.9
+  2+ origins         926       6.2     49        5.3
+  all               1134       5.8    107        9.4
+
+-- 2. Three rules side by side: verified, wrong, right ones left out
+  rule                  verified  wrong  wrong_pct  right_left_out
+  3+ documents (today)      1134    107        9.4             462
+  5+ documents               678     47        6.9             858
+  2+ origins                1036     57        5.5             510
+

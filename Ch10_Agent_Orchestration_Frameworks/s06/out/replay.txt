@@ -1,0 +1,6 @@
+recorded runs: 300, needed a manager: 130, budgets: last quarter's
+draft migration (no x 100)   changed 300  unexpected 300  ship: False
+     amount differs               170
+     amount and approval differ   130
+fixed migration              changed  29  unexpected   0  ship: True
+     held by budget                29

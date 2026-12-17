@@ -1,0 +1,4 @@
+parsed: ready version 1 sentences 2
+tags: [ 'F1' ] numbers: [ '$606.0 million' ]
+latest=1: {"badge":"checked","lines":[{"text":"Third-quarter revenue was $606.0 million.","links":[{"tag":"F1","label":"Revenue, three months ended Sep 30, 2026","value":606000000,"version":1,"page":4}]},{"text":"Gross margin was 32.4% in the third quarter.","links":[{"tag":"M2","label":"Gross margin = (revenue - cost of revenue) / revenue","value":32.4,"version":1,"page":4}]}],"note":""}
+latest=2: {"badge":"stale","lines":[{"text":"Third-quarter revenue was $606.0 million.","links":[{"tag":"F1","label":"Revenue, three months ended Sep 30, 2026","value":606000000,"version":1,"page":4}]},{"text":"Gross margin was 32.4% in the third quarter.","links":[{"tag":"M2","label":"Gross margin = (revenue - cost of revenue) / revenue","value":32.4,"version":1,"page":4}]}],"note":"Filing restated: version 2 is newer."}

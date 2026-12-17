@@ -1,0 +1,11 @@
+adapter kept separate   val MSE 0.00041
+merged into W           val MSE 0.00041
+max |separate - merged| 3.6e-15  (float rounding only)
+unmerge recovers W:     True
+QLoRA adapter (trained on the 4-bit base):
+   on its 4-bit base, as trained      val MSE 0.01119
+   merged, then re-quantised          val MSE 0.04108
+   added to the full-precision W      val MSE 0.00219
+   LoRA trained on full-precision W   val MSE 0.00041
+4-bit base alone, no adapter        val MSE 1.42834
+levels per row after quant4: 15

@@ -1,0 +1,24 @@
+test_cache_pays_once_per_text (__main__.Fix.test_cache_pays_once_per_text) ... ok
+test_fixed_query_keeps_new_model (__main__.Fix.test_fixed_query_keeps_new_model) ... ok
+test_guard_blocks_model_that_learned_its_own_guesses (__main__.Fix.test_guard_blocks_model_that_learned_its_own_guesses) ... ok
+test_nb_confidence_is_a_probability (__main__.Q1.test_nb_confidence_is_a_probability) ... ok
+test_nb_refuses_empty_training (__main__.Q1.test_nb_refuses_empty_training) ... ok
+test_rules_abstain_on_two_hits (__main__.Q1.test_rules_abstain_on_two_hits) ... ok
+test_tokens_include_pairs (__main__.Q1.test_tokens_include_pairs) ... ok
+test_unknown_words_fall_back_to_prior (__main__.Q1.test_unknown_words_fall_back_to_prior) ... ok
+test_held_out_numbers (__main__.Q2.test_held_out_numbers) ... ok
+test_higher_threshold_never_sends_fewer_notes (__main__.Q2.test_higher_threshold_never_sends_fewer_notes) ... ok
+test_run_refuses_no_notes (__main__.Q2.test_run_refuses_no_notes) ... ok
+test_sure_one_clause_note_stays_cheap (__main__.Q2.test_sure_one_clause_note_stays_cheap) ... ok
+test_two_clause_note_goes_to_llm (__main__.Q2.test_two_clause_note_goes_to_llm) ... ok
+test_distil_learns_codes_without_hurting_guard (__main__.Q3.test_distil_learns_codes_without_hurting_guard) ... ok
+test_sure_bucket_is_right (__main__.Q3.test_sure_bucket_is_right) ... ok
+test_buggy_query_does_hold_fallbacks (__main__.Q4.test_buggy_query_does_hold_fallbacks) ... ok
+test_label_outside_six_is_refused (__main__.Q4.test_label_outside_six_is_refused) ... ok
+test_override_query_top_is_highest (__main__.Q4.test_override_query_top_is_highest) ... ok
+test_training_set_never_holds_a_fallback (__main__.Q4.test_training_set_never_holds_a_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.253s
+
+OK

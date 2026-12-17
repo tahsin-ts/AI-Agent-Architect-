@@ -1,0 +1,11 @@
+ok   reexport_followed
+ok   star_import_expanded
+ok   untyped_receiver_gets_alias_and_note
+ok   taken_name_refused
+ok   moved_branch_replanned
+ok   relative_import_resolution
+ok   release_211_fixes_refunds
+ok   release_21_misses_refunds
+ok   scoped_skips_strings
+ok   scoped_file_filter
+10/10 passed

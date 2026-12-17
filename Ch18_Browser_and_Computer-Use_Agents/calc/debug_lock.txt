@@ -1,0 +1,15 @@
+== release 3.2: unlock, then save: logins 2, sessions ended by a newer login 1
+   t=  0s  run 0  takes lock, logs in
+   t= 20s  run 0  releases lock
+   t= 20s  run 1  takes lock, logs in
+   t= 23s  run 0  writes session file s0
+   t= 23s  run 2  uses saved session s0
+   t= 40s  run 1  new login ends session s0
+   t= 40s  run 1  releases lock
+   t= 43s  run 1  writes session file s1
+== release 3.2.1: save, then unlock: logins 1, sessions ended by a newer login 0
+   t=  0s  run 0  takes lock, logs in
+   t= 23s  run 0  writes session file s0
+   t= 23s  run 0  releases lock
+   t= 23s  run 1  uses saved session s0
+   t= 23s  run 2  uses saved session s0

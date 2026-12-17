@@ -1,0 +1,8 @@
+POST /ask                    202 {"job":"job-001"}
+POST /ask (app retried)      202 {"job":"job-001"}
+GET /jobs/job-001 at once    200 {"id":"job-001","status":"running"}
+GET /jobs/job-001 later      200 {"id":"job-001","status":"answered","answer":"3.8 kg","cite":"AH-200-SM.B-p11-e2-r0"}
+GET /jobs/job-001 Northgate  404 {"error":"no such job"}
+POST /ask AH-250             202 {"job":"job-002"}
+GET /jobs/job-002            200 {"id":"job-002","status":"refused","why":"no manual for AH-250"}
+answer service calls: 2 answer(ana: factory charge for this unit) | answer(raj: torque on the AH-250)

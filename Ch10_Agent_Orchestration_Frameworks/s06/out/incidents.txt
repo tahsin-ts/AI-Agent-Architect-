@@ -1,0 +1,20 @@
+1. NO MAPPING: 3 runs started on hotfix 1.1 wait at legal_review, a node release 2 does not have
+   first: job stopped (no mapping for node 'legal_review'); migrated 100, left on release 1: 112
+   production: migrated 209, held 3, ops told: 3
+
+2. BAD MIGRATION: the draft copies dollars into amount_cents
+   first: migrated 212, then POs issued 212, all auto-approved at 1/100 of the price
+   production: migrated 0, halted at batch 1 on req-4171 (amount_cents), POs issued 0
+
+3. ROLLBACK: a wrong budget is found after 120 runs resumed on release 2
+   first: no saved copies, so all 92 waiting runs stay on release 2
+   production: rolled back 93 (92 waiting + 1 held), too late 119 (POs issued under release 2: 119)
+
+4. OLD WORKER: one release-1 pod keeps taking new requests for 25 minutes after the cutover
+   first: 14 new runs on release 1, none budget checked
+   production: 14 refused at the fence, requeued for release-2 workers
+
+5. SECOND RENAME: release 2.1 also renames issue_po to create_po; 6 runs wait just before it
+   first: no check, 6 runs fail on resume
+   production: preflight -> {'ship': False, 'missing': [('issue_po', 6)]}
+

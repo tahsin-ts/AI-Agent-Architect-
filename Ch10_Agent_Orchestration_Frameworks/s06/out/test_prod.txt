@@ -1,0 +1,14 @@
+ok   replay_blocks_draft
+ok   replay_passes_fix
+ok   migrate_moves_all_212
+ok   bad_batch_halts_and_restores
+ok   no_mapping_is_held
+ok   rollback_before_effects
+ok   no_rollback_after_po
+ok   fence_refuses_old_worker
+ok   preflight_finds_unmapped
+ok   budget_loader_bug_reproduced
+ok   budget_loader_fix_refuses
+ok   budget_loader_fix_range
+ok   restart_asks_again
+13/13 passed

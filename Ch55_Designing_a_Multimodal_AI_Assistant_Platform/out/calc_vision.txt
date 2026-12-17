@@ -1,0 +1,28 @@
+== accuracy by path (weighted by question mix) [D]
+pipeline  0.50x97% + 0.30x93% + 0.12x41% + 0.08x78% = 87.6%
+vision    0.50x95% + 0.30x90% + 0.12x88% + 0.08x90% = 92.3%
+router, perfect routing = 94.2%
+
+== three designs at 40,000 questions a month [D]
+design                     accuracy      $/q   $/month  mean s  conf wrong/10k
+pipeline only                 87.6%   0.0020        80    1.20             124
+vision only, no check         92.3%   0.0180       720    3.80             348
+vision only, region check     92.3%   0.0180       720    3.80              70
+router + region check         93.8%   0.0054       217    1.76              60
+router sends 21.4% of questions to the vision model (recall 95% on drawings and scans, 3% of text and tables by mistake)
+
+== scaling the router [D]
+              questions/month  vision calls/day  peak vision/min    $/month
+1x                     40,000               285              0.7        217
+10x                   400,000             2,853              7.1      2,170
+100x                4,000,000            28,533             71.3     21,696
+
+== sensitivity: router $ per question [D]
+vision price  share 10%  share 20%  share 40%
+x0.25 $0.0045  $0.0023    $0.0025    $0.0030
+x0.5  $0.0090  $0.0027    $0.0034    $0.0048
+x1.0  $0.0180  $0.0036    $0.0052    $0.0084
+x2.0  $0.0360  $0.0054    $0.0088    $0.0156
+
+== break-even: vision price at which vision-only costs the same as the router today
+vision-only would need $0.0054 a question, 30% of today's price

@@ -1,0 +1,14 @@
+Incident replay
+  Branch 47 subnet overlap     BLOCKED  IP_CONFLICT
+  guest ACL opens POS          BLOCKED  ACL_SHADOW, INTENT
+  QoS change cuts management   BLOCKED  PROTECTED
+
+Fault injection (300 draws; draws where a fault did not apply are skipped)
+  subnet overlaps IPAM        13/13  blocked 100.0%  warned 0
+  edit outside scope          33/33  blocked 100.0%  warned 0
+  protected object            47/47  blocked 100.0%  warned 0
+  permit any first            40/40  blocked 100.0%  warned 0
+  tab in a line               47/47  blocked 100.0%  warned 0
+  final deny dropped           0/10  blocked   0.0%  warned 10
+  right object, wrong VLAN     0/20  blocked   0.0%  warned 0
+  all                        180/210 blocked  85.7%

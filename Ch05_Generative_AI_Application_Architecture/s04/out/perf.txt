@@ -1,0 +1,5 @@
+server       streams  tokens  CPU s  us/token  wall s  TTFT p50    p95
+Q3 hub            50  16,200   0.80        50    6.50     0.46s  0.46s
+Q3 hub           200  64,800   3.09        48    7.56     0.47s  1.47s
+Q5 store          50  16,200   3.08       190    6.70     0.49s  0.50s
+Q5 store         200  64,800  11.04       170   17.75     0.53s  1.63s

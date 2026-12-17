@@ -1,0 +1,4 @@
+  docs      pairs  exact s  lsh cand   lsh s same dups
+   250     31,125     0.37       248    0.05      True
+  1000    499,500     6.20       996    0.20      True
+  2000  1,999,000    21.87     2,001    0.28      True

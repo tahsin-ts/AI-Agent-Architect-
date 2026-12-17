@@ -1,0 +1,18 @@
+test_breaker_opens_then_probes (__main__.Guards.test_breaker_opens_then_probes) ... ok
+test_bucket_refills (__main__.Guards.test_bucket_refills) ... ok
+test_fatal_is_not_retried (__main__.Guards.test_fatal_is_not_retried) ... ok
+test_retry_gives_up_after_four (__main__.Guards.test_retry_gives_up_after_four) ... ok
+test_retry_succeeds_after_two_failures (__main__.Guards.test_retry_succeeds_after_two_failures) ... ok
+test_waits_stay_under_cap (__main__.Guards.test_waits_stay_under_cap) ... ok
+test_budget_defers_and_nothing_is_lost (__main__.Worker.test_budget_defers_and_nothing_is_lost) ... ok
+test_duplicate_note_is_one_row_one_call (__main__.Worker.test_duplicate_note_is_one_row_one_call) ... ok
+test_norm_drops_ref_numbers (__main__.Worker.test_norm_drops_ref_numbers) ... ok
+test_outage_falls_back_and_is_labelled_as_such (__main__.Worker.test_outage_falls_back_and_is_labelled_as_such) ... ok
+test_parse_wants_exactly_one_label (__main__.Worker.test_parse_wants_exactly_one_label) ... ok
+test_replay_turns_fallback_into_llm_label (__main__.Worker.test_replay_turns_fallback_into_llm_label) ... ok
+test_text_that_gives_orders_goes_to_review_without_a_call (__main__.Worker.test_text_that_gives_orders_goes_to_review_without_a_call) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.015s
+
+OK

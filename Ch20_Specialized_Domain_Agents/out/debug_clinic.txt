@@ -1,0 +1,25 @@
+== Logs from version 1 (first six wrong-patient bookings)
+  call 0159 phone=555-0373 heard='Maria Brown' dob=1995-08-25 -> booked id 840 'Maria Brown' 1995-12-26 (caller was id 841 'Mariah Brown' 1995-08-25) score=1.00
+  call 0186 phone=555-0237 heard='Sara Patel' dob=1990-02-06 -> booked id 537 'Sara Patel' 1990-06-28 (caller was id 538 'Sarah Patel' 1990-02-06) score=1.00
+  call 0211 phone=555-0613 heard='Hannah Brown' dob=1960-12-07 -> booked id 1335 'Hannah Brown' 1960-12-07 (caller was id 1334 'Hana Brown' 1960-12-07) score=1.00
+  call 0501 phone=555-0120 heard='Aisha Lee' dob=1950-11-23 -> booked id 265 'Aisha Lee' 1950-08-16 (caller was id 264 'Ayesha Lee' 1950-11-23) score=1.00
+  call 0611 phone=555-0125 heard='Ayesha Patel' dob=1984-07-05 -> booked id 279 'Ayesha Patel' 1984-03-15 (caller was id 278 'Aisha Patel' 1984-07-05) score=1.00
+  call 0657 phone=555-0020 heard='Jon Nguyen' dob=1996-10-25 -> booked id 45 'Jon Nguyen' 1996-01-02 (caller was id 46 'John Nguyen' 1996-10-25) score=1.00
+version 1: calls 4000, booked 3819, wrong patient 35 (0.92% of bookings), hand-offs 181 (4.5%)
+
+== Investigation: what the wrong bookings share
+wrong bookings in the caller's own household: 35/35
+wrong match scored >= 0.85 on the heard name: 35/35
+wrong match born the same year as the caller: 35/35
+
+== Threshold sweep for version 1 (raising the bar alone)
+threshold  booked  wrong  wrong/booked  hand-off
+     0.80    3833     35        0.91%      4.2%
+     0.85    3819     35        0.92%      4.5%
+     0.90    3717     35        0.94%      7.1%
+     0.95    3518     35        0.99%     12.0%
+     1.00    3299     35        1.06%     17.5%
+
+version 2: calls 4000, booked 3209, wrong patient 0, hand-offs 791 (19.8%)
+version 2 + spell-back: booked 3782, wrong patient 0, hand-offs 218 (5.5%)
+patients 1969 in 900 households; households sharing a phone with 2+ people 586

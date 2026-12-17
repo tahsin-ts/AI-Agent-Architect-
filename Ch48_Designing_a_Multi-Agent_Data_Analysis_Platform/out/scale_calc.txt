@@ -1,0 +1,20 @@
+one attempt = 2.5 + 0.8 + 0.3 = 3.6 s
+miss: mean 5.9 s (1.62 tries), worst 10.8 s (3 tries)
+model call $0.0099; a cache miss costs $0.0226
+   x    q/day  peak q/s  misses/s  model RPM  WH q/s  WH busy  slots %   $/day
+   1    6,000      0.67     0.099        9.6    0.32     0.18     0.6%   20.06
+  10   60,000      6.67     0.987       96.2    3.21     1.76     5.5%  200.58
+ 100  600,000     66.67     9.867      962.0   32.07    17.64    55.1% 2005.77
+1x: warehouse slots used 0.2 of 32; model RPM 10 of 4000
+10x: warehouse slots used 1.8 of 32; model RPM 96 of 4000
+100x: warehouse slots used 17.6 of 32; model RPM 962 of 4000
+first limit reached at 181x launch traffic (warehouse slots)
+without the cache at 1x: $135.53/day, with it $20.06/day
+sensitivity: warehouse slots busy at 10x peak
+  hit rate   tries 1.3   tries 1.62   tries 2.2
+    50.0%         4.8         6.0         8.1
+    70.0%         2.9         3.6         4.8
+    85.2%         1.4         1.8         2.4
+sensitivity: router (compiler first) instead of loop, at 1x
+  loop    model calls/question 1.62, $/day 20.06
+  router  model calls/question 1.50, $/day 18.51

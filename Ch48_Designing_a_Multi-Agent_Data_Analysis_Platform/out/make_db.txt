@@ -1,0 +1,6 @@
+customers     2000 rows
+orders        8979 rows
+order_items   22572 rows
+order_promos  4341 rows
+orders with 2 promo codes: 852
+data_version: 2026-10-05 06:00

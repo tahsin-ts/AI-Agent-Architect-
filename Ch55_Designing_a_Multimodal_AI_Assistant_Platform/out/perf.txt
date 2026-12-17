@@ -1,0 +1,4 @@
+ manuals  chunks  filter first ms  no filter ms   answer
+      10     150             0.42           2.5    18 Nm
+     100   1,500             0.57          25.9    18 Nm
+   1,000  15,000             2.04         264.0    18 Nm

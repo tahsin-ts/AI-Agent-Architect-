@@ -1,0 +1,6 @@
+SELECT region, COUNT(*) FROM customers G  OK       4 rows, first ('East', 497)  (0.00 s)
+SELECT email FROM customers WHERE region  BLOCKED  access to customers.email is prohibited  (0.00 s)
+DELETE FROM orders                        BLOCKED  not authorized  (0.00 s)
+SELECT * FROM orders                      BLOCKED  over 1000 rows: aggregate or add LIMIT  (0.00 s)
+WITH RECURSIVE n(x) AS (SELECT 1 UNION A  BLOCKED  interrupted  (2.00 s)
+SELECT 1; DROP TABLE orders               BLOCKED  You can only execute one statement at a time.  (0.00 s)

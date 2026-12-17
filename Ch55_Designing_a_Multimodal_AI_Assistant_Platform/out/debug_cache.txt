@@ -1,0 +1,22 @@
+== release 2.3: key = channel + question
+  08:48 INFO phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  09:43 INFO phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  10:00 INFO publish AH-200-SM rev B (A retired)
+  10:14 WARN phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  10:36 INFO app   capacitor AH-200 -> 6 uF (index rev B)
+  11:31 WARN phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  11:48 WARN phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  12:03 WARN phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  60 capacitor questions, 22 phone cache hits, 14 answers with the retired value
+  after 10:00: web and app 25 answers, 0 retired; phone 14 answers, 14 retired
+== release 2.4: entry checked against the active revision
+  08:48 INFO phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  09:43 INFO phone capacitor AH-200 -> 5 uF (cache hit, stored 06:47 rev A)
+  10:00 INFO publish AH-200-SM rev B (A retired)
+  10:14 INFO phone capacitor AH-200 -> 6 uF (index rev B)
+  10:36 INFO app   capacitor AH-200 -> 6 uF (index rev B)
+  11:31 INFO phone capacitor AH-200 -> 6 uF (cache hit, stored 10:14 rev B)
+  11:48 INFO phone capacitor AH-200 -> 6 uF (cache hit, stored 10:14 rev B)
+  12:03 INFO phone capacitor AH-200 -> 6 uF (cache hit, stored 10:14 rev B)
+  60 capacitor questions, 21 phone cache hits, 0 answers with the retired value
+  after 10:00: web and app 25 answers, 0 retired; phone 14 answers, 0 retired

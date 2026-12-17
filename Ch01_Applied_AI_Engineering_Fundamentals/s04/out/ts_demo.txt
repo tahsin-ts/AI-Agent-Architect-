@@ -1,0 +1,9 @@
+minor("£3,821.10") = 382110
+minor("(£1,234.56)") = -123456
+minor("-1.234,56 €") = -123456
+minor("£12.5") = 1250
+minor("n/a") = null
+problems(c/f misread) = ["lines 382110 != subtotal 202518"]
+Ana saves fix, seen v1 -> {"code":200,"msg":"saved v2"}
+Ben saves his edit, seen v1 -> {"code":409,"msg":"now at v2"}
+Ben reloads, edits a wrong total, seen v2 -> {"code":422,"msg":"382110 + 0 != 381210"}

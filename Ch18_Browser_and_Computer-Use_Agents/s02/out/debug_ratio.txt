@@ -1,0 +1,14 @@
+== release 2.1: k from logical size
+  office-1280x800@1x       6/6 buttons and tabs hit
+  laptop-1920x1080@1x      6/6 buttons and tabs hit
+  windows-1536x864@1.25x   0/6 buttons and tabs hit
+    asked 'Loads'              k=1.042 -> 'nothing'
+    asked 'Drivers'            k=1.042 -> 'nothing'
+  macbook-1440x900@2x      0/6 buttons and tabs hit
+    asked 'Loads'              k=1.778 -> 'nothing'
+    asked 'Drivers'            k=1.778 -> 'Open'
+== release 2.1.1: k from the image
+  office-1280x800@1x       6/6 buttons and tabs hit
+  laptop-1920x1080@1x      6/6 buttons and tabs hit
+  windows-1536x864@1.25x   6/6 buttons and tabs hit
+  macbook-1440x900@2x      6/6 buttons and tabs hit

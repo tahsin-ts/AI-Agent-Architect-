@@ -1,0 +1,20 @@
+{
+ "today": {
+  "correct": 814,
+  "target not set": 1428,
+  "wrong element": 158
+ },
+ "mapped": {
+  "correct": 2155,
+  "target not set": 218,
+  "wrong element": 27
+ },
+ "verified": {
+  "correct": 2163,
+  "target not set": 225,
+  "wrong element": 12
+ },
+ "production": {
+  "correct": 2400
+ }
+}

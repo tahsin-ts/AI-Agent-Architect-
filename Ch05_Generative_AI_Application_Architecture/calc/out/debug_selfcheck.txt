@@ -1,0 +1,9 @@
+20,000 easy support questions; small model wrong on 1,982 (9.9%), 1,433 of them knowledge gaps [S]
+
+check                 escalated   catch rate   wrong answers kept   quality
+release 3.1 independent   1,545  7.7%      59.4%            974        95.1%
+release 3.2 self-check      627  3.1%      21.5%          1,630        91.8%
+
+weekly graded sample of 400 kept answers (seeded):
+  release 3.1: 20 of 400 failed the rubric
+  release 3.2: 29 of 400 failed the rubric

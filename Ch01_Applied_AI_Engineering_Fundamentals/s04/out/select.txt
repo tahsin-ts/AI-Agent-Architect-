@@ -1,0 +1,37 @@
+Q1 · the demo set (20 clean invoices): all five fields right
+   A large hosted API               raw strings  0/20   normalised 20/20
+   B mid hosted API, EU region      raw strings  0/20   normalised 20/20
+   C open-weights 8B, self-hosted   raw strings  0/20   normalised 19/20
+   dry run, B on INV7000
+     vendor   model 'Harlow Packaging'       -> harlow packaging     gold Harlow Packaging Ltd True
+     number   model 'A-80239'                -> A-80239              gold A-80239              True
+     date     model '12 Feb 2026'            -> 2026-02-12           gold 2026-02-12           True
+     total    model '€3,435.63'              -> 3435.63              gold 3435.63              True
+     currency model 'EUR'                    -> EUR                  gold EUR                  True
+Q2 · 400 invoices, last quarter's mix (per type: share of invoices with all five fields right)
+   model  all fields (95% CI)            clean      scanned    eu_format   multi_page  credit_note
+   A       97.8% (95.8%-98.8%)       100.0%        96.7%       100.0%        91.2%        97.4%
+   B       93.5% (90.6%-95.5%)        99.4%        89.0%        86.4%        91.2%        89.5%
+   C       88.8% (85.3%-91.5%)        98.8%        86.8%        81.8%        75.4%        76.3%
+   by field: A vendor 100.0% number 99.2% date 100.0% total 98.5% currency 100.0%; B vendor 99.8% number 97.8% date 99.2% total 96.8% currency 100.0%; C vendor 98.8% number 97.8% date 99.0% total 93.0% currency 100.0%
+   B on multi-page: 52/57, 95% CI 81.1%-96.2% (one slice, so the interval is wide)
+Q3 · checks without gold, then the hard rules
+   model  p95 latency  $/month  auto-posted  auto-posted: total right  all fields right
+   A        5.6 s        332       97.8%                   100.00%           100.0%
+   B        2.4 s         42       94.5%                   100.00%            98.9%
+   C        1.5 s      1,825       90.8%                   100.00%            97.8%
+   A: OUT - runs in US, data must stay in EU; p95 5.6 s > 5.0 s
+   B: PASS
+   C: PASS
+   chosen: B (mid hosted API, EU region), $42/month
+   release gate, C replacing B next quarter: BLOCK
+      scanned: 89.0% -> 86.8%
+      eu_format: 86.4% -> 81.8%
+      multi_page: 91.2% -> 75.4%
+      credit_note: 89.5% -> 76.3%
+   B's 26 wrong invoices: 22 stopped by the checks, 4 auto-posted
+   dry run of verified() on four B outputs:
+     INV8000 clean          £3,976.03 +    £795.21 =    £4,771.24? True; date 2026-09-07; number B-42432 -> auto-post
+     INV8002 scanned        £5,126.63 +  £1,025.33 =    £6,151.96? True; date 2026-07-24; number T-72I7O -> review
+     INV8006 multi_page     £4,508.19 +    £901.64 =    £4,508.19? False; date 2026-08-17; number K-94398 -> review
+     INV8057 eu_format       331,14 € +    66,23 € =     397,37 €? True; date 2026-02-04; number K-31139 -> auto-post

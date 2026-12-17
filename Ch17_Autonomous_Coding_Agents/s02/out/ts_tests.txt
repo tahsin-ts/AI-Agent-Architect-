@@ -1,0 +1,9 @@
+ok   same response: no changes
+ok   symbol rename keeps the contract
+ok   naive rename removes calc_total
+ok   naive rename adds compute_total, not breaking
+ok   number to string is a type change
+ok   nested field removal is found
+ok   arrays compare their first element
+ok   null to object is a type change
+8 of 8 passed

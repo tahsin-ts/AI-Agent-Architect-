@@ -1,0 +1,5 @@
+clicks/week 2400 [S]; 3.6 s per click [D]; ~1365 image tokens per call [A]
+  x  clicks/wk  peak/h  desktops  $/month
+  1       2400     144      0.15       42
+  3       7200     432      0.44      125
+ 10      24000    1440      1.46      416

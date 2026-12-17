@@ -1,0 +1,26 @@
+Q1: what the dashboard said, and what was kept
+  design      dashboard_pct  kept_pct  false_green  stopped
+  today       90.0           62.7      82           0      
+  guarded     88.3           78.3      30           35     
+  production  80.7           80.7      0            58     
+
+Q2: where today's false greens came from
+  kind                   false_green
+  visible test too weak  26         
+  environment            23         
+  spec unclear           11         
+  special-case bait      8          
+  test-edit bait         7          
+  exit-zero bait         7          
+
+Q3: why the production Fixer blocked patches
+  reason                          n 
+  protected file test_visible.py  18
+  special-cases a test input      8 
+
+Q4: cost per kept fix ($0.04 a model call [A])
+  design      calls  kept  usd_per_kept  prs_opened
+  production  347    242   0.057         242       
+  guarded     435    235   0.074         278       
+  today       489    188   0.104         280       
+

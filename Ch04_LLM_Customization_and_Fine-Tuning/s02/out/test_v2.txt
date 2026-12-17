@@ -1,0 +1,20 @@
+test_review_only_disagreements (__main__.Alt57.test_review_only_disagreements) ... ok
+test_buggy_export_keeps_oldest_label_and_gate_stops_it (__main__.Debug56.test_buggy_export_keeps_oldest_label_and_gate_stops_it) ... ok
+test_fixed_export_passes_gate (__main__.Debug56.test_fixed_export_passes_gate) ... ok
+test_distinct_rows_kept (__main__.Q1Clean.test_distinct_rows_kept) ... ok
+test_near_copy (__main__.Q1Clean.test_near_copy) ... ok
+test_resend_with_new_tracking_is_a_copy (__main__.Q1Clean.test_resend_with_new_tracking_is_a_copy) ... ok
+test_scrub (__main__.Q1Clean.test_scrub) ... ok
+test_api_client_always_trains (__main__.Q2Split.test_api_client_always_trains) ... ok
+test_decontaminate (__main__.Q2Split.test_decontaminate) ... ok
+test_key_is_stable (__main__.Q2Split.test_key_is_stable) ... ok
+test_no_customer_on_both_sides (__main__.Q2Split.test_no_customer_on_both_sides) ... ok
+test_weak_tools_found_and_fixed (__main__.Q3Audit.test_weak_tools_found_and_fixed) ... ok
+test_label_outside_six_rejected (__main__.Q4Sql.test_label_outside_six_rejected) ... ok
+test_same_dataset_twice_rejected (__main__.Q4Sql.test_same_dataset_twice_rejected) ... ok
+test_v1_contaminated_v2_clean (__main__.Q4Sql.test_v1_contaminated_v2_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.353s
+
+OK

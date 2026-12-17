@@ -1,0 +1,34 @@
+Fin        01 scale applied once, in thousands             ok
+Fin        02 unknown scale is refused                     ok
+Fin        03 float value is refused                       ok
+Fin        04 gross margin from the registry               ok
+Fin        05 calc reports the facts it used               ok
+Fin        06 calc refuses a function call                 ok
+Fin        07 calc refuses division by zero                ok
+Fin        08 extract skips years and counts               ok
+Fin        09 extract: $412.6 million, half step           ok
+Fin        10 verify passes a correct sentence             ok
+Fin        11 verify catches $412.6 billion                ok
+Fin        12 verify catches a nine-month number           ok
+Fin        13 verify flags an uncited number               ok
+Fin        14 guard blocks our rating                      ok
+Fin        15 guard keeps attributed guidance              ok
+Fin        16 guard escalates non-public info              ok
+16/16 passed
+Production 01 retries a 503 and a 429, then ok             ok
+Production 02 never retries a 401                          ok
+Production 03 stops at the deadline                        ok
+Production 04 breaker opens, half-opens after cooldown     ok
+Production 05 retry budget: 10% of firsts plus floor       ok
+Production 06 a job is claimed once                        ok
+Production 07 expired lease: new owner, old one fenced     ok
+Production 08 publish once per filing and version          ok
+Production 09 provider error requeues, try refunded        ok
+Production 10 restatement (version 2) is a new job         ok
+Production 11 wrong period caught, retry fixes it          ok
+Production 12 model's own number: sentence removed         ok
+Production 13 a write tool is refused                      ok
+Production 14 rating sentence never published              ok
+Production 15 period parser reads 5 forms                  ok
+Production 16 structured draft: 7 checked sentences        ok
+16/16 passed

@@ -1,0 +1,19 @@
+== normal booking: done, 3 steps
+   find_free_slot  day=friday, start=09:00
+   create_event    E1
+   reply: Booked Meeting with Priya on friday at 09:00 (event E1).
+== model invents a tool: done, 4 steps
+   add_slot        ERROR unknown or unavailable tool 'add_slot'
+   find_free_slot  day=friday, start=09:00
+   create_event    E1
+   reply: Booked Meeting with Priya on friday at 09:00 (event E1).
+== tool not connected: done, 2 steps
+   send_email      ERROR unknown or unavailable tool 'send_email'
+   reply: I can't send email yet. Here is a draft for Priya: the notes.
+== weather service down: done, 2 steps
+   get_weather     ERROR weather service timed out
+   reply: The weather service isn't answering, so I can't check right now.
+== step budget of 2: budget, 2 steps
+   find_free_slot  day=friday, start=09:00
+   create_event    E1
+   reply: I couldn't finish that. Done so far: create_event E1. I've saved it for a person to check.

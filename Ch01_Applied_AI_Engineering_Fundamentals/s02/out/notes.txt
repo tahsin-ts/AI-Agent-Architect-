@@ -1,0 +1,11 @@
+train 2400 test 800 new carrier 300
+test labels: {'ADDRESS': 149, 'CUSTOMS': 131, 'DAMAGED': 195, 'OTHER': 119, 'REFUSED': 109, 'WEATHER': 97}
+two-cause notes in test: 84
+  DAMAGED  box broken on arrival
+  ADDRESS  street name wrong
+  CUSTOMS  duty requested pls advise
+  ADDRESS  addr incomplete pls advise
+  ADDRESS  street name wrong on arrival
+  CUSTOMS  clearance requested and postcode cant locate on arrival
+  ADDRESS  UTL-ADR ref 7061
+  REFUSED  EXC05 ref 2073

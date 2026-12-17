@@ -1,0 +1,8 @@
+AS SHIPPED: 1500 invoices, 76 on the new Dunmore template; review 66 (4.4%)
+   posted with a wrong total: 41, all Dunmore: True; underpaid £112,028.99
+   what the logs showed (posted, no reason to look):
+     INV66061 Dunmore Paper Mills posted total £2025.18; tax 0.00; check 2025.18 + 0.00 = 2025.18 passed; Dunmore's statement says £3821.1 (page 1 'Balance c/f' £2025.18)
+     INV66094 Dunmore Paper Mills posted total £2973.28; tax 0.00; check 2973.28 + 0.00 = 2973.28 passed; Dunmore's statement says £4955.46 (page 1 'Balance c/f' £2973.28)
+     INV66116 Dunmore Paper Mills posted total £2154.83; tax 0.00; check 2154.83 + 0.00 = 2154.83 passed; Dunmore's statement says £4788.52 (page 1 'Balance c/f' £2154.83)
+WITH THE LINE-SUM CHECK: review 107 (7.1%); posted with a wrong total: 0; underpaid £0.00
+   Dunmore invoices held for 'lines do not add up to subtotal': 41 of 76

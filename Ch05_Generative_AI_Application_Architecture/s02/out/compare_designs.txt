@@ -1,0 +1,12 @@
+A. The Step 7 hour: Nimbus down from minute 15 to 30
+  breaker+fallback   on time 100.0%   p95  6.33 s   cost $ 38.26   Nimbus calls while broken     49   Corvid calls  6,487
+  hedged requests    on time 100.0%   p95  6.33 s   cost $ 42.33   Nimbus calls while broken  6,450   Corvid calls  8,799
+  Q5 production      on time  99.7%   p95  6.33 s   cost $ 38.19   Nimbus calls while broken     49   Corvid calls  6,416
+B. Hung provider: Nimbus 30 s slow for 5 minutes (incident 1 traffic, support chat)
+  breaker+fallback   on time  50.0%   p95 35.92 s   cost $  3.97   Nimbus calls while broken  1,000   Corvid calls      0
+  hedged requests    on time  50.0%   p95 13.21 s   cost $  6.85   Nimbus calls while broken  1,000   Corvid calls  1,127
+  Q5 production      on time  99.2%   p95  7.31 s   cost $  4.51   Nimbus calls while broken     15   Corvid calls  1,039
+C. A normal hour, no failures
+  breaker+fallback   on time 100.0%   p95  6.07 s   cost $ 35.67   Nimbus calls while broken      0   Corvid calls      0
+  hedged requests    on time 100.0%   p95  6.07 s   cost $ 41.14   Nimbus calls while broken      0   Corvid calls  3,156
+  Q5 production      on time 100.0%   p95  6.07 s   cost $ 35.73   Nimbus calls while broken      0   Corvid calls      0

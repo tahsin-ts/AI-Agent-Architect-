@@ -1,0 +1,13 @@
+Fetch      01 retries 503 then succeeds                    ok
+Fetch      02 404 is not retried                           ok
+Fetch      03 waits stay inside the deadline               ok
+Fetch      04 no permission means no request               ok
+Fetch      05 breaker opens after 5 failures               ok
+Fetch      06 rate limit spaces requests                   ok
+Fetch      07 injected instruction is removed              ok
+Job        08 same page saved once                         ok
+Job        09 live lease blocks second worker              ok
+Job        10 crash resumes without refetching             ok
+Job        11 publishes once                               ok
+Job        12 failed page is named in the brief            ok
+12 tests, 12 passed

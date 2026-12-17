@@ -1,0 +1,11 @@
+base model, no tuning        val MSE 1.41681   trainable     0
+full fine-tune               val MSE 0.00048   trainable  4096
+LoRA r=1  alpha=2            val MSE 0.83495   trainable   128  (3.1% of W)
+LoRA r=2  alpha=4            val MSE 0.51149   trainable   256  (6.2% of W)
+LoRA r=4  alpha=8            val MSE 0.00041   trainable   512  (12.5% of W)
+LoRA r=8  alpha=16           val MSE 0.00042   trainable  1024  (25.0% of W)
+LoRA r=16 alpha=32           val MSE 0.00042   trainable  2048  (50.0% of W)
+base weight changed by LoRA training: False
+r=4 alpha=2  (scale 0.5)          val MSE 0.00041
+r=4 alpha=8  (scale 2.0)          val MSE 0.00041
+r=4 alpha=32 (scale 8.0)          val MSE 0.00043

@@ -1,0 +1,24 @@
+== version 1 logs, night 3, service cart
+23:35 cart  SLO burn: error rate 9.8%; runbook R1 restart-pod; policy T1 allow (last action none)
+23:41 cart  verifier: error rate 0.4% after 5 min -> fixed
+00:54 cart  SLO burn: error rate 9.8%; runbook R1 restart-pod; policy T1 allow (last action 23:35)
+01:00 cart  verifier: error rate 0.4% after 5 min -> fixed
+02:13 cart  SLO burn: error rate 9.8%; runbook R1 restart-pod; policy T1 allow (last action 00:54)
+02:19 cart  verifier: error rate 0.4% after 5 min -> fixed
+      ... same pattern every 70-80 minutes ...
+06:02 cart  SLO burn: error rate 9.8%; runbook R1 restart-pod; policy T1 allow (last action 04:49)
+06:08 cart  verifier: error rate 0.4% after 5 min -> fixed
+07:00 cart  night ends: 6 restarts, no page, 36 min of errors
+
+version 1, 14 nights: T1 restarts 78 (50 on cart over 7 nights), pages 15, minutes of SLO burn 678, rollbacks 7
+cart's leak was found in the weekly reliability review after night 9; no page was ever sent for it
+
+== version 2 logs, night 3, service cart
+23:35 cart  SLO burn: error rate 9.8%; runbook R1 restart-pod; policy T1 allow (last action none)
+23:41 cart  verifier: error rate 0.4% after 5 min -> fixed
+00:54 cart  SLO burn: error rate 9.8%; runbook R1 restart-pod; policy T1 allow (last action 23:35)
+01:00 cart  verifier: error rate 0.4% after 5 min -> FAILED: same fault within 2 h of last fix
+02:13 cart  OOMKilled again; restart #3 in 6 h denied by repeat budget; deploy 3h13m ago -> propose rollback (T2), page on-call
+02:22 cart  rollback approved by on-call; SLO healthy at 02:27; no recurrence
+
+version 2, 14 nights: T1 restarts 30 (2 on cart over 1 night), pages 16, minutes of SLO burn 404, rollbacks 8

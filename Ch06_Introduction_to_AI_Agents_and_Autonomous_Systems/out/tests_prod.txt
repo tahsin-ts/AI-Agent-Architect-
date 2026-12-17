@@ -1,0 +1,15 @@
+Guards     01 jitter within cap                      ok
+Guards     02 non retryable raises at once           ok
+Guards     03 deadline                               ok
+Guards     04 timeout                                ok
+Guards     05 breaker opens and recovers             ok
+Guards     06 bucket                                 ok
+Guards     07 permissions                            ok
+Guards     08 untrusted output                       ok
+State      09 one lease among threads                ok
+State      10 resume without duplicate               ok
+State      11 replay without checkpoint duplicates   ok
+State      12 live lease blocks second worker        ok
+State      13 confirmation gate                      ok
+State      14 outage dead letters                    ok
+14 tests, 14 passed

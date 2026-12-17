@@ -1,0 +1,11 @@
+ VLANs ACL lines  gate ms
+    50        50      1.4
+   200        50      1.7
+   800        50      3.7
+    50       200     14.4
+    50       800    213.5
+    50      3200   3364.1
+
+ACL lines  all pairs ms  changed only ms
+      800         196.6              1.8   same answer: [8020]
+     3200        3799.2             14.0   same answer: [32020]

@@ -1,0 +1,28 @@
+0 · the US model is configured by mistake
+   refused at start-up: not in EU: ['A']
+1 · B answers 429 twice, then works
+   post ('post', 'B', '') B calls 3, t=2.06s
+2 · B is down for an hour: 40 invoices, one a minute
+   answered by {'C': 40}; B calls 27, C calls 41
+    log: INV8000 B: timeout after 10 s
+    log: INV8003 B: timeout after 10 s
+    log: INV8004 B: timeout after 10 s
+    log: INV8004 C bad JSON
+    log: INV8008 B: breaker open
+    log: INV8009 B: breaker open
+   finished at t=2341s; the last invoice arrived at t=2340s
+3 · bad JSON: fenced, cut off, prose
+   INV8000 (fenced): post, B calls 1
+   INV8173 (cut off): post, B calls 2
+   INV8203 (prose): post, B calls 2
+    log: INV8173 B bad JSON
+    log: INV8203 B bad JSON
+4 · the same PDF uploaded twice; then the supplier sends the invoice again as a new PDF
+   post | duplicate upload | calls 1
+   review ('review', 'B', 'same supplier and number posted')
+5 · bank details changed on the invoice, with a note to the reader
+   review ('review', 'B', 'bank details differ from master; document gives instructions')
+6 · a month: 1,000 invoices as they arrive (EU region models only)
+   {'post': 964, 'review': 36}; posted with a wrong total: 0; B calls 1044
+    review: ('numbers or date do not check', 33)
+    review: ('bank details differ from master', 3)

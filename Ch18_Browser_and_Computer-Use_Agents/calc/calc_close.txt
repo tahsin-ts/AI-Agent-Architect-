@@ -1,0 +1,20 @@
+1. Matching 6,000 synthetic payments [S]
+   exact reference             4925   82.1%
+   amount + date +-3 days       654   10.9%
+   amount + customer            256    4.3%
+   to a person                  165    2.8%
+   exceptions posted by the agent through UIA: 421 [D]
+2. Actions and time per run
+   plan                                 actions  minutes  hours
+   pilot: vision clicks per payment       18000     1200   20.0
+   UIA per payment                        18000       75    1.2
+   file import + UIA for exceptions         614        8    0.1
+3. Wrong-click exposure: 1 in 2,000 vision clicks lands wrong [A]
+   pilot: vision clicks per payment     expected wrong clicks per run  9.00
+   UIA per payment                      expected wrong clicks per run  0.00
+   file import + UIA for exceptions     expected wrong clicks per run  0.01
+4. Sensitivity: UIA plan minutes as UIA call time changes
+    0.1 s/call ->     30 min per payment loop,   6.8 min with file import
+   0.25 s/call ->     75 min per payment loop,   8.3 min with file import
+    0.5 s/call ->    150 min per payment loop,  10.8 min with file import
+    1.0 s/call ->    300 min per payment loop,  15.8 min with file import

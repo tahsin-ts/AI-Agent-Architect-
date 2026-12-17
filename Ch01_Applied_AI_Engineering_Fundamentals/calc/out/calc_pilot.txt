@@ -1,0 +1,33 @@
+== 1. The pilot's number and what all queues should expect [D]
+  pilot queues: 80% simple -> 2.12 min saved (measured 7.5 -> 5.4 = 2.1)
+  all queues:   45% simple -> 1.72 min saved (82% of the pilot)
+
+== 2. Value and cost a year [D]
+  pilot saving 2.1 min  :   315 h a day; counted at 50%: £945,000 a year
+  mix-adjusted 1.72 min :   258 h a day; counted at 50%: £774,000 a year
+  model: 9,000 x 250 x $0.01 = $22,500 a year (£17,717)
+  team: £180,000; total cost £197,717
+  value / cost: 4.8x at 2.1 min; 3.9x mix-adjusted
+  break-even: 0.44 min saved per email at 50% counted
+
+== 3. Gates you can prove [D]
+  wrong-fact rate below 2%: 149 drafts checked, none wrong
+  wrong-fact rate below 1%: 299 drafts checked, none wrong
+  emails per arm to see a 0.5 min handle-time change (sd 3.0 min): 565
+  stage 10% :  22 agents, 900 emails a day; days to 565 drafted emails: 1
+  stage 50% : 110 agents, 4,500 emails a day; days to 565 drafted emails: 1
+  stage 100%: 220 agents, 9,000 emails a day; days to 565 drafted emails: 1
+
+== 4. Scaling: 1x, 10x, 100x agents [D]
+                                              1x         10x        100x
+  agents                                     220       2,200      22,000
+  drafts a day                             9,000      90,000     900,000
+  calls a minute, busiest hour (14%)        21.0       210.0     2,100.0
+  model $ a month (21 days)               $1,890     $18,900    $189,000
+  knowledge lookups a minute, peak            63         630       6,300
+
+== 5. Sensitivity: value a year, minutes saved x share counted [D]
+  minutes            30%         50%         70%
+  1.0           £270,000    £450,000    £630,000
+  1.72          £464,400    £774,000  £1,083,600
+  2.1           £567,000    £945,000  £1,323,000

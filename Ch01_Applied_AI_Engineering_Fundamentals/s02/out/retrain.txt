@@ -1,0 +1,10 @@
+naive Bayes confidence vs accuracy, one-clause test notes:
+  conf 0.99-1.00: 677 notes, accuracy 100.0%
+  conf 0.95-0.99:  20 notes, accuracy 100.0%
+  conf 0.80-0.95:  13 notes, accuracy  92.3%
+  conf 0.00-0.80:   6 notes, accuracy  33.3%
+week 1: 150 C41 notes labelled by the LLM (9 wrong labels kept)
+before retraining, on the 150 later C41 notes: acc 94.7%  LLM share 90.0%  $18,280/month
+guard (800 held-out notes): 97.9% -> 97.9%  KEEP new model
+after retraining, on the 150 later C41 notes:  acc 98.0%  LLM share 18.7%  $3,791/month
+and on the 800 held-out notes:                 acc 97.9%  LLM share 12.8%  $2,599/month

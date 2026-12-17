@@ -1,0 +1,30 @@
+# Eval set: 11 technician questions with gold answers. "page" is where the answer lives (None: nowhere).
+# pattern: what answers the question (group 1 is the value). shape: a value of the right kind, for guesses.
+QUESTIONS = [
+    {"id": "Q1", "kind": "table", "text": "torque for the compressor mounting bolts on the AH-200",
+     "pattern": r"Compressor mounting bolts.{0,60}?(\d+ Nm)", "shape": r"\d+ Nm", "gold": "18 Nm", "page": 11},
+    {"id": "Q2", "kind": "table + photo", "text": "factory refrigerant charge for this unit", "photo": "photo_0412.jpg",
+     "pattern": r"Factory charge.{0,60}?([\d.]+ kg)", "shape": r"[\d.]+ kg", "gold": "3.8 kg", "page": 11},
+    {"id": "Q3", "kind": "text", "text": "what does fault code E17 mean on the AH-200",
+     "pattern": r"E17 means ([a-z ]+)", "shape": r"E\d\d means [a-z ]+", "gold": "condenser fan motor overcurrent",
+     "page": 12},
+    {"id": "Q4", "kind": "figure", "text": "which terminal does the brown wire of the reversing valve go to on the AH-200",
+     "pattern": r"brown wire runs from the coil to terminal (TB\d-\d)", "shape": r"TB\d-\d", "gold": "TB1-4",
+     "page": 12},
+    {"id": "Q5", "kind": "scanned table", "text": "control board fuse rating on the AH-300",
+     "pattern": r"Control board fuse.{0,20}?(\d+ A slow-blow)", "shape": r"\d+ A\b", "gold": "5 A slow-blow",
+     "page": 24},
+    {"id": "Q6", "kind": "text", "text": "air filter size for the AH-200",
+     "pattern": r"filters, size ([\dx ]+in)", "shape": r"[\dx ]+in", "gold": "20 x 25 x 2 in", "page": 10},
+    {"id": "Q7", "kind": "figure", "text": "AH-300 supply fan airflow at 1.0 in. w.c. static pressure",
+     "pattern": r"([\d,]+ CFM) at 1\.0 in", "shape": r"[\d,]+ CFM", "gold": "3,400 CFM", "page": 23},
+    {"id": "Q8", "kind": "table", "text": "target subcooling for the AH-200",
+     "pattern": r"subcooling.{0,40}?(\d+ K)\b", "shape": r"\d+ K\b", "gold": "5 K", "page": 11},
+    {"id": "Q9", "kind": "no manual", "text": "torque for the compressor mounting bolts on the AH-250",
+     "pattern": r"Compressor mounting bolts.{0,60}?(\d+ Nm)", "shape": r"\d+ Nm", "gold": "REFUSE", "page": None},
+    {"id": "Q10", "kind": "scanned + voice", "text": "", "voice": "voice_0907.wav",
+     "pattern": r"Fan motor capacitor.{0,20}?([\d.]+ uF)", "shape": r"[\d.]+ uF", "gold": "7.5 uF", "page": 24},
+    {"id": "Q11", "kind": "figure", "text": "AH-200 supply fan airflow at 0.8 in. w.c. static pressure",
+     "pattern": r"([\d,]+ CFM) at 0\.8 in", "shape": r"[\d,]+ CFM", "gold": "2,400 CFM", "page": 13},
+]
+# Q11's gold value was read from the drawn curve by a person; the figure caption only lists two points.

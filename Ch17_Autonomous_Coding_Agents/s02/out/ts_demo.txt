@@ -1,0 +1,2 @@
+naive   BLOCK removed $.calc_total; added $.compute_total
+symbol  PASS  no change

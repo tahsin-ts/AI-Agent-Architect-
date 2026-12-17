@@ -1,0 +1,5 @@
+demo set: 20 {'clean': 20}
+eval set: 400 {'clean': 170, 'scanned': 91, 'eu_format': 44, 'multi_page': 57, 'credit_note': 38}
+one gold record (clean):
+  vendor=Brightwater Dairy, number=B-42432, date=2026-09-07, subtotal=3976.03
+  tax=795.21, total=4771.24, currency=GBP

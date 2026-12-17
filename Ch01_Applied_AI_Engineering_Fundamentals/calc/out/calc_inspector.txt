@@ -1,0 +1,45 @@
+== 1. Volume and cost [D]
+  notes a month: 600 x 25 x 22 = 330,000
+  cloud cost: 330,000 x $0.004 = $1,320 a month
+  phones: 600; old (no 3B model): 180; replacing them at £350 = £63,000
+  severity-1 notes: 660 a month, 30 a working day
+
+== 2. Weighted decision (scores 1-5, weights) [A] -> totals [D]
+  A Cloud   2.70
+  B Phone   4.00
+  C Hybrid  4.70
+  working for C: 0.30 x 5 + 0.25 x 5 + 0.25 x 5 + 0.10 x 3 + 0.10 x 4 = 4.70
+
+== 3. Sensitivity of the weights: move 10 points from one criterion to another [D]
+  20 moves; winner counts: {'C Hybrid': 20}
+  smallest lead for C: 0.50 when 10 points move from Report accuracy -> Works without signal
+  offline weight swept 0.10..0.50 (others scaled to fill the rest):
+    offline 0.10: A 3.19  B 3.71  C 4.61
+    offline 0.20: A 2.94  B 3.86  C 4.66
+    offline 0.30: A 2.70  B 4.00  C 4.70
+    offline 0.40: A 2.46  B 4.14  C 4.74
+    offline 0.50: A 2.21  B 4.29  C 4.79
+
+== 4. Severity-1 alerts, 660 events simulated per path [S]
+  cloud : within 15 min 64.8%; median 1.9 min; p95 113.9 min; worst 249 min
+  button: within 15 min 99.8%; median 1.0 min; p95 1.5 min; worst 58 min
+
+== 5. Report accuracy and when the final report exists [D]
+  phone draft on 70% of phones at 86%; old phones: word list only
+  final report after cloud re-read: 95% fields right; inspector confirms where draft and final differ
+  notes where draft and final differ (new phones): about 18% -> 3.1 confirmations per inspector a day
+
+== 6. Scaling: 1x, 10x, 100x inspectors [D]
+                                                    1x         10x        100x
+  inspectors                                       600       6,000      60,000
+  notes a month                                330,000   3,300,000  33,000,000
+  cloud cost a month ($)                         1,320      13,200     132,000
+  sync calls a minute, end of shift (40%)          100       1,000      10,000
+  severity-1 alerts a day                           30         300       3,000
+  confirmations a day (all inspectors)           1,848      18,480     184,800
+
+== 7. Sensitivity: cloud cost a month, price per note x volume [D]
+  price               1x          2x         10x
+  $0.002            $660      $1,320      $6,600
+  $0.004          $1,320      $2,640     $13,200
+  $0.008          $2,640      $5,280     $26,400

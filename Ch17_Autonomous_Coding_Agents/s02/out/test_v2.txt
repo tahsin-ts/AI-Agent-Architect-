@@ -1,0 +1,14 @@
+ok   two_definitions_kept_apart
+ok   module_alias_resolved
+ok   import_alias_resolved
+ok   other_module_not_mixed_in
+ok   dynamic_lookup_flagged
+ok   tests_found_through_callers
+ok   repo_map_fits_budget_and_ranks
+ok   naive_breaks_contract_and_hook
+ok   symbol_rename_green
+ok   symbol_rename_keeps_local_alias
+ok   rename_output_parses
+ok   sql_reach_matches_python
+ok   sql_rejects_bad_kind
+13/13 passed

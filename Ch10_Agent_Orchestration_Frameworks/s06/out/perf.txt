@@ -1,0 +1,4 @@
+migrate one run (checks + snapshot)        0.018 ms
+replay one recorded run on release 2       0.150 ms
+resume one migrated run to the end         0.061 ms
+mocks for the model, ERP and mail; sqlite in memory

@@ -1,0 +1,14 @@
+lease w1: ('queued', None, None, 0)
+save_step step=1 key=None result_id=None checkpoint=1
+crash: worker died after create_event
+after crash: ('running', 'w1', 1060.0, 1) idem rows 0
+w2 lease at t=1030: False
+load: 1 ['find_free_slot'] {'day': 'friday', 'start': '09:00'}
+save_step step=2 key=J7:2 result_id=E1 checkpoint=2
+jobs: ('done', 'w2', 2) checkpoints 0 idem [('J7:2', '{"id": "E1", "title": "Meeting with Priya", "day": "friday", "start": "09:00", "minutes": 30}')]
+calendar: [{'id': 'E1', 'title': 'Meeting with Priya', 'day': 'friday', 'start': '09:00', 'minutes': 30}] replays 1
+t=1000 w1 J7 s1 find_free_slot ok 09:00
+t=1000 w1 J7 s2 create_event ok E1 key=J7:2
+t=1061 w2 J7 s1 resume from checkpoint (w2)
+t=1061 w2 J7 s2 create_event ok E1 key=J7:2
+t=1061 w2 J7 s3 done, 2 tool calls

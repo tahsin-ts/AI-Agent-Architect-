@@ -1,0 +1,4 @@
+scale   runs slots   A logins  A MFA A wrong   B logins  B MFA B wrong
+1x       300     8        142     60     126         47     26       0
+3x       900    24        486    203     734         52     16       0
+10x     3000    80       2211    879    2978         56     23       0

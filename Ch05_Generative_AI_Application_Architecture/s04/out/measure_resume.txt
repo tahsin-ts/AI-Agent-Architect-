@@ -1,0 +1,6 @@
+user closes the tab after 30 tokens and does not come back:
+  background task, no reaper                                     324 of 324 tokens billed
+  background task, cancelled 0.5 s after the last reader left     56 of 324 tokens billed
+
+connection drops after 60 tokens; client reconnects 0.2 s later with Last-Event-ID: 60
+  token events received 324, duplicates 0, first id after reconnect 61, model calls 1, text matches True

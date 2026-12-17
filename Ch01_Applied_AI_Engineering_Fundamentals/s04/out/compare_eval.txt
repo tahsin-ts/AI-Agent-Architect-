@@ -1,0 +1,11 @@
+all five fields right, by type: gold / judge
+   A  clean 100.0%/92.4%  scanned 96.7%/83.5%  eu_format 100.0%/93.2%  multi_page 91.2%/87.7%  credit_note 97.4%/89.5%
+   B  clean 99.4%/91.2%  scanned 89.0%/82.4%  eu_format 86.4%/81.8%  multi_page 91.2%/86.0%  credit_note 89.5%/84.2%
+   C  clean 98.8%/94.7%  scanned 86.8%/78.0%  eu_format 81.8%/81.8%  multi_page 75.4%/86.0%  credit_note 76.3%/81.6%
+   A overall: gold 97.8%, judge 89.5%
+   B overall: gold 93.5%, judge 86.8%
+   C overall: gold 88.8%, judge 87.0%
+release gate C replacing B, gold: ['scanned: 89.0% -> 86.8%', 'eu_format: 86.4% -> 81.8%', 'multi_page: 91.2% -> 75.4%', 'credit_note: 89.5% -> 76.3%']
+release gate C replacing B, judge: ['scanned: 82.4% -> 78.0%', 'credit_note: 84.2% -> 81.6%']
+C's wrong multi-page totals: 13; the judge called 10 of them right
+cost: gold file once 400 x 4 min = 26.7 h = $853, then $0 a run; judge $4.80 a run of 400, $72/month to judge 200 invoices a day

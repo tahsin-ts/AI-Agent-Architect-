@@ -1,0 +1,13 @@
+== v2.3 counts pages: one trace, Q1 has no answer on the web
+  round=1 sub=Q1 new_pages=4 new_claims=0 have=0/2 empty_rounds=0
+  round=2 sub=Q1 new_pages=4 new_claims=0 have=0/2 empty_rounds=0
+  round=3 sub=Q1 new_pages=3 new_claims=0 have=0/2 empty_rounds=0
+  round=4 sub=Q1 new_pages=4 new_claims=0 have=0/2 empty_rounds=0
+  round=5 sub=Q1 new_pages=4 new_claims=0 have=0/2 empty_rounds=0
+  120 questions: 37.3 searches/job, $0.80/job in searches + extract calls
+  stop reasons: {'budget': 52, 'criteria': 410, 'job_limit': 7}
+== v2.4 counts claims: one trace, Q1 has no answer on the web
+  round=1 sub=Q1 new_pages=4 new_claims=0 have=0/2 empty_rounds=1
+  round=2 sub=Q1 new_pages=4 new_claims=0 have=0/2 empty_rounds=2
+  120 questions: 29.2 searches/job, $0.63/job in searches + extract calls
+  stop reasons: {'criteria': 387, 'saturated': 82}

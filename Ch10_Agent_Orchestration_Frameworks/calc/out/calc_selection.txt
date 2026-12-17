@@ -1,0 +1,37 @@
+1. Weighted score out of 5 [D]
+   A. CrewAI     0.25x2 + 0.20x3 + 0.15x2 + 0.15x3 + 0.15x5 + 0.10x4 = 3.00
+   B. LangGraph  0.25x5 + 0.20x4 + 0.15x5 + 0.15x3 + 0.15x4 + 0.10x3 = 4.15
+   C. Custom     0.25x5 + 0.20x4 + 0.15x2 + 0.15x5 + 0.15x2 + 0.10x3 = 3.70
+
+2. Cost over two years, engineer-weeks [D]
+   option        to ship upkeep 2y  exit  total         $
+   A. CrewAI           6         4     8     18    72,000
+   B. LangGraph        4         4     2     10    40,000
+   C. Custom           9        20     0     29   116,000
+
+3. Runs lost in a wait if state stays in memory [D]
+   x    runs a month   lost  hours to redo
+   1           1,200     94             47
+   3           3,600    283            141
+   10         12,000    943            471
+
+4. Sensitivity: which weights flip the answer [D]
+    lock-in  time     B     C  winner
+        15%   15%  4.15  3.70  B
+        15%   10%  4.17  3.79  B
+        15%    5%  4.19  3.88  B
+        15%    0%  4.21  3.97  B
+        20%   15%  4.08  3.76  B
+        20%   10%  4.10  3.85  B
+        20%    5%  4.12  3.94  B
+        20%    0%  4.14  4.03  B
+        25%   15%  4.01  3.82  B
+        25%   10%  4.03  3.91  B
+        25%    5%  4.05  4.00  B
+        25%    0%  4.07  4.09  C
+        30%   15%  3.94  3.88  B
+        30%   10%  3.96  3.97  C
+        30%    5%  3.98  4.06  C
+        30%    0%  4.00  4.15  C
+   durability score of C if it uses a database checkpointer library (2 -> 4):
+   C = 4.00 against B 4.15

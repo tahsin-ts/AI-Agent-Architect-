@@ -1,0 +1,25 @@
+1 ready draft
+  old viewer: Third-quarter revenue was $606.0 million [F1]. Gross margin was 32.4% [M2] in the third quarter.
+  new: fetch 200, badge checked
+    Third-quarter revenue was $606.0 million.  [F1: Revenue, three months ended Sep 30, 2026, p.4]
+    Gross margin was 32.4% in the third quarter.  [M2: Gross margin = (revenue - cost of revenue) / revenue, p.4]
+2 restated filing, old draft
+  old viewer: Third-quarter revenue was $606.0 million [F1]. Gross margin was 32.4% [M2] in the third quarter.
+  new: fetch 200, badge stale, Filing restated: version 2 is newer.
+    Third-quarter revenue was $606.0 million.  [F1: Revenue, three months ended Sep 30, 2026, p.4]
+    Gross margin was 32.4% in the third quarter.  [M2: Gross margin = (revenue - cost of revenue) / revenue, p.4]
+3 a number with no tag
+  old viewer: Revenue was about $41 million.
+  new: fetch 200, badge partial
+    Revenue was about $41 million.  <unverified>
+4 held for compliance
+  old viewer: crash: Cannot read properties of undefined (reading 'map')
+  new: fetch 200, badge held, Held for compliance review.
+5 503, then ready
+  old viewer: blank page (HTTP 503)
+  new: fetch 503 -> 200, badge checked
+    Third-quarter revenue was $606.0 million.  [F1: Revenue, three months ended Sep 30, 2026, p.4]
+    Gross margin was 32.4% in the third quarter.  [M2: Gross margin = (revenue - cost of revenue) / revenue, p.4]
+6 server hangs
+  old viewer: spinner forever
+  new: fetch hang -> hang, badge error, Could not load: timed out

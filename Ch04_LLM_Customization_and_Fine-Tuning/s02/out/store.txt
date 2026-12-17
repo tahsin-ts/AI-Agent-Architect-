@@ -1,0 +1,16 @@
+examples 2747, label rows 3022, eval items 300, datasets 4
+-- label_source_mix (dataset, source, rows, pct)
+   ('v1_dev', 'old_router', 275, 100.0)
+   ('v1_train', 'old_router', 2472, 100.0)
+   ('v2_dev', 'old_router', 184, 79.0)
+   ('v2_dev', 'review', 49, 21.0)
+   ('v2_train', 'old_router', 994, 81.5)
+   ('v2_train', 'review', 226, 18.5)
+-- contamination (train set, eval set, rows)
+   ('v1_train', 'golden', 95)
+-- customers_in_both v1: 161
+-- customers_in_both v2: 0
+-- version_diff v1_train -> v2_train (added, removed, relabelled): (137, 1389, 202)
+-- training_export v2: 1220 rows; first: track_shipment | hi, i have been a customer for years. can you trac
+-- a label outside the six: CHECK constraint failed
+-- the same row list loaded twice: UNIQUE constraint failed

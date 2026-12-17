@@ -1,0 +1,11 @@
+PASS keyframes cover 6 of 6 scenes with at most 12 frames
+PASS uniform 2 fps misses the 0.4 s label scene
+PASS static video: one keyframe every 10 s (0, 10, 20 s)
+PASS VAD keeps at least 99% of true speech
+PASS 0.2 s pause merged: 5 speech turns -> 4 segments
+PASS no chunk over 30 s; split pieces overlap by 1 s
+PASS photos: SHA-256 and dHash duplicates skipped, 6 of 8 unique
+PASS new analysis under 8 s and 10x faster than old
+PASS retry reuses the generation job: still 4 generate calls
+PASS cost: 60 s video, old 40.49 s, new 2.65 s
+10 of 10 passed

@@ -1,0 +1,6 @@
+design              PRs (all correct)  model calls  $ per PR
+today + gate                      188          489     0.104
+production Fixer                  242          347     0.057
+held-out tests the gate needs: one set per issue, 300 a week x 15 min = 75 person-hours a week [D from A]
+issues that end with no PR: gate 112 (82 of them silently, the loop believed it was green); production 58 (58 with a reason)
+dry run, T2 median: today's loop says GREEN; gate says 'no PR: held-out tests fail'

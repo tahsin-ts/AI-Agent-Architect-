@@ -1,0 +1,25 @@
+ON-CALL LOG: 14:02 alias behaviour@prod -> sha:v1 (ok); 14:20 complaints still arriving; dashboards show the alias at v1
+
+BUGGY: share of answers still from v2 after the rollback
+  t =     0 s   replicas on v2 24 of 24   share 100.0%
+  t =    60 s   replicas on v2 24 of 24   share 100.0%
+  t =   600 s   replicas on v2 22 of 24   share 91.7%
+  t =  1200 s   replicas on v2 18 of 24   share 75.0%
+  t =  1800 s   replicas on v2 15 of 24   share 62.5%
+  t =  2700 s   replicas on v2  3 of 24   share 12.5%
+  t =  3590 s   replicas on v2  0 of 24   share  0.0%
+  t =  3600 s   replicas on v2  0 of 24   share  0.0%
+  answers from v2 in the first hour: 91,800 of 172,800 (53.1%)
+
+FIXED: share of answers still from v2 after the rollback
+  t =     0 s   replicas on v2  0 of 24   share  0.0%
+  t =    60 s   replicas on v2  0 of 24   share  0.0%
+  t =   600 s   replicas on v2  0 of 24   share  0.0%
+  t =  1200 s   replicas on v2  0 of 24   share  0.0%
+  t =  1800 s   replicas on v2  0 of 24   share  0.0%
+  t =  2700 s   replicas on v2  0 of 24   share  0.0%
+  t =  3590 s   replicas on v2  0 of 24   share  0.0%
+  t =  3600 s   replicas on v2  0 of 24   share  0.0%
+  answers from v2 in the first hour: 0 of 172,800 (0.0%)
+
+CHECK: every response carries the header X-Adapter-Sha; the rollback runbook waits until share of sha:v2 = 0

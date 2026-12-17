@@ -1,0 +1,16 @@
+ok   event_format
+ok   json_and_sse_same_text
+ok   sse_first_text_early
+ok   buffering_proxy_delays_first_text
+ok   resume_no_duplicates
+ok   reaper_stops_billing
+ok   sql_resume_and_expire
+ok   sql_status_check
+ok   prod_resume_on_other_pod
+ok   prod_heartbeat_survives_idle_lb
+ok   prod_error_event
+ok   prod_expire
+ok   coalesce_ids_are_offsets
+ok   resume_after_coalesce
+ok   polling_slower_first_text
+15/15 passed

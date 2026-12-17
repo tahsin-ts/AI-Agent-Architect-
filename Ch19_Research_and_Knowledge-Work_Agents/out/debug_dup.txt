@@ -1,0 +1,11 @@
+-- the job logs (May 8, job halden-07) --
+09:14:02Z verify stage=old feed=april origins=7 recall_units verdict=CONTESTED value=1,200:origins=1 value=12,000:origins=1
+09:14:05Z verify stage=old feed=may   origins=12 recall_units verdict=VERIFIED value=12,000:origins=4 value=1,200:origins=1
+-- why: Jaccard between the forum post's copies --
+  S15-S16: jaccard april 0.97  may 0.47  | fix: containment after strip 1.00
+  S15-S17: jaccard april 0.79  may 0.44  | fix: containment after strip 0.92
+  S15-S18: jaccard april 0.88  may 0.49  | fix: containment after strip 1.00
+-- with the fix --
+fix feed=april origins=7 recall_units verdict=CONTESTED value=1,200:origins=1 value=12,000:origins=1
+fix feed=may   origins=7 recall_units verdict=CONTESTED value=1,200:origins=1 value=12,000:origins=1
+  origins april 7, may 7

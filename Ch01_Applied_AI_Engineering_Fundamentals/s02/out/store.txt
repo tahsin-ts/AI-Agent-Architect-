@@ -1,0 +1,14 @@
+notes 4600 labels 4600 actions 2399
+all carriers: 2399 acted on, 119 changed by a team (5.0%; wrong labels are always changed)
+-- override_by_carrier (carrier, week, acted, changed, pct)
+   ('C34', '2026-W44', 22, 4, 18.2)
+   ('C12', '2026-W45', 22, 3, 13.6)
+   ('C11', '2026-W45', 24, 3, 12.5)
+   ('C23', '2026-W45', 26, 3, 11.5)
+   ('C18', '2026-W44', 35, 4, 11.4)
+-- llm_spend_by_carrier (carrier, notes, llm_pct, usd)
+   ('C41', 600, 93.0, 3.2381)
+   ('C02', 88, 20.5, 0.1048)
+   ('C29', 99, 17.2, 0.099)
+-- training_set: 2828 rows {'llm': 429, 'team': 2399}
+-- a label outside the six: CHECK constraint failed

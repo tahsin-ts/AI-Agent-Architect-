@@ -1,0 +1,13 @@
+Parse     01 stanzas and acl                         ok
+Parse     02 duplicate stanza rejected               ok
+Parse     03 diff lists changed only                 ok
+Parse     04 first match and implicit deny           ok
+Gate      05 doing nothing fails intent              ok
+Gate      06 bad guest config                        ok
+Gate      07 good guest is medium                    ok
+Gate      08 out of scope hostname                   ok
+Gate      09 unknown stanza rejected                 ok
+Loop      10 a ready after two                       ok
+Loop      11 b low first time                        ok
+Loop      12 c escalates no progress                 ok
+12 tests, 12 passed

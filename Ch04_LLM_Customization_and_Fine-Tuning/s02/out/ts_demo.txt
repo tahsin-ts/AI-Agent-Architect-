@@ -1,0 +1,18 @@
+train_v2.jsonl: 1220 lines, 1220 ok, 0 problems
+   per tool: {"track_shipment":209,"talk_to_human":229,"file_damage_claim":192,"reschedule_delivery":199,"refund_status":183,"change_address":208}
+   upload: allowed
+bad_batch.jsonl: 10 lines, 2 ok, 8 problems
+   per tool: {"track_shipment":1,"talk_to_human":1}
+   line 3: unknown tool Refund Status
+   line 4: PII in user
+   line 5: duplicate of line 1
+   line 6: not valid JSON
+   line 7: bad tracking KF12
+   line 8: roles or contents out of order
+   line 9: longer than 6000 chars
+   line 10: assistant is not a JSON tool call
+   warning: reschedule_delivery is 0.0% of lines
+   warning: change_address is 0.0% of lines
+   warning: file_damage_claim is 0.0% of lines
+   warning: refund_status is 0.0% of lines
+   upload: BLOCKED

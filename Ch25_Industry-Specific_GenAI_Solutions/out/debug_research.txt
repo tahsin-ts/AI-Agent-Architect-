@@ -1,0 +1,13 @@
+== verifier v1.2, five days of 1,000 answers
+day 1 claims_shown=2984 wrong_shown=63 (2.11%) answers_rewritten= 16
+  trace A-0029 RTLR revenue Q4 FY2024: text says 1,180, fact is 223 -> PASSED
+day 2 claims_shown=2979 wrong_shown=61 (2.05%) answers_rewritten= 21
+day 3 claims_shown=2978 wrong_shown=63 (2.12%) answers_rewritten= 22
+day 4 claims_shown=2985 wrong_shown=75 (2.51%) answers_rewritten= 15
+day 5 claims_shown=2981 wrong_shown=79 (2.65%) answers_rewritten= 19
+== verifier v1.3, five days of 1,000 answers
+day 1 claims_shown=2757 wrong_shown= 0 (0.00%) answers_rewritten=222
+day 2 claims_shown=2770 wrong_shown= 0 (0.00%) answers_rewritten=208
+day 3 claims_shown=2795 wrong_shown= 0 (0.00%) answers_rewritten=192
+day 4 claims_shown=2780 wrong_shown= 0 (0.00%) answers_rewritten=204
+day 5 claims_shown=2742 wrong_shown= 0 (0.00%) answers_rewritten=239

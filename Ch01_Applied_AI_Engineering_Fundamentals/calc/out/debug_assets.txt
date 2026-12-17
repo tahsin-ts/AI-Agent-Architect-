@@ -1,0 +1,26 @@
+== release 1: asset id from the nearest asset to the last GPS fix [S]
+operator complaints this week: 115 crews sent to the wrong asset, e.g. 'sent to signal SN 4127, defect was at SN 4129'
+draft vs final check: 0 asset differences flagged (the phone draft leaves the asset id blank)
+trace of complaint reports (id, last fix age, accuracy, distance walked since, asset spoken in note):
+  RM-0008  fix   4.5 min old  acc   30 m  off by   64 m  spoken id: yes, ignored
+  RM-0046  fix   3.0 min old  acc   27 m  off by  116 m  spoken id: yes, ignored
+  RM-0073  fix   8.8 min old  acc   37 m  off by  272 m  spoken id: yes, ignored
+  RM-0075  fix   1.9 min old  acc   32 m  off by   68 m  spoken id: yes, ignored
+asset id wrong, by age of the last GPS fix:
+   under 1 min:  2519 reports, wrong asset   28 (1.1%)
+       1-5 min:   301 reports, wrong asset  215 (71.4%)
+      5-15 min:   156 reports, wrong asset  143 (91.7%)
+   over 15 min:    24 reports, wrong asset   24 (100.0%)
+overall: 410 of 3000 wrong (13.7%); 160 of those had the right number spoken in the note
+
+== release 2: plate scan or spoken id first; GPS only if under 60 s and 20 m; else pick from 3 [S]
+  source plate :  2549 reports, wrong  16
+  source spoken:   187 reports, wrong   0
+  source gps   :   210 reports, wrong   0
+  source pick  :    54 reports, wrong   0
+asset id wrong, by age of the last GPS fix:
+   under 1 min:  2519 reports, wrong asset   14 (0.6%)
+       1-5 min:   301 reports, wrong asset    2 (0.7%)
+      5-15 min:   163 reports, wrong asset    0 (0.0%)
+   over 15 min:    17 reports, wrong asset    0 (0.0%)
+overall: 16 of 3000 wrong (0.5%)

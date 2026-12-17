@@ -1,0 +1,13 @@
+from .tax import calc_total in shop.billing.refunds:
+   release 2.1   resolves to: tax
+   release 2.1.1 resolves to: shop.billing.tax
+== release 2.1: ok; tests 5/6, failing test_refunds; contract same
+   files the index links to shop.billing.tax.calc_total: shop/billing/invoice.py, shop/billing/tax.py, shop/checkout.py, shop/reports.py
+   refunds.py line 1 after the rename: from .tax import calc_total
+== release 2.1.1: ok; tests 6/6; contract same
+   files the index links to shop.billing.tax.calc_total: shop/billing/invoice.py, shop/billing/refunds.py, shop/billing/tax.py, shop/checkout.py, shop/reports.py
+   refunds.py line 1 after the rename: from .tax import compute_total
+   from .x import y       in a.b.c -> a.b.x
+   from ..x import y      in a.b.c -> a.x
+   from .x import y       in a.b (package) -> a.b.x
+   from . import y        in a.b.c -> a.b

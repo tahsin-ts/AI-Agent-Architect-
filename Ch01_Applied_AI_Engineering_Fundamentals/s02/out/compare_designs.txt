@@ -1,0 +1,13 @@
+same 880 notes (800 held-out + 80 C41), both after week 1
+A cascade        acc 97.8%  LLM share 13.5%  $2,755/month  (1,791 with a 35% cache)
+B cheap all-LLM  acc 93.0%  cache hits here 25.7%  $2,634/month at that hit rate; $2,302/month at 35% [A]
+two-cause notes (n=84): A 81.0%, B 84.5%
+C41 notes (n=150): A 98.0%, B 96.7%
+extra wrong labels with B: 171,023/month x $0.4 = $68,409/month [A]
+notes that wait for the provider: A 13.5%, B 65% [A] (850 ms each, assumed)
+notes hit by a provider outage: A 13.5% (NB fallback), B 65% (no model to fall back on)
+dry run, B on four notes:
+  'box broken on arrival'            key 'box broken on arrival'  -> WEATHER  gold DAMAGED  calls 1 spend $0.00101
+  'box broken on arrival'            key 'box broken on arrival'  -> WEATHER  gold DAMAGED  calls 1 spend $0.00101
+  'EXC03 ref 4966'                   key 'exc03 ref n'            -> ADDRESS  gold ADDRESS  calls 2 spend $0.00201
+  'EXC03 ref 3252'                   key 'exc03 ref n'            -> ADDRESS  gold ADDRESS  calls 2 spend $0.00201

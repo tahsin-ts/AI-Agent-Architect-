@@ -1,0 +1,11 @@
+ok   signed token routes to its tenant
+ok   token for T07 never reaches T00's adapter
+ok   forged signature is 401
+ok   expired token is 401
+ok   unknown tenant is 404
+ok   canary share near 10%
+ok   same conversation always gets the same version
+ok   same adapter, same replica
+ok   removing one replica moves only its adapters
+ok   burst of 5 with burst 3: 3 pass, 2 are 429, refills
+10/10 passed

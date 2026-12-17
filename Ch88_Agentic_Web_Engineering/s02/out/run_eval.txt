@@ -1,0 +1,14 @@
+== shipped: search, page text to the model (mocked), store ==
+{'stored': 107, 'right': 38, 'wrong_price': 39, 'wrong_product': 21, 'wrong_currency': 9}
+wrong price, page had: {'was': 14, 'coupon': 17, 'inject': 5, 'carousel': 3}
+'competitor is cheaper' alerts 20, false 7, missed 0
+lowest competitor price wrong for 19 of 20 products
+robots.txt read: never; deskdepot pages fetched: 18
+
+== rebuilt: API first, ladder extraction, verify, SQL ==
+{'fetched': 73, 'cached': 0, 'stored': 59, 'virtual_s': 9.9}
+{'stored': 59, 'right': 59, 'wrong_price': 0, 'wrong_product': 0, 'wrong_currency': 0}
+skipped: [('robots', 18), ('http_429', 17), ('ambiguous', 6), ('wrong_product', 4), ('needs_js', 1)]
+'competitor is cheaper' alerts 10, false 0, missed 3
+lowest wrong for 4 of 20 (sites it may read)
+report rows: 8

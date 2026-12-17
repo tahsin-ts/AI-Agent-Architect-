@@ -1,0 +1,46 @@
+Capacity per month
+design                 eng hours  vs 360 h  model $
+traditional                 1071      +711        0
+single agent                 409       +49      454
+multi-agent                  325       -35    1,008
+
+Defects per month reaching shoppers
+author     made  types, lint,  E2E outcome   canary waves
+human      16.8         10.08          6.55          2.62
+agent      29.4         17.64         11.47          4.59
+
+Canary waves, 15-minute soak (exact binomial, 1% false alarm)
+wave                 traffic  sessions  detect   failed if bad
+wave 1: 1 store         2.5%       338   67.0%               7
+wave 2: 4 stores       10.0%      1350   99.8%              34
+wave 3: 15 stores      37.5%      5062  100.0%             135
+wave 4: 20 stores      50.0%      6750  100.0%             270
+
+Time to recover from a bad deploy, minutes [S]
+  page a person, then roll back   median  58.3  worst  90.3
+  burn-rate alert, auto roll back  median   7.5  worst  10.3
+  failed checkouts per bad deploy at full traffic: manual 1049, auto 135 [D]
+
+Error budget burn (30-day budget 0.5%)
+  error rate 1%: burn    2x, budget gone in  360.0 h
+  error rate 2%: burn    4x, budget gone in  180.0 h
+  error rate 5%: burn   10x, budget gone in   72.0 h
+
+Debug: a 15-minute soak at 2 a.m. (exact binomial) [D]
+  day   wave 1: 1 store        338 sessions  alarm at  6 errors  detect  67.0%
+  day   wave 2: 4 stores      1350 sessions  alarm at 14 errors  detect  99.8%
+  day   wave 3: 15 stores     5062 sessions  alarm at 39 errors  detect 100.0%
+  day   bad deploy reaches all 40 stores: 0.0%
+  night wave 1: 1 store         41 sessions  alarm at  3 errors  detect   4.9%
+  night wave 2: 4 stores       165 sessions  alarm at  4 errors  detect  42.0%
+  night wave 3: 15 stores      619 sessions  alarm at  9 errors  detect  87.1%
+  night bad deploy reaches all 40 stores: 7.1%
+  fix: soak until 785 sessions (95% detect)
+    wave 1: 1 store     day  34.9 min   night  285.5 min
+    wave 2: 4 stores    day   8.7 min   night   71.4 min
+
+Scaling the multi-agent design (same mix and rates) [D]
+scale  tickets  review h  redo h  eng h engineers  model $
+  1x       420        85     241    325       2.7    1,008
+  3x     1,260       254     722    976       8.1    3,024
+ 10x     4,200       847    2406   3253      27.1   10,080

@@ -1,0 +1,48 @@
+Q1 search
+ canonical: https://roomly.example/p/000000?color=oak
+   12.13  https://brittlehome.co.uk/p/000000
+   11.75  https://homeplus.example/p/000000
+   11.60  https://nordnest.example/p/000000
+   10.66  https://roomly.example/p/000000
+ blog pages kept out: True
+
+Q2 extraction
+ https://nordnest.example/p/063352  truth 119.99  page has ['coupon', 'was']
+   shipped (mock model): 49.0
+   ladder: 119.99 USD via jsonld conf 0.98
+ https://casaluxe.example/p/126704  truth 196.99  page has ['carousel', 'var', 'inject']
+   shipped (mock model): 1.0
+   ladder: 196.99 USD via visible conf 0.8
+   text the model saw: Larkspur Quill writing desk | casaluxe.example Larkspur Quill writing desk $196.99 Standard Large $265.99 Cust ...
+
+Q3 MCP over stdio
+ initialize -> {'name': 'price-watch', 'version': '1.0'} 2025-06-18
+ tools/list -> ['search_products', 'extract_price']
+ search_products -> {"results": [{"url": "https://brittlehome.co.uk/p/000000", "score": 12.133}, {"url": "https://homeplus.example/p/000000", "score": 11.75}]}
+ extract_price -> {'price': 98.74, 'method': 'micro', 'currency': 'GBP', 'confidence': 0.95, 'gtin': '0760000000000', 'in_stock': False}
+ extract_price bad url -> isError: 'unknown url'
+
+Q4 REST client, server scripted to answer 429 then 503
+ offers [{'seller': 'homeplus.example', 'price': 124.99, 'currency': 'USD'}, {'seller': 'roomly.example', 'price': 133.99, 'currency': 'USD'}]
+ calls 3, retries 2
+ again: calls 4 (answered 304, body reused)
+
+Q5 one product through the loop
+  t= 0.0s  GET brittlehome.co.uk/robots.txt
+  t= 0.3s  GET brittlehome.co.uk/p/000000
+  t= 0.0s  GET nordnest.example/robots.txt
+  t= 0.3s  GET nordnest.example/p/000000
+  t= 0.0s  GET casaluxe.example/robots.txt
+  t= 0.3s  GET casaluxe.example/p/000000
+  t= 0.0s  GET deskdepot.example/robots.txt
+  stored ('brittlehome.co.uk', 98.74, 'GBP', 'micro', 0.95)
+  stored ('casaluxe.example', 117.99, 'USD', 'micro', 0.95)
+  stored ('homeplus.example', 124.99, 'USD', 'api', 1.0)
+  stored ('roomly.example', 133.99, 'USD', 'api', 1.0)
+  stored ('nordnest.example', 146.99, 'USD', 'jsonld', 0.98)
+  skipped [('https://deskdepot.example/p/102947', 'robots')]
+  second run 1 h later: {'fetched': 0, 'cached': 3, 'stored': 0, 'virtual_s': 0.0}
+
+Q6 nordnest.example (Crawl-delay: 2), three products
+  Q5   page GETs at [0.3, 0.6, 0.9]  429s 2
+  prod page GETs at [0.3, 2.3, 4.3]  429s 0

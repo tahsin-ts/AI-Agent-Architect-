@@ -1,0 +1,29 @@
+== Q1 validate()
+{"productId":7,"email":"ana@example.com"} -> [ 'productId: unknown field', 'sku: required' ]
+{"sku":"LAMP-2041","email":"ana@example"} -> [ 'email: bad format' ]
+{"sku":"LAMP-2041","email":"ana@example.com"} -> []
+
+== Q2 POST, four requests in a row
+{"sku":"LAMP-2041","email":"ana@example.com"} -> 201 {"status":"subscribed","sku":"LAMP-2041"}
+{"sku":"LAMP-2041","email":"ana@example.com"} -> 200 {"status":"already_subscribed","sku":"LAMP-2041"}
+{"sku":"LAMP-9999","email":"ana@example.com"} -> 404 {"error":"unknown_sku"}
+{"productId":7,"email":"ana@example.com"} -> 400 {"error":"invalid","details":["productId: unknown field","sku: required"]}
+rows: [{"sku":"LAMP-2041","email":"ana@example.com"}]
+
+== Q4 view + submit
+problems: []
+ben@example.com -> {"phase":"done","message":"We’ll email ben@example.com when it’s back."}
+ben@example.com -> {"phase":"done","message":"ben@example.com is already on the list."}
+nope -> {"phase":"error","message":"Please check the email address."}
+
+== Q5 outcome test on a fresh database
+fill label "Email for restock alert" = ana@example.com
+click button "Notify me"
+status: ["We’ll email ana@example.com when it’s back."]
+
+== Q6 production POST, clock in seconds
+t=0s {"sku":"LAMP-2041","email":"Ana@Example.com"} -> 201 {"status":"subscribed","sku":"LAMP-2041"}
+t=1s {"sku":"LAMP-2041","email":"ana@example.com"} -> 200 {"status":"already_subscribed","sku":"LAMP-2041"}
+t=2s sku=RUG-310&email=ben%40example.com -> 303 /products/RUG-310?restock=subscribed
+t=3s {"sku":"MUG-1180","email":"cy@example.com"} -> 409 {"error":"in_stock"}
+rows: [{"sku":"LAMP-2041","email":"ana@example.com"},{"sku":"RUG-310","email":"ben@example.com"}]

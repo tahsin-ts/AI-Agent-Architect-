@@ -1,0 +1,16 @@
+ok   contract rejects the shipped payload
+ok   contract accepts a good payload
+ok   route: 201 then 200 for the same person
+ok   route: unknown sku is 404
+ok   route responses match the contract
+ok   schema: sku is NOT NULL and references products
+ok   shipped form has no label; new form passes
+ok   UI shows the server's answer, not a fixed toast
+ok   toast test passes on the broken feature (the incident)
+ok   outcome test passes on the rebuilt feature
+ok   production: email case folded (I1)
+ok   production: 6th request in a minute is 429 (I2)
+ok   production: in-stock item is 409 and in contract v2 (I4)
+ok   pact catches the shipped backend
+ok   sim: contract + outcome test lets nothing through
+15 passed, 0 failed

@@ -1,0 +1,12 @@
+I1 same person, two spellings
+  Q2 route    responses 201, 201         rows stored 2
+  production  responses 201, 200         rows stored 1
+I2 300 sign-ups from one address in a minute
+  Q2 route    responses 300x201          rows stored 300
+  production  responses 5x201 295x429    rows stored 5
+I3 form posted without JavaScript
+  Q2 route    responses 400              rows stored 0
+  production  responses 303              rows stored 1
+I4 sign-up for an item already back
+  Q2 route    responses 201              rows stored 1
+  production  responses 409              rows stored 0

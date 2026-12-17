@@ -1,0 +1,27 @@
+Heal replay on the redesigned checkout
+  Continue shopping  similarity 5   intent match False
+  Complete purchase  similarity 1   intent match True
+  Edit cart          similarity 0   intent match False
+  shipped healer picks: Continue shopping
+  rebuilt healer picks: Complete purchase
+
+One year: 240 deploys, 240 E2E tests [S]
+policy                               false fail eng min bad heal bugs escaped
+no healing                                  759   15180        0   34       6
+heal by similarity (shipped)                  0       0       70   34      21
+heal by role+name, assert outcome             0    1908       23   34       6
+
+Visual checks on 1000 screenshot pairs, 3% with a real bug [S]
+rule                         false alarms  missed  caught
+pixel diff > 0.1%                     586       0      25
+masked + perceptual > 2%                0       0      25
+
+Triage of 400 failing runs [S]
+  error text only              right 60.8%   real bugs filed as noise 43
+  trace + DOM diff + network   right 93.2%   real bugs filed as noise 7
+
+Scaling: deploys a year, no healing against the rebuilt healer [S]
+scale  deploys none: eng h escaped rebuilt: eng h bad heal escaped
+  1x       240         253       6             32       23       6
+  3x       720         741      15             95       69      15
+ 10x     2,400        2389      59            320      224      59

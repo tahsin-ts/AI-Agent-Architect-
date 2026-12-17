@@ -1,0 +1,4 @@
+validate(): 0.24 µs
+a11yProblems(): 0.45 µs
+Q2 POST incl. SQLite insert: 33.5 µs
+production POST: 23.3 µs

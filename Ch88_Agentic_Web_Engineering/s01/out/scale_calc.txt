@@ -1,0 +1,4 @@
+inputs [A]: {"signupsPerDay":100.63157894736842,"peakFactor":50,"postUs":60,"featuresPerQuarter":300,"callsPerFeature":24,"tokensPerCall":9000,"usdPerMTok":6,"retentionDays":365,"reviewHours":0.5}
+1x: 101 sign-ups/day, peak 0.06/s, handler CPU 0.0003%, rows/year 36731, features/month 100, agent spend $130/month, review 50 h/month
+3x: 302 sign-ups/day, peak 0.17/s, handler CPU 0.0010%, rows/year 110192, features/month 300, agent spend $389/month, review 150 h/month
+10x: 1006 sign-ups/day, peak 0.58/s, handler CPU 0.0035%, rows/year 367305, features/month 1000, agent spend $1296/month, review 500 h/month

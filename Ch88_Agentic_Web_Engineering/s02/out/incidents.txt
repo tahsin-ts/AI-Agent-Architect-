@@ -1,0 +1,12 @@
+                                Q5    prod
+I1 GBP offers stored            14      14
+I1 report rows                   8      11
+I2 JS pages dropped              1       1
+I2 sent to browser queue         0       1
+I3 fetches of wall pages        18       6
+I3 wall pages skipped            6       6
+I4 429 answers                  17       0
+I4 slowest host, s             9.9    38.6
+offers stored                   59      73
+offers right                    59      73
+lowest price wrong (/20)         4       0

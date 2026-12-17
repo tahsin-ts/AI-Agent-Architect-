@@ -1,0 +1,11 @@
+pages 96, product pages 90, products 20, API offers for 18 products
+  coupon    17
+  was       19
+  carousel  32
+  var       20
+  js        6
+  inject    5
+  consent   3
+  jsonld    31
+  micro     17
+  visible   42

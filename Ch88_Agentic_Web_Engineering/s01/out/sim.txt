@@ -1,0 +1,6 @@
+300 features a quarter; rates {"drift":0.03,"typeSlip":0.02,"ignoresStatus":0.12,"followSlip":0.04,"hoursFE":1,"hoursBE":1,"contract":0.2,"outcomeTest":0.3,"rework":6}
+design                                    silent loss  wrong msg  caught  build h  rework h
+today: 2 agents, ticket text, toast test     79  26.3%       40        0      300       714
+1 full-stack agent, toast test                0   0.0%       40        0      600       240
+2 agents + shared contract                    0   0.0%       40       98      360       240
+2 agents + contract + outcome test            0   0.0%        0      138      450         0

@@ -1,0 +1,5 @@
+release: API calls 8, distinct API prices 12
+  same price on many products: [('homeplus.example', 394.99, 13)]
+fixed: API calls 20, distinct API prices 29
+  same price on many products: none
+fixed cache, same product twice: calls 1 then 1

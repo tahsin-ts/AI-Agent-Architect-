@@ -1,0 +1,36 @@
+One month, 30,000 actions on 12 marketplaces [D]
+strategy                       run $  failed  fix h setup h mean s
+all DOM                           60     900   12.2     288    6.0
+all visual                     4,500   2,700    2.2      72   25.0
+API, DOM                          31     483   26.2     568    3.0
+API, DOM, visual fallback         94     140   28.3     640    3.4
+
+Multi-step workflows: end-to-end success [D]
+ per-step     5 st     9 st    15 st   9 st, 1 retry per step
+      99%    95.1%    91.4%    86.0%       99.9%
+      97%    85.9%    76.0%    63.3%       99.2%
+      91%    62.4%    42.8%    24.3%       92.9%
+
+Clicking 'Update price' on 2000 page loads [S]
+locator                 no match  wrong click
+css selector                 414            0
+role + name                  106            0
+screenshot + model             0           75
+
+Sessions for 12 seller accounts [A]/[D]
+  hourly runs, fresh log-in each         logins/month   8640, 2FA prompts to a person  4320
+  saved state per market, 7-day reuse    logins/month     51, 2FA prompts to a person    26
+
+Debug: visual fallback per month, wrong-click rate 3.75% [D]
+action     to visual  wrong clicks                   fixed route
+price            175           6.6      person queue, 1 min each
+stock            150           5.6      visual + read-back check
+listing           19           0.7      visual + read-back check
+message           75           2.8      visual + read-back check
+  fixed: wrong price changes 0, wrong clicks elsewhere caught by read-back; queue 175 items, 2.9 h a month
+
+Scaling the hybrid router with marketplaces [D]
+scale  markets  actions   run $  failed  fix h
+  1x        12   30,000      94     140   28.3
+  3x        36   90,000     282     419   84.9
+ 10x       120  300,000     939   1,395  283.1

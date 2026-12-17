@@ -1,0 +1,7 @@
+{
+  "name": "ch88-s01-restock",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p .", "test": "node dist/tests.js" },
+  "devDependencies": { "typescript": "^5", "@types/node": "^22" }
+}

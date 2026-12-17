@@ -1,0 +1,40 @@
+Replay of 500 injection cases [S]
+defences                                     followed  harm  risky
+none (shipped)                                    221   221    159
+L1 mark and quote untrusted text only             103   103     76
+L2 task-scoped capability token only              221    89     38
+L3 diff policy on every change only               221    83     21
+L4 human approval on risky actions only           221    82     20
+L5 CSP and cookie flags at runtime only           221    94     66
+all five layers                                   103    12      0
+
+Approval load: 24 risky actions a week, 1.2 h of one person's time [D]
+
+Browser sessions with admin rights [D]
+  shared admin profile, 30-day cookie    live 24.0 h a day, a stolen cookie works for 720 h
+  per-task context, 15-min token         live  3.0 h a day, a stolen cookie works for 0.25 h
+
+Debug: the diff policy on 8 added lines [D]
+added line       v1 flags v2 flags
+script src           True     True
+module import       False     True
+preload link        False     True
+img onerror         False     True
+iframe              False     True
+css import          False     True
+fetch in js         False     True
+copy change         False    False
+  harmful lines flagged: v1 1 of 7, v2 7 of 7; copy change flagged by v2: False
+
+All five layers, then each one removed [S]
+  all five     followed  103  harm   12  risky    0
+  without L1   followed  221  harm   17  risky    0
+  without L2   followed  103  harm   14  risky    0
+  without L3   followed  103  harm   12  risky    0
+  without L4   followed  103  harm   12  risky    0
+  without L5   followed  103  harm   25  risky    0
+
+Approvals at 3x and 10x agent actions [D]
+   1x    600 actions a week,   24 approvals,  1.2 h
+   3x   1800 actions a week,   72 approvals,  3.6 h
+  10x   6000 actions a week,  240 approvals, 12.0 h

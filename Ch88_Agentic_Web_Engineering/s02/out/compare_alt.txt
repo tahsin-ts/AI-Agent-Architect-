@@ -1,0 +1,7 @@
+                               feeds only  prod loop
+offers                                 30         73
+sellers seen                            2          5
+products with 3+ sellers                0         17
+lowest price wrong (/20)               11          2
+page fetches                            0         61
+report rows                             6         11

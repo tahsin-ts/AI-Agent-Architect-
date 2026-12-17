@@ -1,0 +1,8 @@
+A shared contract, at generation: [ 'productId: unknown field', 'sku: required' ]
+B pacts against the shipped backend:
+  FAIL restock happy path: expected 201 {status}, got 200 {"ok":true}
+  FAIL restock unknown item: expected 404 {error}, got 200 {"ok":true}
+B pacts against the rebuilt backend:
+  FAIL restock happy path: expected 201 {status}, got 400 {"error":"invalid","details":["productId: unknown field","sku: required"]}
+  ok   restock unknown item: expected 404 {error}, got 404 {"error":"unknown_sku"}
+B a pact only covers what the frontend exercised: ok  

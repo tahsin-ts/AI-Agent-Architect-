@@ -1,0 +1,11 @@
+-- job log, release 3.1 (the query in the job)
+send restock RUG-310 -> ana@example.com  (event leeds)
+send restock RUG-310 -> ben@example.com  (event leeds)
+send restock RUG-310 -> cy@example.com  (event leeds)
+send restock RUG-310 -> ana@example.com  (event reno)
+send restock RUG-310 -> ben@example.com  (event reno)
+send restock RUG-310 -> cy@example.com  (event reno)
+emails sent: 6 for 3 people
+-- release 3.1.1: claim the rows, then send
+claimed and sent: 3
+second run of the job claims: 0

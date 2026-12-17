@@ -1,0 +1,15 @@
+legacy restock_alerts: {"n":1912,"no_sku":1912}
+q1 requests by store (top 5):
+  {"store":"pottery-row","requests":455,"people_items":409}
+  {"store":"linen-and-oak","requests":261,"people_items":249}
+  {"store":"north-loom","requests":244,"people_items":225}
+  {"store":"kiln-house","requests":215,"people_items":203}
+  {"store":"tidy-nest","requests":194,"people_items":174}
+q2 recovered alerts: 1772 (from 1912 requests; repeats and case variants merged)
+q3 owed an email now (top 5):
+  {"sku":"ITM-1006","name":"Cane chair 6","waiting":56}
+  {"sku":"ITM-1008","name":"Linen throw 8","waiting":35}
+  {"sku":"ITM-1009","name":"Arc lamp 9","waiting":32}
+  {"sku":"ITM-1017","name":"Arc lamp 17","waiting":30}
+  {"sku":"ITM-1016","name":"Linen throw 16","waiting":29}
+people owed an email today: 443

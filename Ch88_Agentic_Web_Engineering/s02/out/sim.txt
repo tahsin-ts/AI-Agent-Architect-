@@ -1,0 +1,5 @@
+design                            right  wrong  robots  lowest wrong
+A shipped: page text to model       347    725     187     193 of 200
+B ladder, no checks                 864    167     183      83 of 200
+C rebuilt loop (Q5)                 621      0       0      74 of 200
+D production loop                   739      0       0      48 of 200

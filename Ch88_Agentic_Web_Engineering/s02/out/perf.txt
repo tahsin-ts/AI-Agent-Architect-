@@ -1,0 +1,5 @@
+extract one page           70.4 µs
+build index (96 pages)     1.03 ms
+BM25 search                0.18 ms
+MCP tools/call round trip  0.14 ms
+REST call on localhost     0.58 ms

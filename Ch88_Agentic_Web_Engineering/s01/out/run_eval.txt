@@ -1,0 +1,25 @@
+== shipped feature (two agents, ticket text)
+PASS  generated toast test
+stored: [{"sku":null,"email":"ana@example.com"}]
+contract check of the payload it sent: [ 'productId: unknown field', 'sku: required' ]
+a11y check of its form: [ 'input email has no label' ]
+FAIL  outcome test
+      timeout: label "Email for restock alert"
+FAIL  toast test + one check of the stored row
+      stored sku: null
+
+== rebuilt feature (one contract, outcome test)
+contract both agents get:
+POST /api/restock-alerts (v1)
+  request {sku: string, email: string}
+  200 {status: enum, sku: string}
+  201 {status: enum, sku: string}
+  400 {error: enum, details: list}
+  404 {error: enum}
+schema the backend agent reads:
+products(id INTEGER PK, sku TEXT NOT NULL, store TEXT NOT NULL, name TEXT NOT NULL, stock INTEGER NOT NULL)
+request_log(id INTEGER PK, at TEXT NOT NULL, path TEXT NOT NULL, body TEXT NOT NULL)
+restock_alerts(id INTEGER PK, sku TEXT NOT NULL -> products.sku, email TEXT NOT NULL, created_at TEXT NOT NULL, notified_at TEXT)
+a11y check of its form: []
+PASS  outcome test
+stored: [{"sku":"LAMP-2041","email":"ana@example.com"}]

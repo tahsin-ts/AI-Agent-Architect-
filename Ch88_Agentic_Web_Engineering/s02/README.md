@@ -1,4 +1,4 @@
-# Chapter 88 · Scenario 02 · The Price Report That Quoted a Coupon Banner
+# Chapter 88 · Scenario 02 · Track Competitor Prices Every Morning
 
 A price watch for Larkspur Commerce: for each of our products, search
 competitor sites, read the price, store it with the time it was read, and

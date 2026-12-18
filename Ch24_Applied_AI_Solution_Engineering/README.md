@@ -4,8 +4,8 @@ Code for Chapter 24 of **BigTech RoleBook, Vol. 2: Agent Architect** by Tahsin S
 
 | Folder | Scenario | Language | Run |
 |---|---|---|---|
-| `s01` | 01 · The Demo That Answered 47 of 50 | Python 3 + SQL (SQLite) | `bash run_all.sh` |
-| `s02` | 02 · The Quote Assistant Nobody Opened | TypeScript (Node 22) + SQL | `npm install && bash run_all.sh` |
+| `s01` | 01 · Answer Customer Emails With AI | Python 3 + SQL (SQLite) | `bash run_all.sh` |
+| `s02` | 02 · Cut Quote Time for the Sales Desk | TypeScript (Node 22) + SQL | `npm install && bash run_all.sh` |
 | `calc` | 03–06 · the figures behind the case studies and the trade-off | Python 3 | `bash run_all.sh` |
 | `transfer` | the six worked transfer labs (t01–t06) | Python 3 + TypeScript | `bash run_all.sh` |
 

@@ -1,4 +1,4 @@
-# Scenario 01 · The Demo That Scored 94% on Fifty Emails
+# Scenario 01 · Answer Customer Emails With AI
 
 Python 3.10+ and SQLite (standard library only). No model is called:
 `mock_model.py` stands in for the classifier, and `data.py` builds the

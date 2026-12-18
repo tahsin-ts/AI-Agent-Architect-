@@ -1,4 +1,4 @@
-# Chapter 88 · Scenario 01 · The Restock Button That Said Yes to Nobody
+# Chapter 88 · Scenario 01 · Ship Restock Alerts With Two Coding Agents
 
 TypeScript 5 (strict) on Node 22, SQLite through `node:sqlite`. No model and no browser run here:
 

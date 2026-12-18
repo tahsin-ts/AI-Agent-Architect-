@@ -8,8 +8,8 @@ README says how.
 
 | Folder | Scenario | Language |
 |---|---|---|
-| s01 | 01 · The Restock Button That Said Yes to Nobody (coding) | TypeScript, SQL, HTML |
-| s02 | 02 · The Price Report That Quoted a Coupon Banner (coding) | Python, SQL |
+| s01 | 01 · Ship Restock Alerts With Two Coding Agents (coding) | TypeScript, SQL, HTML |
+| s02 | 02 · Track Competitor Prices Every Morning (coding) | Python, SQL |
 | calc | 03 to 06 · numbers for the design, debugging, security and trade-off rounds | Python |
 | transfer | Unfamiliar Problem Transfer · the six worked transfer labs | TypeScript, Python |
 

@@ -1,4 +1,4 @@
-# Scenario 02 · The Quote Assistant Nobody Opened
+# Scenario 02 · Cut Quote Time for the Sales Desk
 
 TypeScript on Node 22 (uses the built-in `node:sqlite`). No model is
 called: `src/extract.ts` stands in for the model that reads a quote

@@ -1,0 +1,9 @@
+months 2025-04 to 2026-11: 20; regions 5; products 3
+customers 6000  claims 18653  premium rows 300  claims_month rows 300
+users manager: 25
+users analyst: 6
+users director: 1
+loss ratio FY2025 (Apr 2025-Mar 2026): 70.8%
+FY2026 Q1 (Apr-Jun 2026): incurred / earned 68.0%   incurred / written 60.6%
+calendar Q1 2026 (Jan-Mar), incurred / earned 70.0%
+month-region-product cells with under 5 claims: 98 of 300

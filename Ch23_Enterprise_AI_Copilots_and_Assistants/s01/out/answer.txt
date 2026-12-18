@@ -1,0 +1,6 @@
+home_handler: What is the escape of water excess on Home Plus?
+  vendor  : The excess for escape of water claims under Home Plus is £350. [WRD-HOMEPLUS-2023§1]
+  grounded: The excess for escape of water claims under Home Plus is £500. [WRD-HOMEPLUS-2026§1]
+home_handler: When should an escape of water claim be referred to SIU?
+  vendor  : Escape of water claims under Home Plus made within 60 days of inception are a fraud indicator; refer the claim to SIU when two indicators are present.
+  grounded: Book the drying company within 48 hours of an escape of water claim being accepted. [PRC-DRYING§1]

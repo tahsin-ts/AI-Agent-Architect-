@@ -1,0 +1,6 @@
+design              right leaks wrong ed hours/wk saved/wk
+library search          -     0        0      196        0
+vendor plan         54.8%   486     1205      386     -190
+rebuilt (Q5)        89.8%     0        0       66      129
+production         100.0%     0        0       49      147
+per-group indexes   88.7%     0        0       68      128

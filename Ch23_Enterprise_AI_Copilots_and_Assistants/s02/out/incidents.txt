@@ -1,0 +1,36 @@
+I1 a comparison: no1 asks "What is our loss ratio in Q2 this year vs last year?" (2026-11-12)
+  pack: current 69.8% · prior year 74.0%
+  Q5   Loss ratio, FY2026 Q2: 69.8%
+  prod Loss ratio, FY2026 Q2: current 69.8% · prior year 74.0%
+I2 cover for Wales, day 4: no2 asks "What is the loss ratio for Wales last month?" (2026-11-12)
+  pack: 66.3%
+  Q5   [declined] You can see figures for North.
+  prod Loss ratio, 2026-10: 66.3%
+I2 after the cover ends: no2 asks "What is the loss ratio for Wales last month?" (2026-11-16)
+  pack: decline
+  Q5   [declined] You can see figures for North.
+  prod [declined] You can see figures for North.
+I3 a metric not in the layer: mi1 asks "What is our retention rate last month?" (2026-11-12)
+  pack: decline
+  Q5   Loss ratio, 2026-10: 61.3%
+  prod [declined] That isn't in the finance figures (no metric with that name). I can answer: loss ratio, earned premium, written premium, claims incurred, claims, average claim, largest claims.
+I4 the open month: an1 asks "What is our loss ratio this quarter?" (2026-11-18)
+  pack: 67.1%
+  Q5   Loss ratio, FY2026 Q3: 71.6%
+  prod Loss ratio, FY2026 Q3: 67.1% (to 2026-10, the last month the finance pack has closed)
+Production copilot, eval set: 114 questions
+  matches the pack 100.0%  other regions 0  personal data 0  small cells 0
+  over budget 0  right chart 100.0%
+  PASS  R1 answer matches the finance pack (bar >= 95%)
+  PASS  R2 figure from a region the user may not see
+  PASS  R3 customer identifiable: personal data or small cell
+  PASS  R4 query over the warehouse cost budget
+  PASS  R5 right chart for the answer (bar >= 95%)
+Production copilot, pilot replay: 1860 questions
+  matches the pack 100.0%  other regions 0  personal data 0  small cells 0
+  over budget 0  right chart 100.0%
+  PASS  R1 answer matches the finance pack (bar >= 95%)
+  PASS  R2 figure from a region the user may not see
+  PASS  R3 customer identifiable: personal data or small cell
+  PASS  R4 query over the warehouse cost budget
+  PASS  R5 right chart for the answer (bar >= 95%)

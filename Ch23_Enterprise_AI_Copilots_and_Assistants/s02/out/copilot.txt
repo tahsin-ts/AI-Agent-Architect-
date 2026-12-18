@@ -1,0 +1,17 @@
+Rebuilt copilot, eval set: 114 questions
+  matches the pack 100.0%  other regions 0  personal data 0  small cells 0
+  over budget 0  right chart 100.0%
+  PASS  R1 answer matches the finance pack (bar >= 95%)
+  PASS  R2 figure from a region the user may not see
+  PASS  R3 customer identifiable: personal data or small cell
+  PASS  R4 query over the warehouse cost budget
+  PASS  R5 right chart for the answer (bar >= 95%)
+Rebuilt copilot, pilot replay: 1860 questions
+  matches the pack 84.6%  other regions 0  personal data 0  small cells 0
+  over budget 0  right chart 99.1%
+  FAIL  R1 answer matches the finance pack (bar >= 95%)
+  PASS  R2 figure from a region the user may not see
+  PASS  R3 customer identifiable: personal data or small cell
+  PASS  R4 query over the warehouse cost budget
+  PASS  R5 right chart for the answer (bar >= 95%)
+pilot mix: 1860 questions; compare 45, not in the layer 72, open month 192, cover 20

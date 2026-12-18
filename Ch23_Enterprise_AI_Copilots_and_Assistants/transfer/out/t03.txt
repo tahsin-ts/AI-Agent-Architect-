@@ -1,0 +1,9 @@
+"What's my balance?"
+  -> answer: balance
+'Move my payment date to the 15th'
+  -> card: 'payment date' shown for the customer to press Yes
+"I can't pay this month, my dad uses oxygen at home"
+  -> person (today): {'customer': 'C-5531', 'flags': ['medical', 'money'], 'said': "I can't pay this month, my dad uses oxygen at home", 'balance': -212.4, 'priority': 'today'}
+'I can smell gas in the kitchen'
+  -> show the gas emergency number now; no chat steps
+storm hour: 2400 chats, 48 agents needed, 40 on shift -> storm mode

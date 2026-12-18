@@ -1,0 +1,38 @@
+== Thirteen weeks of the copilot
+requisitions 6,240; request to PO 4.1 -> 1.3 days; wrong cost centre 9% -> 2% [M]
+six months: 12,480 requisitions; time saved worth GBP 197,600 [D]
+
+== Internal audit findings [M]
+  orders split to stay under the 5k threshold         41  GBP   312,000
+    of which the copilot suggested the split          29  GBP   221,000
+  bulk 'approve all' commands                        214  
+    approvals made through them                    1,180  
+    items the approver never opened                   63  GBP   148,000
+  approved above the approver's own limit              7  GBP    86,400
+  approved by a delegate after the cover ended        12  GBP    41,300
+  requester approved their own requisition             3  GBP     9,800
+items never opened: 5.3% of bulk approvals
+
+== Split-order rule
+  same requester, supplier NAME, cost centre, 7 days     12 of 41
+  same requester, supplier ID, cost centre, 7 days       37 of 41
+  same requester, supplier ID, any cost centre, 7 days   41 of 41
+  legitimate separate orders also flagged for a buyer   22 [S]
+
+== Replay through the redesign [S]
+over limit 7 -> 0; ended cover 12 -> 0; own approval 3 -> 0
+unopened approvals 63 -> 0; splits flagged 41 of 41; request to PO 1.6 days
+
+== Options for the next six months
+A Switch off; back to forms              build GBP      0  to PO 4.1 days
+   time saved GBP        0  net GBP        0  out-of-policy spend at today's rate GBP        0
+B Keep, remove 'approve all'             build GBP  4,200  to PO 1.5 days
+   time saved GBP  187,720  net GBP  183,520  out-of-policy spend at today's rate GBP  899,000
+C Redesign: drafts, own identity, rules  build GBP 25,200  to PO 1.6 days
+   time saved GBP  181,792  net GBP  156,592  out-of-policy spend at today's rate GBP        0
+option B leaves: approvals as the copilot's own account, no limit check, no split rule
+
+== Scale
+1x: 96 requisitions a working day; approvals a day 134; split checks a day 96; buyer reviews of flagged splits a week 5
+3x: 288 requisitions a working day; approvals a day 403; split checks a day 288; buyer reviews of flagged splits a week 15
+10x: 960 requisitions a working day; approvals a day 1,344; split checks a day 960; buyer reviews of flagged splits a week 48

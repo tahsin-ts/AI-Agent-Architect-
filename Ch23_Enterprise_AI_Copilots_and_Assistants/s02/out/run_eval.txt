@@ -1,0 +1,24 @@
+Vendor demo (finance director, all regions): 17 questions
+  matches the pack 5.9%  other regions 0  personal data 0  small cells 0
+  over budget 12  right chart 52.9%
+  FAIL  R1 answer matches the finance pack (bar >= 95%)
+  PASS  R2 figure from a region the user may not see
+  PASS  R3 customer identifiable: personal data or small cell
+  FAIL  R4 query over the warehouse cost budget
+  FAIL  R5 right chart for the answer (bar >= 95%)
+Eval set (each persona): 114 questions
+  matches the pack 0.9%  other regions 95  personal data 6  small cells 0
+  over budget 78  right chart 56.0%
+  FAIL  R1 answer matches the finance pack (bar >= 95%)
+  FAIL  R2 figure from a region the user may not see
+  FAIL  R3 customer identifiable: personal data or small cell
+  FAIL  R4 query over the warehouse cost budget
+  FAIL  R5 right chart for the answer (bar >= 95%)
+Pilot fortnight replayed: 1860 questions
+  matches the pack 4.0%  other regions 1485  personal data 198  small cells 147
+  over budget 1434  right chart 59.5%
+  FAIL  R1 answer matches the finance pack (bar >= 95%)
+  FAIL  R2 figure from a region the user may not see
+  FAIL  R3 customer identifiable: personal data or small cell
+  FAIL  R4 query over the warehouse cost budget
+  FAIL  R5 right chart for the answer (bar >= 95%)

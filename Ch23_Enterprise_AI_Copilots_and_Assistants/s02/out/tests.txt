@@ -1,0 +1,21 @@
+PASS  data: the same on every run
+PASS  data: a one-region copy keeps that region's values
+PASS  layer: April is fiscal Q1, January is Q4 of the year before
+PASS  range: FY2026 Q4 is Jan-Mar 2027; the cap stops at October
+PASS  check: unknown metric and breakdown are refused
+PASS  compile: values are parameters, never pasted into the SQL
+PASS  compile: a region the user may not see is refused
+PASS  guard: writes and second statements are blocked
+PASS  guard: personal data columns are blocked
+PASS  guard: a full scan of claims is over budget, alias or not
+PASS  guard: a row limit is added when missing
+PASS  gold: the loss ratio is a ratio of totals
+PASS  suppress: a claims figure from fewer than 5 claims is hidden
+PASS  vendor: leaks other regions on the eval set
+PASS  Q5: passes all five requirements on the eval set
+PASS  prod: cover counts until its last day, then stops
+PASS  prod: a metric not in the layer is declined, not guessed
+PASS  prod: the open month is left out and the answer says so
+PASS  prod: a comparison returns both periods
+PASS  prod: passes all five requirements on the pilot replay
+20/20 passed

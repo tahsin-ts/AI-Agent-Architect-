@@ -15,6 +15,7 @@ Each folder holds one chapter's code: the listings printed in the book in full, 
 | Ch18_Browser_and_Computer-Use_Agents | 18 |
 | Ch19_Research_and_Knowledge-Work_Agents | 19 |
 | Ch20_Specialized_Domain_Agents | 20 |
+| Ch23_Enterprise_AI_Copilots_and_Assistants | 23 |
 | Ch24_Applied_AI_Solution_Engineering | 24 |
 | Ch25_Industry-Specific_GenAI_Solutions | 25 |
 | Ch27_Multimodal_GenAI_and_Enterprise_Integration_Architecture | 27 (27.3) |

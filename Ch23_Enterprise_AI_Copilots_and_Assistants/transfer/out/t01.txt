@@ -1,0 +1,7 @@
+ana: What notice period applies?
+  -> Standard notice period in our templates is 30 days. [P4] Notice must be served within 28 days of the breach. [P1]
+ana: What will the rival bid offer per share?
+  -> I can't find that in the documents you can open.
+raj: What will the rival bid offer per share?
+  -> Rival bid: our client will offer 41 per share. [P3]
+walled paragraphs reachable by ana: 0

@@ -1,0 +1,9 @@
+3270 questions (114 x 30 rounds), average per question:
+  plan      0.040 ms
+  regions   0.156 ms
+  compile   0.016 ms
+  guard     0.126 ms
+  query     0.137 ms
+  answer    0.034 ms
+  our code  0.509 ms
+  model call (plan only) 700 ms typical, 1,800 ms p95 [A]

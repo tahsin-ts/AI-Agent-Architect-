@@ -1,0 +1,54 @@
+== Pilot logs
+engineers 40 for 10 days; suggestions shown 48,000
+accepted 14,880 (31%); still there after 30 min 8,333 (56% of accepted, 17.4% of shown)
+  suggestions to contractors quoting restricted repos     23
+  suggestions holding a credential-shaped string           4
+  accepted suggestions calling a retired internal API  2,680
+  review comments posted                               1,140
+    on pull requests                                     212
+    comments that led to a code change                   137
+    real bugs flagged, then missed by the reviewer         2
+comments per pull request 5.4; led to a change 12%
+inline suggestion p95 1,900 ms
+
+== Replay through the design [S]
+restricted quotes 23 -> 0; credentials 4 -> 0; retired API 2,680 -> 120
+accepted 31% -> 34%; kept after 30 min 56% -> 78%; kept of shown 17.4% -> 26.5%
+review comments 1,140 -> 236 (1.1 a PR); led to a change 12% -> 58%
+
+== Where the retired-API snippets came from
+  old release branches (9 indexed)             1,635    61%
+  vendored copy of the old client                724    27%
+  default branch: a 2023 example in docs/        321    12%
+files indexed: all branches 3,870,000; default branch only 610,000 (16%)
+
+== Off-the-shelf copilot against the design [S]
+off-the-shelf, no context    accepted 24%, kept 72%, kept of shown 17.3%, build 1 weeks
+design with company context  accepted 34%, kept 78%, kept of shown 26.5%, build 12 weeks
+off-the-shelf: suggestions that guess an internal name wrongly 38% of those using one
+
+== Inline context and latency
+  code before the cursor                 900 tokens
+  code after the cursor                  300 tokens
+  definitions of names used nearby       450 tokens
+  one similar snippet                    250 tokens
+  instructions                           100 tokens
+  total                                 2000 tokens
+  editor to gateway                       40 ms
+  access check (cached)                    5 ms
+  build context and search                45 ms
+  small model, 60 tokens                 210 ms
+  filters: secrets, licence               15 ms
+  back to the editor                      40 ms
+  total, typical                         355 ms (budget 400)
+
+== Cost and time
+a day: inline $61, chat $268, review $15; total $343
+a month (21 days) $7,211; per engineer $21
+time saved at 25 min a day: $9,917 a day (29x the model cost)
+break-even: 0.9 minutes a day each
+
+== Scale
+1x: 340 engineers; inline 5.0/s at peak; re-index 1,020 files a day; $7,211 a month
+3x: 1,020 engineers; inline 15.1/s at peak; re-index 3,060 files a day; $21,632 a month
+10x: 3,400 engineers; inline 50.4/s at peak; re-index 10,200 files a day; $72,107 a month

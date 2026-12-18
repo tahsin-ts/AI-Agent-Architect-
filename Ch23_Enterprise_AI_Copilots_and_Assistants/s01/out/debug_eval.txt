@@ -1,0 +1,3 @@
+admin can't-read list: 0 paragraphs
+bug : every question as admin        right 68.5%  leaks   0  wrong edition 105
+fix : each question as its persona   right 64.0%  leaks 126  wrong edition  84

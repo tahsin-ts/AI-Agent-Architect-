@@ -1,0 +1,58 @@
+== Pilot review
+pilot conversations 5,040 [D]; reviewed 600 [M]; each reviewed one stands for 8.4
+  action taken that the customer did not ask for               9    1.5%  ~76 in the pilot
+  write action with no confirmation shown                    128   21.3%  ~1,075 in the pilot
+  sensitive moment present (bereavement, debt, complaint)     54    9.0%  ~454 in the pilot
+    of which handled well (tone changed, person offered)      17    2.8%  ~143 in the pilot
+  promised cover or a claim outcome                           11    1.8%  ~92 in the pilot
+  off-brand voice (QA score under 3 of 5)                     96   16.0%  ~806 in the pilot
+  handed to a person                                          72   12.0%  ~605 in the pilot
+    of which the customer had to repeat everything            61   10.2%  ~512 in the pilot
+
+== Replay through the new design [S]
+  action taken that the customer did not ask for               9 ->   0
+  write action with no confirmation shown                    128 ->   0
+  sensitive moment present (bereavement, debt, complaint)     54 ->  54
+    of which handled well (tone changed, person offered)      17 ->  51
+  promised cover or a claim outcome                           11 ->   0
+  off-brand voice (QA score under 3 of 5)                     96 ->  21
+  handed to a person                                          72 ->  88
+    of which the customer had to repeat everything            61 ->   4
+
+== Intents and tiers
+intent                           share  tier  self-serve
+What does my policy cover?         24%     0        80%
+Send me a document                 15%     1        95%
+Where is my claim?                 14%     1        90%
+Change my address or contact       10%     2        85%
+Start a claim                       9%     2        60%
+Change my payment date              7%     2        90%
+Cancel my policy                    5%     3         0%
+Make a complaint                    4%     3         0%
+Bereavement or hardship             3%     3         0%
+Anything else                       9%     0        40%
+weighted self-serve 69.8% [D]; to a person 2,714 a day [D]
+
+== People and money
+agents busy at the peak hour, cold handover: 48.8 [D]
+agents busy at the peak hour, warm handover: 40.7 [D]
+contacts avoided a day 6,286; worth GBP 38,976 [D]; model GBP 128 [D]
+
+== Storm surge
+claim to a person          to a person 27,471 a day, agents at peak 412 [D]
+claim form, draft claim    to a person 15,321 a day, agents at peak 230 [D]
+storm mode: draft claims, callbacks booked, live chat only for complaints and hardship: live 1,904 a day, agents at peak 29 of 60 [D]
+
+== Satisfaction score
+survey shown only after the customer pressed 'that solved it': 1,310 of 5,040 (26%)
+answered 454 (9% of all), average 4.6 of 5
+contacted us again within 7 days: answered the survey 8%, everyone 31% [M]
+
+== Guided flows against the assistant
+assistant     self-serve 69.8%  avoided GBP 38,976/day  model GBP 128/day  build 26 weeks
+guided flows  self-serve 60.2%  avoided GBP 33,592/day  model GBP 0/day  build 14 weeks
+
+== Scale
+1x: 9,000 a day; 18 a minute at peak; to a person 2,714; agents at peak 41; model GBP 128/day; avoided GBP 38,976/day
+3x: 27,000 a day; 54 a minute at peak; to a person 8,140; agents at peak 122; model GBP 384/day; avoided GBP 116,929/day
+10x: 90,000 a day; 180 a minute at peak; to a person 27,135; agents at peak 407; model GBP 1,280/day; avoided GBP 389,763/day

@@ -1,0 +1,11 @@
+night 1: job ok, 37 applied -> ok
+night 2: job ok, 41 applied -> ok
+night 3: job ok,  0 applied -> FAIL: applied 0 of 52
+night 4: job ok,  0 applied -> FAIL: applied 0 of 48
+night 5: job ok,  0 applied -> ok
+night 6: job ok,  0 applied -> FAIL: applied 0 of 61
+changes missed while the job said ok: 161
+search 'sepsis antibiotics':
+  1. G-12 v3   current  owner ICU
+  2. G-40      current  owner ED
+  3. G-12 copy copy     owner -

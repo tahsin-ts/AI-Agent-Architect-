@@ -1,0 +1,3 @@
+sent: ticket text, last 3 replies, known-issue article
+dropped: agent note (secret), device log (tokens), billing history (time)
+1310 of 1500 tokens, 135 of 300 ms

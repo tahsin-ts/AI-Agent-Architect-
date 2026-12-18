@@ -1,0 +1,6 @@
+1860 questions in two weeks; asking an analyst instead: 310 h a week [A]
+design                 right  wrong  declined  other regions  customer  over budget  hours/wk  saved/wk
+vendor plan             4.0%   1786         0           1485       345         1434       685      -375
+hardened SQL (5.8)     73.2%    424        75              0       147            0       187       123
+copilot (Q5)           80.5%    272        90              0         0            0       133       178
+production             94.1%      0       110              0         0            0        34       276

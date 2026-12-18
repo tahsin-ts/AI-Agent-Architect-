@@ -1,0 +1,7 @@
+E1 kim  £  240 -> split? 3 claims £723
+E2 kim  £  245 -> split? 3 claims £723
+E3 kim  £  238 -> split? 3 claims £723
+E4 sam  £   64 -> own claim
+E5 ola  £ 1450 -> over lead limit £500
+E6 raf  £  180 -> approve
+held for a person: 5 of 6

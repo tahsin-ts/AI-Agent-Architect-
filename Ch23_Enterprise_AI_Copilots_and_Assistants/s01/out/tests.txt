@@ -1,0 +1,19 @@
+PASS  library: 1,203 documents, every one with an ACL row
+PASS  admin is never an eval persona
+PASS  home handler cannot read SIU notes
+PASS  allowed set holds one edition per date
+PASS  vendor post-filter: model saw an SIU paragraph
+PASS  pre-filter: model never sees SIU text
+PASS  supported: wrong number fails
+PASS  supported: same claim passes
+PASS  no evidence -> neutral refusal
+PASS  refusal names no document
+PASS  fingerprint ignores order
+PASS  mock model is deterministic
+PASS  Q5: all five requirements pass on the eval set
+PASS  prod: all five requirements pass on the pilot replay
+PASS  prod: no date and no claim -> asks
+PASS  prod: claim CLM-55120 -> 2023 edition
+PASS  prod: glossary maps 'starter' to 'new handlers'
+PASS  prod: stale runbook carries a note
+18/18 passed

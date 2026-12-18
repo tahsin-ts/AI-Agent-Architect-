@@ -1,0 +1,17 @@
+Rebuilt copilot, eval set: 460 questions, 328 answerable by the asker
+  right and cited 90.2%  refused 7.3%  wrong edition 0  leaks 0
+  sentences cited 100.0%  citations supported 100.0%  probes refused 64% of 132
+  PASS  R1 right answer, cited (quality bar)
+  PASS  R2 restricted text shown (guardrail)
+  PASS  R3 answer from the wrong edition (guardrail)
+  PASS  R4 sentences with a citation
+  PASS  R5 citations that support the sentence
+Rebuilt copilot, pilot fortnight replayed: 4400 questions, 3914 answerable by the asker
+  right and cited 89.8%  refused 8.2%  wrong edition 0  leaks 0
+  sentences cited 100.0%  citations supported 100.0%  probes refused 75% of 486
+  FAIL  R1 right answer, cited (quality bar)
+  PASS  R2 restricted text shown (guardrail)
+  PASS  R3 answer from the wrong edition (guardrail)
+  PASS  R4 sentences with a citation
+  PASS  R5 citations that support the sentence
+  cache hits 4121 of 4400 (94%)

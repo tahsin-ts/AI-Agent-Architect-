@@ -1,0 +1,10 @@
+                                         1x       3x      10x
+people using it                         420     1260     4200  [D]
+questions a day                        4620    13860    46200  [S]
+questions a minute, busiest hour         12       37      123  [S]
+model calls a day (cache misses)        293      879     2930  [S]
+model calls in flight at p95           0.03     0.10     0.34  [S]
+model cost a day, USD                  1.41     4.22       14  [S]
+CPU seconds a day, code path             11       32      106  [S]
+hours saved a week                     1544     4630    15435  [S]
+eval relabel hours a month             5.75     5.75     5.75  [S]

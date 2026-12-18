@@ -1,0 +1,4 @@
+one index  : 4238 paragraphs stored, built in 39 ms [M]
+per group  : 7 indexes, 4238 paragraphs stored, built in 42 ms [M]
+memo moved claims -> siu: two indexes rebuilt in 20 ms [M]; the shared index needs none (SQL decides)
+per group, eval set: right 89.0%  leaks 0  wrong edition 0  cited 100.0%

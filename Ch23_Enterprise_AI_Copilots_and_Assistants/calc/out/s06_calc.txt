@@ -1,0 +1,44 @@
+== Six months of logs
+queries 412,000; daily users 2,900 -> 610
+no click 58%; rewrote the query 31%; success 42% [M]
+hours lost to failed searches 23,896 (GBP 812,464) [D]
+
+== 500 judged queries
+a good page in the top 3: 205 (41%)
+  best page was out of date or replaced                110    22%
+  an old copy ranked above the current page             70    14%
+  Ashgrove's own words or short forms not matched       60    12%
+  the source was never indexed (runbooks, HR)           55    11%
+answers citing a page that has been replaced: 37%
+
+== Replay after the fixes [S]
+good page in top 3 41% -> 74%; replaced pages cited 37% -> 6%; success 42% -> 71%
+
+== Permission sync log
+  night 1  status success  changes applied   0  changes in source  131
+  night 2  status success  changes applied   0  changes in source  147
+  night 3  status success  changes applied   0  changes in source  122
+  night 4  status success  changes applied   0  changes in source  160
+  night 5  status success  changes applied   0  changes in source   98
+  night 6  status success  changes applied   0  changes in source  115
+  night 7  status success  changes applied   0  changes in source  171
+  night 8  status success  changes applied   0  changes in source  152
+  night 9  status success  changes applied   0  changes in source  144
+  missed changes 1,240; the salary sheet was one of them
+  file: salary review sheet, shared with everyone by mistake
+  fixed in source after: 2 hours
+  still searchable for: 9 days
+  people who saw it in an answer: 14
+
+== Options for the next six months
+A Retire; each tool's own search               build GBP      0  run GBP      0
+   success 30%; time lost to failed searches GBP   980,560; total GBP   980,560
+B Fix search: fresh, ranked, permissions       build GBP 33,600  run GBP 31,000
+   success 66%; time lost to failed searches GBP   476,272; total GBP   540,872
+C B + assistant for onboarding and runbooks    build GBP 58,800  run GBP 38,000
+   success 71%; time lost to failed searches GBP   406,232; total GBP   503,032
+
+== Scale
+1x: 1,800,000 documents; 9,500 changes a day (0.11/s); queries at the peak hour 340 (0.09/s); late permission checks 0.9/s
+3x: 5,400,000 documents; 28,500 changes a day (0.33/s); queries at the peak hour 1,019 (0.28/s); late permission checks 2.8/s
+10x: 18,000,000 documents; 95,000 changes a day (1.10/s); queries at the peak hour 3,396 (0.94/s); late permission checks 9.4/s

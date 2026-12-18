@@ -1,0 +1,6 @@
+FY2025 North, 36 rows (12 months x 3 products)
+  ratio of the totals   SUM(incurred) / SUM(earned)  73.7%
+  average of the ratios AVG(incurred / earned)       76.9%
+eval set, 7 of 18 questions per persona ask for a loss ratio
+  with the average   matches the pack 68.4%
+  with the totals    matches the pack 100.0%

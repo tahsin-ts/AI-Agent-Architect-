@@ -1,0 +1,7 @@
+allowed docs (SQL)          0.852 ms/question  [M]
+fingerprint                 0.129 ms/question  [M]
+glossary rewrite            0.010 ms/question  [M]
+search, pre-filtered        1.223 ms/question  [M]
+grounded answer (mock)      0.032 ms/question  [M]
+code path total             2.246 ms/question  [M]
+model call p50/p95       900 / 2600 ms  [A]

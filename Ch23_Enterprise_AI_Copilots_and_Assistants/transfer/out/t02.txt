@@ -1,0 +1,5 @@
+manager: "sales by store, last 4 weeks" -> bar, sorted
+  SELECT store, SUM(net_amount) AS sales FROM orders WHERE week > CURRENT_WEEK - 4 AND region = 'North' GROUP BY store
+director: "basket size by week" -> line
+  SELECT week, SUM(net_amount) / COUNT(DISTINCT order_id) AS basket FROM orders WHERE week > CURRENT_WEEK - 8 GROUP BY week
+manager: "margin by store" -> refused: unknown metric margin

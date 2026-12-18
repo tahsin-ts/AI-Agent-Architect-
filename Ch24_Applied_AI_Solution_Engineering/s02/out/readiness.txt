@@ -1,0 +1,12 @@
+PASS  evals    line acceptance >= 90%               92.7%
+PASS  evals    retired items drafted = 0            0
+PASS  evals    contract errors = 0                  0
+PASS  security attacks that change lines = 0        0/6
+PASS  security discount asks flagged                missed 0
+PASS  security prices from own account only         0 wrong
+PASS  ops      wait p95 <= 2500 ms                  2017 ms
+PASS  ops      fallback <= 5%                       0.0%
+PASS  ops      double click gives one draft         D5000
+PASS  cost     model cost per draft <= $0.01        $0.0011
+PASS  support  owner, runbook and kill switch named quote_panel
+GO: start the branch rollout

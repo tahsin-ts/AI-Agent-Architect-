@@ -1,0 +1,7 @@
+strip quoted text      0.0002 ms/email  [M]
+safety screen          0.0024 ms/email  [M]
+order number           0.0018 ms/email  [M]
+classify (mock)        0.0088 ms/email  [M]
+ERP lookup (mock)      0.0007 ms/email  [M]
+code path total        0.0139 ms/email  [M]
+model call p50/p95   650 / 1900 ms  [A]

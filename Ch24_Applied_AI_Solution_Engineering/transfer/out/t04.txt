@@ -1,0 +1,6 @@
+claimed saving   $  140,140/month
+agent rate       88.0% without bot, 85.0% with bot
+calls avoided        1,560/month
+real value       $   -6,115/month after callbacks
+net              $  -27,115/month
+break-even needs 13.6% fewer agent calls (today 3.0%)

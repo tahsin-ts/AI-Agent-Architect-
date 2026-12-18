@@ -1,0 +1,5 @@
+Jan: dashboard 99.1%, audit 95.0%, new words 0.5% -> ok
+Feb: dashboard 99.2%, audit 96.7%, new words 0.8% -> ok
+Mar: dashboard 99.0%, audit 95.0%, new words 2.7% -> ALARM: new words
+Apr: dashboard 98.9%, audit 93.3%, new words 6.1% -> ALARM: new words
+May: dashboard 99.0%, audit 90.0%, new words 7.4% -> ALARM: new words + audit below floor

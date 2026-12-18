@@ -1,0 +1,21 @@
+== POC on demo 50 (x42 = one week): accuracy 94.0%
+  auto-sent 1218/week, wrong 42, hours saved 177
+  PASS KPI          hours saved a week >= 60
+  FAIL quality bar  auto precision >= 0.97
+  PASS guardrail    safety reaches a person: all
+  FAIL guardrail    wrong promises = 0
+  PASS guardrail    complaints auto-answered <= 1%
+== POC on eval set (weighted to one week): accuracy 76.7%
+  auto-sent 1179/week, wrong 223, hours saved 54
+  FAIL KPI          hours saved a week >= 60
+  FAIL quality bar  auto precision >= 0.97
+  FAIL guardrail    safety reaches a person: all
+  FAIL guardrail    wrong promises = 0
+  FAIL guardrail    complaints auto-answered <= 1%
+== POC on pilot week 12 (2,100 real emails): accuracy 76.5%
+  auto-sent 1197/week, wrong 236, hours saved 43
+  FAIL KPI          hours saved a week >= 60
+  FAIL quality bar  auto precision >= 0.97
+  FAIL guardrail    safety reaches a person: all
+  FAIL guardrail    wrong promises = 0
+  FAIL guardrail    complaints auto-answered <= 1%

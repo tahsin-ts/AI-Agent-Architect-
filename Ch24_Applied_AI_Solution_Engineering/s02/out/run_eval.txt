@@ -1,0 +1,6 @@
+== panel on week 1 (370 emails)
+  line acceptance 92.7% {"added":74,"kept":1108,"sku_changed":13}
+  wait p50 1509 ms, p95 2017 ms, fallback 0.0%, discount asks flagged 7
+== old page on the same week
+  wait p50 10553 ms, p95 11142 ms
+  lines 1160: retired items 220, lines taken from old quoted quotes 100, all at list price

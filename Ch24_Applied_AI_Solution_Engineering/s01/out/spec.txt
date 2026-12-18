@@ -1,0 +1,14 @@
+== POC: 1 task(s)
+  generate answer email           -> reply and close the email
+  problems: 4
+   - answer email: no measurable metric
+   - answer email: no fallback when unsure
+   - answer email: nobody owns it
+   - answer email: facts not tied to a system
+== SYSTEM: 5 task(s)
+  rule     safety screen          -> send to a person now
+  classify route by intent        -> which queue, auto or person
+  extract  find order or invoice  -> which record to look up
+  lookup   look up status         -> what is true right now
+  generate draft reply            -> what we say to the customer
+  problems: none

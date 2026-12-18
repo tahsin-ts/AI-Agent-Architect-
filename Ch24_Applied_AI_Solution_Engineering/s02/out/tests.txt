@@ -1,0 +1,20 @@
+PASS  data is the same on every run
+PASS  catalog: every retired item has an active successor
+PASS  extract: '- qty N' form
+PASS  extract: skips the Total line
+PASS  clean: quoted chain removed
+PASS  words: plural and '10 way' folded
+PASS  match: size must agree
+PASS  match: retired item found for successor swap
+PASS  price: account price beats list
+PASS  panel: retired item becomes successor
+PASS  panel: response passes the contract
+PASS  panel: same email twice gives the same draft
+PASS  panel: discount ask flagged, price unchanged
+PASS  panel: slow model falls back, never waits
+PASS  contract: bad qty rejected
+PASS  old page quotes the retired item
+PASS  review: a perfect draft is all kept
+PASS  readiness: all checks pass on week 1
+PASS  rollout guard trips when successor links vanish
+19/19 passed

@@ -1,0 +1,6 @@
+320 of 370 quote emails opened, 966 drafted lines
+design                rep waits     stale prices  model cost
+on demand (panel)     1.6 s each    0             $0.36/week
+draft on arrival      0 s           20 lines      $0.42/week
+read on arrival,      0.17 ms       0 lines       $0.42/week
+  price on open

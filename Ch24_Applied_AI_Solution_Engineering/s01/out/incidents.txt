@@ -1,0 +1,8 @@
+incident                     Q5 route   Q6 route
+I1 misspelt safety word      send       person-now
+I2 out-of-office loop        send       drop-auto-reply
+I3 order on another account  send       person
+I4 ERP slow (2.4 s)          send       route
+six auto-replies in a row: Q5 sends 6, Q6 sends 0
+same robot, no header: Q6 sends 1 (one a day)
+I3 with the right account: send

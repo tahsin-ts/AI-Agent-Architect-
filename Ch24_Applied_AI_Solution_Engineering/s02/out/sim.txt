@@ -1,0 +1,4 @@
+design     min/quote  saved h/wk  retired sent
+by hand         22.0           0             0
+old page        15.2          42           346
+panel            7.2          91             0

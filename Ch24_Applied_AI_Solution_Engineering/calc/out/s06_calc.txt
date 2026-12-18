@@ -1,0 +1,25 @@
+One month, 237,120 lookups
+option         top-1 model+fixed  waiting wrong parts     total weeks
+prompt only    29.7%       1,494    3,083     200,034   204,611     1
+RAG            88.9%       2,392    4,110      31,584    38,086     4
+fine-tune      89.1%       4,785    1,028      30,944    36,756     7
+agent          93.9%       8,936   16,697      17,215    42,848     6
+
+Fine-tune: new items it knows, by retrain cadence
+  retrain every 1 week(s): new-item top-1 69%, retrain $18,000/mo, total $45,348
+  retrain every 2 week(s): new-item top-1 58%, retrain $9,000/mo, total $37,984
+  retrain every 4 week(s): new-item top-1 34%, retrain $4,500/mo, total $36,756
+
+RAG first, agent only when RAG is unsure
+  top-1 95.1%  model+fixed 4,270  waiting 7,783  wrong parts 14,056  total 26,110
+
+POC eval set needed to tell RAG (89%) from agent (94%)
+   100 lookups each: gap 5.0 points, 95% band +/- 7.7 points
+   200 lookups each: gap 5.0 points, 95% band +/- 5.4 points
+   400 lookups each: gap 5.0 points, 95% band +/- 3.8 points
+   800 lookups each: gap 5.0 points, 95% band +/- 2.7 points
+
+Scaling the mix (RAG + agent when unsure)
+   1x:   9,120 lookups/day, model $4,270/mo, peak 0.9 lookups/s
+   3x:  27,360 lookups/day, model $12,009/mo, peak 2.8 lookups/s
+  10x:  91,200 lookups/day, model $39,098/mo, peak 9.5 lookups/s

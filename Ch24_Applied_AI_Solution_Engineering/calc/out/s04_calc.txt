@@ -1,0 +1,27 @@
+The vendor's claim
+  11,400 chats x 62% resolved x $5.80 = $40,994
+
+Holdout test (8 weeks)
+  contacts per 100 visitors: with bot 8.00, without 8.60, avoided 0.60
+
+Six-month ledger
+  spend  platform licence             $  24,000
+  spend  model usage                  $   6,900
+  spend  datasheet upkeep (0.5 FTE)   $  31,000
+  spend  integration and fixes        $  34,100
+  spend  total                        $  96,000
+  hidden callbacks after 'resolved'   $   9,429
+  hidden wrong-spec answers           $  31,806
+  value  contacts really avoided      $  10,179  (1,755 contacts)
+  net over six months             $-127,056
+  cost per contact avoided        $   78.20
+
+Next six months
+  option                           build      run   value      net  payback
+  A switch off                         0        0       0        0        -
+  B keep as is                         0  103,135  10,179  -92,956    never
+  C bot for order status only      6,000   29,589   7,125  -28,463    never
+  D order-status page, no bot     12,000    1,200   7,125   -6,075    12 mo
+
+What deflection would make the bot (B) pay?
+  needs 17,782 contacts avoided in six months = 6.08 per 100 visitors; holdout shows 0.60

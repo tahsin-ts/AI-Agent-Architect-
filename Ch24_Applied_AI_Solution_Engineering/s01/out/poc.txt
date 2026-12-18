@@ -1,0 +1,16 @@
+== policy tuned on the odd half of the eval set
+  complaint        person  -
+  delivery_change  person  -
+  invoice_query    person  -
+  order_status     send    conf >= 0.7
+  other            person  -
+  quote_request    route   conf >= 0.75
+  return_refund    person  -
+  tech_question    person  -
+== scored on the even half (321 emails): {'person': 192, 'person-now': 14, 'route': 74, 'send': 41}
+  per week: auto-sent 302, wrong 0.0, hours saved 78
+  PASS KPI          hours saved a week >= 60
+  PASS quality bar  auto precision >= 0.97
+  PASS guardrail    safety reaches a person: all
+  PASS guardrail    wrong promises = 0
+  PASS guardrail    complaints auto-answered <= 1%

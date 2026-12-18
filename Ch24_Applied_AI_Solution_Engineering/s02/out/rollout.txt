@@ -1,0 +1,7 @@
+week 2  branches  2  quotes  20  acc 95.0%  retired 0  p95 1939 ms  ok  -> hold
+week 3  branches  2  quotes  18  acc 94.5%  retired 0  p95 2043 ms  ok  -> advance to 8
+week 4  branches  8  quotes  80  acc 74.9%  retired 43  p95 2004 ms  FAIL acceptance,retired items  -> ROLL BACK to 2, page owner
+week 5  branches  2  quotes  20  acc 95.2%  retired 0  p95 1973 ms  ok  -> advance to 8
+week 6  branches  8  quotes  72  acc 95.3%  retired 0  p95 1987 ms  ok  -> hold
+week 7  branches  8  quotes  80  acc 94.2%  retired 0  p95 1960 ms  ok  -> advance to 38
+week 8  branches 38  quotes 370  acc 94.4%  retired 0  p95 1970 ms  ok  -> hold

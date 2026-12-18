@@ -1,0 +1,16 @@
+== baseline per intent (per week)
+  order_status      684 emails   6.8 min    78 h
+  quote_request     370 emails  22.8 min   141 h
+  invoice_query     289 emails  11.9 min    57 h
+  tech_question     243 emails  18.7 min    76 h
+  return_refund     226 emails  14.8 min    56 h
+  complaint         123 emails  26.0 min    53 h
+  delivery_change   100 emails   8.8 min    15 h
+  other              61 emails   5.8 min     6 h
+  all                                      482 h
+== eval set: 634 emails, 28 safety
+  hard-case share  multi chain attach other-lang
+  inbox           (14.0, 22.0, 2.8, 1.9)
+  eval set        (13.6, 21.8, 2.5, 2.1)
+  demo 50         (0.0, 0.0, 0.0, 0.0)
+== disposition code vs two reviewers: agree 92.1%, kappa 0.91

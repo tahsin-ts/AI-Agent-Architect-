@@ -1,0 +1,25 @@
+Idea scorecard
+idea                value/yr weeks data p(ok)     EV/yr  added  gates
+email triage            310k    20   11  0.90      187k    6.2  pass
+quote drafting          240k    18   10  0.85      121k    5.8  pass
+demand forecast         520k    40    6  0.65      154k    7.0  data blocker: labels; probe 61% < needed 80%
+dispute predictor        45k    10    6  0.65      -17k    3.6  probe 71% < needed 75%
+tech Q&A chatbot        180k    22    7  0.70       25k    3.7  probe 88% < needed 99%; harm 3 with no person in the loop
+route planning          150k     8   12  0.95      106k    5.7  not an AI problem: buy a solver
+contract review          30k    16    3  0.50      -59k    1.8  data blocker: labels; probe 74% < needed 98%; harm 3 with no person in the loop
+
+Two builds within 48 engineer-weeks
+  additive points:  demand forecast + route planning (48 weeks)
+  gates, then EV:   email triage + quote drafting (38 weeks), EV 308k a year
+  HiPPO pick:       demand forecast + tech Q&A chatbot (62 weeks: over budget)
+
+Forecast data probe
+  SKU-weeks of history       7,488,000
+  weeks with a stockout      823,680 (11%), no flag in the data
+  demand under-counted there 60% -> overall 6.6% of demand missing
+  fix first: log stock level per SKU-week (6 weeks of IT) [A]
+
+What would change the pick (EV per year, k)
+  email triage        value -50%:     48k   +50%:    326k
+  quote drafting      value -50%:     19k   +50%:    223k
+  dispute predictor   value -50%:    -31k   +50%:     -2k

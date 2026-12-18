@@ -1,0 +1,8 @@
+pothole photo triage     EV   106,500  pass
+benefit fraud scoring    EV    60,000  blocked: harm 3, no person
+planning letter drafts   EV    68,000  pass
+311 chatbot              EV   -12,000  blocked: harm 3, no person
+bin route planner        EV    49,500  not AI: buy a solver
+tree risk from scans     EV    39,000  blocked: data not ready
+by value alone: benefit fraud scoring, tree risk from scans
+after gates: pothole photo triage, planning letter drafts (22 weeks)

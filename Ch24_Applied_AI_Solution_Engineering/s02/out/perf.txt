@@ -1,0 +1,6 @@
+clean + cut            0.000 ms/quote [M]
+read lines (mock)      0.006 ms/quote [M]
+catalog match          0.199 ms/quote [M]
+account price SQL      0.027 ms/quote [M]
+code path total        0.233 ms/quote [M]
+model call p50 1509 ms, p95 2017 ms, max 2202 ms [A]

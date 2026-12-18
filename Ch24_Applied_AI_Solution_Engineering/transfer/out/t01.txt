@@ -1,0 +1,7 @@
+demo: 40/40 right (100%), routine only
+weekly mix accuracy: 93.3% of 1400 letters
+routine        acc 98.8% low 0.971 -> auto-file
+urgent         acc 94.2% low 0.884 -> person
+two-week-wait  acc 82.5% low 0.747 -> person
+unclear        acc 57.5% low 0.486 -> person
+auto-filed 900/1400 a week; urgent letters reach a person

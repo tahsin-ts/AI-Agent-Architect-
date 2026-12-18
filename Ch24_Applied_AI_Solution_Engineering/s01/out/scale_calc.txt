@@ -1,0 +1,9 @@
+                                         1x       3x      10x
+emails a week                        2100.0   6300.0  21000.0  [D]
+model cost a week, USD                  2.8      8.3     27.7  [S]
+peak emails a minute (9-10am)           1.3      3.8     12.6  [S]
+calls in flight at p95                 0.04     0.12     0.40  [S]
+auto-sent a week                      348.0   1044.0   3480.0  [S]
+wrong auto-sends a week                 2.4      7.3     24.4  [S]
+team email hours left a week          342.0   1026.0   3420.0  [S]
+eval relabel hours a month              4.0      4.0      4.0  [S]

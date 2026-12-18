@@ -1,0 +1,4 @@
+bug : threshold 0.55  eval precision 0.974 (n=152)  fresh week 0.966 (n=581)
+      wrong intent in sends, fresh week: 20
+fix : threshold 0.7  test precision 0.986 (n=72)  fresh week 0.983 (n=530)
+      wrong intent in sends, fresh week: 9

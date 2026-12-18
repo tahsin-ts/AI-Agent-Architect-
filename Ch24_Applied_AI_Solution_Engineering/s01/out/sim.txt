@@ -1,0 +1,6 @@
+design          h/wk auto/wk   prec  wrong safety compl% $model
+no AI              0       0 100.0%      0      0   0.0%      0
+POC auto-send     38    1213  79.6%   2972      8  11.7%     33
+assist only       92       0 100.0%      0      0   0.0%     33
+gated (Q5)        79     336 100.0%      0      0   0.0%     33
+gated + rules    140     348  99.3%     29      0   0.0%     33

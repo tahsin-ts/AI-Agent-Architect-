@@ -1,0 +1,26 @@
+Month by month
+month  dashboard   true wrong/mo new words
+Jan        99.9%  99.3%       10      0.4%
+Feb        99.9%  99.1%       13      0.6%
+Mar        99.8%  98.1%       28      3.1%
+Apr        99.7%  96.4%       54      6.8%
+May        99.6%  95.2%       72      8.2%
+Jun        99.5%  94.0%       90      9.5%
+
+Weekly audit: sample auto-sent emails, two people label
+ sample  alarm at  catches 95% hours/wk
+     25  >1 wrong        35.8%      0.6
+     50  >1 wrong        72.1%      1.2
+    100  >2 wrong        88.2%      2.5
+    200  >4 wrong        97.4%      5.0
+
+Time to notice a drop to 95% precision
+  audit of  25/week: 2.8 weeks
+  audit of  50/week: 1.4 weeks
+  audit of 100/week: 1.1 weeks
+  complaints dashboard: 99.9% -> 99.5% in six months, a 0.4-point move nobody alarms on
+  new-word monitor (alarm above 2%): fires in Mar
+
+Releasing model v2
+  A/B on queue accuracy 91% -> 94%: 1208 drafts per arm = 1.8 weeks at 50/50
+  shadow first: v2 labels every email, sends nothing, 1 week, 2,100 emails compared with v1

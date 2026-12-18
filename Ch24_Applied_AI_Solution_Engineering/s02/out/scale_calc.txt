@@ -1,0 +1,6 @@
+                                          1x        3x       10x
+quotes a week                          370.0    1110.0    3700.0  [D]
+model cost a week, USD                  0.42       1.3       4.2  [S]
+drafts in flight at peak                0.01      0.02      0.08  [S]
+match ms/quote, 48k SKUs, scan         333.9     333.9     333.9  [S]
+rep hours saved a week                  91.3     273.8     912.7  [S]

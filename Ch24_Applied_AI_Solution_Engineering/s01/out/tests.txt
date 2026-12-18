@@ -1,0 +1,20 @@
+PASS  spec: POC task fails all four checks
+PASS  spec: system design passes
+PASS  eval set has every safety email from weeks 1-4
+PASS  eval set covers all 8 intents
+PASS  kappa of identical labels is 1
+PASS  wilson bound below raw rate
+PASS  wilson: 30/30 cannot prove 0.97
+PASS  quoted chain removed
+PASS  reply uses ERP facts only
+PASS  no ERP record -> no reply
+PASS  safety always goes to a person now
+PASS  misspelt 'gass' caught in production
+PASS  Q5: all five requirements pass on held-out half
+PASS  Q5: no wrong sends on held-out half
+PASS  prod: second send in a thread is held
+PASS  prod: auto-reply dropped
+PASS  prod: other account never answered
+PASS  prod: slow ERP routes to a person
+PASS  classifier is deterministic
+19/19 passed

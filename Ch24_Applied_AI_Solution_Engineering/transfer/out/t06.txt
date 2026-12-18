@@ -1,0 +1,7 @@
+prompt only              right 42.0%  model $    99  wrong $125,280  total $125,379  1 wk
+RAG over the fact table  right 90.0%  model $   234  wrong $ 21,600  total $ 21,834  4 wk
+fine-tune monthly        right 83.7%  model $   126  wrong $ 35,165  total $ 35,291  7 wk
+agent with tools         right 94.0%  model $   882  wrong $ 12,960  total $ 13,842  6 wk
+cheapest in total: agent with tools
+check: RAG alone 90.1% (matches the table)
+mix: right 95.8%, model $393, total $9,378

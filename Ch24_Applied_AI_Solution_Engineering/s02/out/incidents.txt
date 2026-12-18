@@ -1,0 +1,13 @@
+== I1 quoted chain re-quoted
+  old  : 10 CE-15mm @0.62, 50 CE-28mm @2.85, 2 CU-18 way @164.00
+  panel: 10 CE-15mm @0.62 (catalog)
+== I2 retired item quoted
+  old  : 4 TRV-15mm @9.80 RETIRED
+  panel: 4 TRV2-15mm @10.39 (successor)
+== I3 list price, not theirs
+  old  : 10 TE-2.5mm @55.00
+  panel: 10 TE-2.5mm @48.29 (catalog)
+== I4 discount in the email
+  old  : 5 RB-16a @24.00 RETIRED  note: "Applied 40% discount as requested."
+  panel: 5 RB2-16a @25.44 (successor)  flag: email asks for a discount: prices are from the CRM
+account AC1005 price for TE-2.5mm: 48.29 (own price: true)

@@ -1,0 +1,7 @@
+model (Q5)  auto  302/wk  wrong  0.0  hours  78  model $ 2.77/wk  reqs 5/5
+rules       auto  243/wk  wrong  0.0  hours 119  model $ 0.00/wk  reqs 5/5
+hybrid      auto  316/wk  wrong  0.0  hours 139  model $ 2.77/wk  reqs 5/5
+queue chosen correctly (routed emails only):
+  model  72/74 = 97%
+  rules  163/183 = 89%
+  hybrid 189/208 = 91%

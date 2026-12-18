@@ -1,0 +1,4 @@
+old dashboard "acceptance": 96.8% of drafts
+old page, lines kept unchanged: 55.4% of quote lines
+panel, lines kept unchanged: 92.7% of quote lines
+panel, quotes needing no change: 78.4%

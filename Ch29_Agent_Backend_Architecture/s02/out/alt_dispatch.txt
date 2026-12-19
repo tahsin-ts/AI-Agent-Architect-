@@ -1,0 +1,12 @@
+Dispatcher, rehearsal: 7717 jobs | done 7717 | dead 0 | posted twice 0 | lost 0 | live p95 1.0 s | small accounts p95 0.0 min | 429s 0.0% | last batch start 60 min | host crashes 2
+   PASS  R1 No journal posted twice (guardrail)
+   PASS  R2 No job or callback lost (guardrail)
+   PASS  R3 Live questions start within 20 s, p95 (bar)
+   PASS  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   PASS  R5 At most 1% of model calls refused (429) (bar)
+Dispatcher, month-end pilot: 7717 jobs | done 7714 | dead 3 | posted twice 0 | lost 0 | live p95 1.2 s | small accounts p95 0.8 min | 429s 0.0% | last batch start 73 min | host crashes 11
+   PASS  R1 No journal posted twice (guardrail)
+   PASS  R2 No job or callback lost (guardrail)
+   PASS  R3 Live questions start within 20 s, p95 (bar)
+   PASS  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   PASS  R5 At most 1% of model calls refused (429) (bar)

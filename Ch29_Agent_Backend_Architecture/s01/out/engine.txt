@@ -1,0 +1,12 @@
+work: waiting
+resume v4: 200
+crash after the payment call, before it was saved
+payments so far: 1
+recovered: ['run_000001']
+payments now: 1 | duplicates: {}
+audit: {'tenant': 't07', 'run_id': 'run_000001', 'step_n': 4, 'tool_key': 'run_000001:4:1', 'status': 'ok'}
+step 1 extract
+step 2 match_po
+step 3 approve
+step 4 pay
+step 5 finish

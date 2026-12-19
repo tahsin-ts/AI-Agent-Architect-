@@ -1,0 +1,4 @@
+claim order: 1:BigFirm, 7:SmallFirm, 2:BigFirm
+job 1 re-claimed by w2 with fence 2
+w1 finishes late: refused
+w2 finishes:      saved

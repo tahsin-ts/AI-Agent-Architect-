@@ -1,0 +1,4 @@
+accounts 30, sample invoices 600, need approval 145 (24%)
+example body: {"invoice": "T01-INV-00000", "supplier": "Elm Street Print", "amount": 1773.08, "po": "PO-21368"}
+tables: runs, steps, messages, tool_calls, idem_keys
+queries: q_claim, q_key, q_run, q_resume, q_stuck, q_audit

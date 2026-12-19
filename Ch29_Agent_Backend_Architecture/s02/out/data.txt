@@ -1,0 +1,3 @@
+accounts 40, jobs 7717: large accounts 5000, small 1520, live questions 1197
+model steps 30534 (borealis 29%), first job {"id":1,"tenant":"t11","lane":0,"submit":0,"steps":[{"provider":"atlas","ms":2847}]}
+queries: q_fifo_pick, q_fifo_take, q_pick, q_take, q_busy, q_idle, q_beat, q_save, q_done, q_retry, q_park, q_dead, q_expired, q_stale

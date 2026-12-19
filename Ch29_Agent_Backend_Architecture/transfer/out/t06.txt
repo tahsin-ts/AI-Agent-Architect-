@@ -1,0 +1,6 @@
+summary to 4: Bill up: roaming in Spain on plan Talk 20
+5 agent: Roaming in Spain added 41.20
+6 user: Can you remove it?
+7 agent: I can offer a one-off credit of 20.00
+timestamps shared by two messages: 1
+rows written for 7 turns: 7

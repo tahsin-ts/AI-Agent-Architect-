@@ -1,0 +1,55 @@
+== Expenses beta on the proposed platform (3 weeks) [M]
+  runs                                                   21,600
+  tool calls                                            412,000
+    made with the shared admin service account          412,000
+  tool calls whose account id came from the model       412,000
+    that read another account's data                          2
+  log lines holding a user's session token               38,400
+  customer API keys found in prompts or transcripts           6
+  runs failed: session token expired while waiting        1,180
+  Payroll tool slowdown: minutes Expenses runs queued        47
+
+== If one credential leaks [D]
+  shared admin service account       accounts 4,200  every account in 3 products    until someone rotates it
+  user session token in a log        accounts     1  one user, one account          1 h
+  customer API key in a transcript   accounts     1  one account, all its scopes    until the customer rotates it
+  run token (design)                 accounts     1  one run's tools, one account   15 min
+
+== Request path, p95 ms [A]
+  plan    4 + 8 + 60               = 72 ms  (3 hops)
+  design  4 + 6 + 3 + 5 + 60       = 78 ms  (5 hops)
+  design adds 6 ms to a tool call; a model step takes 2,000 to 8,000 ms
+
+== One slow Payroll tool and a shared pool, pay day [D]
+  normal pay day           run slots busy    46 of 64 shared
+  Payroll tool times out   run slots busy   192 of 64 shared  -> every product queues
+  with a pool per product (bulkheads):
+    Ledger    slots  32  busy    18  ok
+    Payroll   slots  24  busy   163  -> only Payroll queues
+    Expenses  slots  16  busy    10  ok
+  Payroll with a circuit breaker open (fail in 0.2 s, park the run): busy 14
+
+== Sign-in and token checks at the peak [D]
+  tool calls a second (all products)        9.4
+  token exchanges a second                 1.74   (one per run, plus a refresh every 15 min)
+  signature checks with cached keys: ~0.05 ms each [A]; key fetch once an hour per host
+  a run waiting 14 days outlives 336 session tokens; it needs its own grant
+
+== Removed user, cached permissions [D]
+  refresh trusts a cache for    24 h: worst    24 h, average 12.00 h,  3,720 user-hours a month
+  refresh trusts a cache for     1 h: worst     1 h, average  0.50 h,    155 user-hours a month
+  refresh trusts a cache for  0.25 h: worst  0.25 h, average  0.12 h,     39 user-hours a month
+
+== Platform or three backends [A]
+                                      platform   3 backends  shared kit
+  Build now (engineer-weeks)                34            0          12
+  Run each year (engineer-weeks)            40           78          54
+  Fix one security rule                   once  three times three times
+  A platform outage stops            all three          one         one
+
+== Scale [D]
+    x   runs/day  tool calls/s  exchanges/s  run slots, pay day
+    1     45,200           9.4         1.74                  59
+    3    135,600          28.2         5.21                 178
+   10    452,000          94.2        17.35                 593
+  (run slots include 30% headroom [A])

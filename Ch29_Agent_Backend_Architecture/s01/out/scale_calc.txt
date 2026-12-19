@@ -1,0 +1,8 @@
+                                      1x        3x       10x
+Runs a day                        25,200    75,600   252,000
+Runs a minute, busiest hour         52.5       158       525
+Runs in flight, busiest hour        13.1      39.4       131
+Worker hosts (50 slots)              1.0       1.0       3.0
+DB writes a second, peak            16.1      48.3       161
+Storage a month (GB)                 4.5      13.6      45.4
+Model cost a day ($)                 101       302     1,008

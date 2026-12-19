@@ -1,0 +1,8 @@
+1 POST  key=inv-412      (201, {'run_id': 'run_000001', 'status': 'queued', 'version': 1})
+2 retry same key, body   (200, {'run_id': 'run_000001', 'status': 'queued', 'version': 1, 'wait_for': None, 'steps': []})
+3 same key, new amount   (409, {'error': 'key already used with another body'})
+4 same key, other acct   (201, {'run_id': 'run_000002', 'status': 'queued', 'version': 1})
+5 no key                 (400, {'error': 'Idempotency-Key header required'})
+6 GET from other acct    (404, {'error': 'no such run'})
+7 resume v2              (200, {'run_id': 'run_000001', 'status': 'queued'})
+8 resume again (2nd tap) (409, {'error': 'run is queued, not waiting'})

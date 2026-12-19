@@ -1,0 +1,57 @@
+== Pilot review (plan as proposed, 6 accounts, 2 weeks) [M]
+  watch sessions                                  3,214
+  sessions with a reconnect                       1,187
+    of which text missing after it                  402
+  approval needed while watching                    611
+    approval button never appeared                   58
+    of those runs still waiting next day             41
+  users behind a proxy that blocks WebSocket        233
+    of which saw no progress at all                 233
+  streams closed by the 60 s idle timeout           905
+  API pod restarts (deploys)                          9
+    connections dropped per restart, avg          1,420
+  text missing after a reconnect: 12.5% of sessions
+  approvals that never appeared: 9.5%
+
+== Peak hour, full launch [D]
+  runs open on screen                     5,390
+  plan: polls a second                    5,390   (112 Mbit/s, the whole run each time)
+  plan: socket messages a second         72,765   (one per token)
+  design: token batches a second         24,255   (every 100 ms)
+  design: state events a second           624.1
+  design: stream bandwidth                 43.8 Mbit/s
+  gateway nodes (20,000 streams, 50% headroom)   2
+  gateway memory for open streams          0.26 GB
+
+== Reconnect storm after a deploy [D]
+  plan: one API pod, all at once                 1,420 reconnects/s
+  launch: one node (2,695), all at once          2,695 reconnects/s
+  launch: same, retry spread over 30 s              90 reconnects/s
+  launch: drain a node over 2 min                   22 reconnects/s
+
+== Resume window [D]
+  events kept for 24 h: 2.43 GB (state events plus 100 ms text batches)
+
+== Replay of the pilot through the design [S]
+  text missing after a reconnect       plan   402   design     0
+  approval button never appeared       plan    58   design     0
+  users with no progress (proxy)       plan   233   design     0
+  closed by the idle timeout           plan   905   design     0
+  dropped streams that resumed         plan     0   design 1,187
+
+== Polling done well (the alternative) [D]
+  every 1 s           5,390 req/s     112 Mbit/s   words appear in chunks up to 1 s apart
+  every 2 s + ETag    2,695 req/s      24 Mbit/s   words appear in chunks up to 2 s apart
+  every 5 s + ETag    1,078 req/s      14 Mbit/s   words appear in chunks up to 5 s apart
+
+== Buffering: the stream that froze [D]
+  proxy buffer 4,096 bytes, flushed only when full
+  while the model writes: an event waits up to 1.9 s
+  during a tool call:     an event waits up to 161 s
+  with buffering off for the stream path: 0 s (sent at once)
+
+== Scale [D]
+    x  runs open  nodes   events/s   Mbit/s  resume GB  polls/s if 1 s
+    1      5,390      2     24,879       44        2.4           5,390
+    3     16,170      2     74,637      131        7.3          16,170
+   10     53,900      5    248,791      438       24.3          53,900

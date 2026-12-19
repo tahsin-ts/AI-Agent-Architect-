@@ -1,0 +1,3 @@
+extract {"invoice": "T01-INV-00001", "supplier": "Arden Paper", "amount": 7200.0, "po": "PO-12345"}
+match_po {"po": "PO-12345", "amount": 7200.0}
+approve {}

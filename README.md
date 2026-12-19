@@ -19,6 +19,7 @@ Each folder holds one chapter's code: the listings printed in the book in full, 
 | Ch24_Applied_AI_Solution_Engineering | 24 |
 | Ch25_Industry-Specific_GenAI_Solutions | 25 |
 | Ch27_Multimodal_GenAI_and_Enterprise_Integration_Architecture | 27 (27.3) |
+| Ch29_Agent_Backend_Architecture | 29 |
 | Ch48_Designing_a_Multi-Agent_Data_Analysis_Platform | 48 |
 | Ch55_Designing_a_Multimodal_AI_Assistant_Platform | 55 |
 | Ch88_Agentic_Web_Engineering | 88 |

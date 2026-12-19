@@ -1,0 +1,6 @@
+token tools: ['read_rota', 'swap_shift']
+read_rota      {}              -> 200 read_rota on W4 for amira
+approve_leave  {}              -> 403 approve_leave not granted
+read_rota      {'ward': 'W9'}  -> 403 other ward
+swap_shift     {}              -> 401 expired
+edited token   -> 401 bad signature

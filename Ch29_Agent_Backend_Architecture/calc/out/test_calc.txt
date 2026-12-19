@@ -1,0 +1,18 @@
+PASS  S03 batching sends fewer messages than one per token
+PASS  S03 spreading reconnects over 30 s cuts the storm 30x
+PASS  S03 a buffered event waits longer during a tool call
+PASS  S03 at least two gateway nodes at every scale
+PASS  S04 a leaked admin account exposes every account in 3 products
+PASS  S04 a run token exposes one account
+PASS  S04 a slow Payroll tool overfills the shared pool
+PASS  S04 with bulkheads only Payroll is over its slots
+PASS  S04 a shorter permission cache shortens the worst case
+PASS  S05 the handler as built posts some changes twice
+PASS  S05 dedupe on event id still posts some twice
+PASS  S05 dedupe on (record, version) posts nothing twice
+PASS  S05 the replay is the same every run
+PASS  S06 rewriting the whole session grows with turns squared
+PASS  S06 the redesign keeps less than a third of today's growth
+PASS  S06 sorting by time restores some runs in the wrong order
+
+16/16 checks pass

@@ -1,0 +1,40 @@
+== Thirteen weeks of webhooks, 40 accounts [M]
+  events sent by providers: 363,818 (bank 236,600, ERP 127,218)
+  ERP catch-up bursts: day 30: 48,000 in 10 min, day 68: 52,000 in 10 min
+
+== Replay: agent run inside the webhook handler [S]
+  delivery attempts          373,626   (1.03 per event)
+  changes posted twice+        7,363   (7,485 extra journals)
+  events never processed           9
+  older update applied last      682
+  finance time to reverse the extra journals: 3,742 h (30 min each [A])
+
+== Replay: inbox design [S]
+  dedupe on the provider's event id    posted twice  3,822   rows stored 367,640
+  dedupe on (record, version)          posted twice      0   rows stored 363,818
+  events never processed: 0 (each is stored before the 2xx; the nightly pull finds any the provider dropped)
+  older update applied last: 0 (version checked before apply)
+  time to answer the provider: ~40 ms (verify, insert, 2xx) [A]
+
+== A catch-up burst through the inbox [D]
+  52,000 events stored in 10 min: 87 inserts/s
+  48 agent workers drain 6.9 runs/s: queue empty after 126 min; nothing refused
+  with 144 workers (3x): 42 min
+
+== Polling instead of webhooks [A]
+  every   60 s: 4,032,000 API calls a day, news up to 1 min late
+  every  300 s:   806,400 API calls a day, news up to 5 min late
+  every  900 s:   268,800 API calls a day, news up to 15 min late
+
+== Options for the next quarter [A]
+                                         build  extra journals  finance h  API calls/day   late
+  as built (agent in the handler)          0 wk           7,485      3,742              0    0 s
+  A poll every 5 min, no webhooks          3 wk               0          0        806,400  5 min
+  B inbox, dedupe on event id              4 wk           3,822      1,911              0   ~2 s
+  C inbox, dedupe on (record, version)     5 wk               0          0              0   ~2 s
+  (extra journals and finance hours per 13 weeks; build in engineer-weeks)
+
+== Scale [D]
+   1x  peak       5 webhooks/s   inbox rows/day     140,000   workers    48
+   3x  peak      15 webhooks/s   inbox rows/day     420,000   workers   133
+  10x  peak      49 webhooks/s   inbox rows/day   1,400,000   workers   442

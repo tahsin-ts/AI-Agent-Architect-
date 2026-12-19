@@ -1,0 +1,12 @@
+Q5, rehearsal: 7717 jobs | done 7717 | dead 0 | posted twice 0 | lost 0 | live p95 1.1 s | small accounts p95 0.0 min | 429s 0.0% | last batch start 60 min | host crashes 2
+   PASS  R1 No journal posted twice (guardrail)
+   PASS  R2 No job or callback lost (guardrail)
+   PASS  R3 Live questions start within 20 s, p95 (bar)
+   PASS  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   PASS  R5 At most 1% of model calls refused (429) (bar)
+Q5, month-end pilot: 7717 jobs | done 7711 | dead 0 | posted twice 114 | lost 35 | live p95 3.5 s | small accounts p95 0.5 min | 429s 0.0% | last batch start 98 min | host crashes 410
+   FAIL  R1 No journal posted twice (guardrail)
+   FAIL  R2 No job or callback lost (guardrail)
+   PASS  R3 Live questions start within 20 s, p95 (bar)
+   PASS  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   PASS  R5 At most 1% of model calls refused (429) (bar)

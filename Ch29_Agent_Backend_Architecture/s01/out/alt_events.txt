@@ -1,0 +1,9 @@
+Event log, fault set: 400 invoices | right outcome 100.0% | paid twice 0 | lost 0 | stuck 0 | bad approvals 0 | p95 wait 0.08 s | traced 100%
+   PASS  R1 No invoice paid twice (guardrail)
+   PASS  R2 No run lost, none stuck over 7 days (guardrail)
+   PASS  R3 Each approval applied once, by a person (bar)
+   PASS  R4 API answers within 0.3 s at p95 (bar)
+   PASS  R5 Every payment traced to run, step, approval (bar)
+events stored: 2145 for 400 invoices
+rebuild one run's state: 0.013 ms [M]
+'how many runs wait for a person?' 0, by folding every run: 5.8 ms [M]

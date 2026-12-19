@@ -1,0 +1,7 @@
+pub/sub only, received: 1, 5
+with a log, reconnect after id 1:
+  state: waiting for dispatcher · needs your approval
+  id: 2 text: Van 3 takes the north loop
+  id: 3 text: Van 5 takes the river side
+  id: 4 ask: Swap two drops to van 5?
+  id: 5 stage: waiting for dispatcher

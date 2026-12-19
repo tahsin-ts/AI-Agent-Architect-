@@ -1,0 +1,12 @@
+I1 a huge scan blocks a host's event loop for 90 s
+  Rebuilt pool (Q5)      journals posted twice 121
+  Production pool (Q6)   journals posted twice 0
+I2 three jobs crash whichever worker runs them
+  Rebuilt pool (Q5)      host crashes 513, never finished 3, dead-lettered none
+  Production pool (Q6)   host crashes 11, never finished 0, dead-lettered 2901 (failed 3 attempts), 4101 (failed 3 attempts), 5301 (failed 3 attempts)
+I3 borealis answers 4x slower from minute 15 to 45
+  Rebuilt pool (Q5)      at 30 min: atlas permits in use 6/32, slots waiting for borealis 42; last batch job started at 75 min
+  Production pool (Q6)   at 30 min: atlas permits in use 32/32, slots waiting for borealis 0; last batch job started at 69 min
+I4 t07's callback endpoint is down from minute 10 to 40
+  Rebuilt pool (Q5)      callbacks lost 29
+  Production pool (Q6)   callbacks lost 0; 30 retried and delivered, the last at minute 48

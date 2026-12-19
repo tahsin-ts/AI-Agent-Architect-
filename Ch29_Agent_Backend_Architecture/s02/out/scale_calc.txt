@@ -1,0 +1,7 @@
+                                     1x         3x        10x
+Jobs at month-end               270,095    810,285  2,700,950
+Model calls                   1,068,690  3,206,070 10,686,900
+Permits for a 2-hour close          742      2,226      7,421
+Worker hosts (8 slots)              121        362      1,206
+Queue writes a second               445      1,336      4,453
+Queue rows a month (k)              540      1,621      5,402

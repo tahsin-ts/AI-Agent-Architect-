@@ -1,0 +1,18 @@
+Load test: 300 jobs | done 300 | dead 0 | posted twice 15 | lost 0 | live p95 0.0 s | small accounts p95 0.0 min | 429s 57.4% | last batch start 2 min | host crashes 0
+   FAIL  R1 No journal posted twice (guardrail)
+   PASS  R2 No job or callback lost (guardrail)
+   PASS  R3 Live questions start within 20 s, p95 (bar)
+   PASS  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   FAIL  R5 At most 1% of model calls refused (429) (bar)
+Rehearsal: 7717 jobs | done 7717 | dead 0 | posted twice 192 | lost 0 | live p95 1891.9 s | small accounts p95 33.0 min | 429s 61.4% | last batch start 60 min | host crashes 2
+   FAIL  R1 No journal posted twice (guardrail)
+   PASS  R2 No job or callback lost (guardrail)
+   FAIL  R3 Live questions start within 20 s, p95 (bar)
+   FAIL  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   FAIL  R5 At most 1% of model calls refused (429) (bar)
+Month-end pilot: 7717 jobs | done 7714 | dead 0 | posted twice 189 | lost 5 | live p95 3739.3 s | small accounts p95 64.1 min | 429s 75.0% | last batch start 89 min | host crashes 21
+   FAIL  R1 No journal posted twice (guardrail)
+   FAIL  R2 No job or callback lost (guardrail)
+   FAIL  R3 Live questions start within 20 s, p95 (bar)
+   FAIL  R4 Small accounts' jobs start within 5 min, p95 (bar)
+   FAIL  R5 At most 1% of model calls refused (429) (bar)

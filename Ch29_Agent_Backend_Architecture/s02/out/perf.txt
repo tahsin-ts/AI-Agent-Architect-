@@ -1,0 +1,6 @@
+SQL claim (q_pick + q_take)        613.0 µs
+heartbeat (q_beat)                 4.6 µs
+save a step (q_save)               2.9 µs
+finish (q_done)                    7.5 µs
+dispatcher claim                   22.5 µs
+dispatcher rebuild after a restart  4717 jobs in 4.0 ms

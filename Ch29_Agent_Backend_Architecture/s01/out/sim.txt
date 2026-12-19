@@ -1,0 +1,6 @@
+pilot replay: 5400 invoices, 30 accounts, 2 weeks
+design                      right  twice   £ twice  lost stuck bad ap   h/wk
+Plan as proposed            92.4%    510 3,989,806   408     2    257      8
+Rebuilt service (Q5)        99.1%     71   238,191     0    33    177    215
+Event log (5.8)            100.0%      0         0     0     0      0    248
+Production service (Q6)    100.0%      0         0     0     0      0    248

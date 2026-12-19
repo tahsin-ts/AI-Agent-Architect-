@@ -1,0 +1,22 @@
+PASS  claim takes the least busy account first
+PASS  live lane is claimed before batch
+PASS  a leased job is not claimed twice
+PASS  heartbeat extends the lease
+PASS  expired lease goes back to the queue
+PASS  new claim gets a higher fence
+PASS  old holder cannot save (fenced out)
+PASS  old holder cannot finish
+PASS  parking does not use up an attempt
+PASS  no claim when the job's provider has no permit
+PASS  permits stop at the cap
+PASS  releasing twice frees only one permit
+PASS  backoff stays under its cap
+PASS  backoff has jitter
+PASS  dispatcher alternates accounts
+PASS  dispatcher rebuild finds ready jobs
+PASS  same workload every run (seeded)
+PASS  production pool passes the rehearsal
+PASS  production pool: pilot, no double post, nothing lost
+PASS  production pool: poison jobs dead-lettered
+
+20/20 checks pass

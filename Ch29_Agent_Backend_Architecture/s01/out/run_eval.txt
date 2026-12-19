@@ -1,0 +1,18 @@
+Own test: 25 invoices | right outcome 100.0% | paid twice 0 | lost 0 | stuck 0 | bad approvals 0 | p95 wait 27.88 s | traced 0%
+   PASS  R1 No invoice paid twice (guardrail)
+   PASS  R2 No run lost, none stuck over 7 days (guardrail)
+   PASS  R3 Each approval applied once, by a person (bar)
+   FAIL  R4 API answers within 0.3 s at p95 (bar)
+   FAIL  R5 Every payment traced to run, step, approval (bar)
+Fault set: 400 invoices | right outcome 94.5% | paid twice 130 | lost 22 | stuck 0 | bad approvals 22 | p95 wait 24.18 s | traced 0%
+   FAIL  R1 No invoice paid twice (guardrail)
+   FAIL  R2 No run lost, none stuck over 7 days (guardrail)
+   FAIL  R3 Each approval applied once, by a person (bar)
+   FAIL  R4 API answers within 0.3 s at p95 (bar)
+   FAIL  R5 Every payment traced to run, step, approval (bar)
+Pilot replay: 5400 invoices | right outcome 92.4% | paid twice 510 | lost 408 | stuck 2 | bad approvals 257 | p95 wait 23.79 s | traced 0%
+   FAIL  R1 No invoice paid twice (guardrail)
+   FAIL  R2 No run lost, none stuck over 7 days (guardrail)
+   FAIL  R3 Each approval applied once, by a person (bar)
+   FAIL  R4 API answers within 0.3 s at p95 (bar)
+   FAIL  R5 Every payment traced to run, step, approval (bar)

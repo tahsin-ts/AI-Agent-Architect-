@@ -1,0 +1,12 @@
+I1 payment reply lost, worker retries the step
+  Rebuilt service (Q5)     outcome paid     payments 2 approvals 0 by-scanner 0 keys ['run_000001:3:1', 'run_000001:3:2']
+  Production service (Q6)  outcome paid     payments 1 approvals 0 by-scanner 0 keys ['run_000001:3']
+I2 mail scanner opens the approval link first
+  Rebuilt service (Q5)     outcome paid     payments 1 approvals 1 by-scanner 1 keys ['run_000001:4:1']
+  Production service (Q6)  outcome rejected payments 0 approvals 1 by-scanner 0 keys []
+I3 approver on leave for 12 days
+  Rebuilt service (Q5)     outcome waiting  payments 0 approvals 0 by-scanner 0 keys []
+  Production service (Q6)  outcome paid     payments 1 approvals 1 by-scanner 0 keys ['run_000001:4']
+I4 client re-serialises its retry; clerk re-enters
+  Rebuilt service (Q5)     outcome paid     payments 2 approvals 0 by-scanner 0 keys ['run_000001:3:1', 'run_000002:3:1']
+  Production service (Q6)  outcome paid     payments 1 approvals 0 by-scanner 0 keys ['run_000001:3']

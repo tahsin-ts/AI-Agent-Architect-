@@ -1,0 +1,6 @@
+converted to ms twice: lease = 60000000 ms
+  unit test: beat ok true, lease ends at 1000.0 min after a claim at 0
+  drill: lost 16; still leased: job 1991 by h2/5 until minute 1020; job 5712 by h2/4 until minute 1020; job 2026 by h2/6 until minute 1020
+seconds turned into ms once: lease = 60000 ms
+  unit test: beat ok true, lease ends at 1.0 min after a claim at 0
+  drill: lost 0; still leased: none

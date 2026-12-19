@@ -1,0 +1,17 @@
+check_then_insert one after another runs created: 1
+    run_A: SELECT key -> None
+    run_A: INSERT run and key
+    run_B: SELECT key -> run_A
+check_then_insert interleaved       runs created: 2
+    run_A: SELECT key -> None
+    run_B: SELECT key -> None
+    run_A: INSERT run and key
+    run_B: INSERT run and key
+claim_first       one after another runs created: 1
+    run_A: INSERT key ON CONFLICT -> rows 1
+    run_A: INSERT run
+    run_B: INSERT key ON CONFLICT -> rows 0
+claim_first       interleaved       runs created: 1
+    run_A: INSERT key ON CONFLICT -> rows 1
+    run_B: INSERT key ON CONFLICT -> rows 0
+    run_A: INSERT run

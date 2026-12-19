@@ -1,0 +1,5 @@
+v2 arrives first: 200 (['O-17 v2'], [])
+then v1, v2 again, v3, a forged v3: [200, 200, 200, 401]
+applied, skipped: (['O-17 v3'], ['O-17 v1'])
+order now: [('O-17', 3, 'shipped')]
+inbox rows: 3

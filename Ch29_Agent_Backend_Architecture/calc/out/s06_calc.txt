@@ -1,0 +1,45 @@
+== The transcripts table today [M]
+  size 1.8 TB, growing 140 GB a month
+  tool outputs (ERP pages, PDF text)           61%
+  system prompt and tool list, every turn      18%
+  model messages                               12%
+  metadata and indexes                          6%
+  user messages                                 3%
+
+== Bytes a month: kept versus written [D]
+  chat sessions: new content 33 GB, written 0.6 TB (19.5x, whole blob each turn)
+  batch runs:    new content 77 GB, written 214 GB (2.8x)
+  a 120-turn session is a 1.08 MB blob; loading it takes 0.9 s, and every turn rewrites it
+
+== The redesign, per month [D]
+  database rows (messages, steps, metadata)    29.4 GB
+  object storage (tool outputs, deduped, compressed)  12.8 GB
+  prompts and tool lists: stored once per version, ~0 GB
+  written per turn: only the new rows (9 KB), not the whole session
+  resume a 120-turn session: summary + last 20 turns, 180 KB, 150 ms
+
+== Storage cost a month, after 3 years [D]
+  as today: 6.8 TB on database disks, £4,104 a month
+  redesign: £334 a month (old partitions compressed; old blobs archived)
+
+== Keeping and deleting [D]
+  payment decisions (who approved, what was paid, evidence hash): keep 7 years
+  personal data in tool outputs: erase within 30 days of a request
+  as today: erasing one person = rewrite every blob that mentions them;
+    a scan of 1.8 TB at 400 MB/s takes 1.2 h per request
+  redesign: personal fields in their own table, keyed by person; blobs per tenant encrypted, key deleted to erase a tenant
+
+== Restoring a run from its checkpoint [S]
+  runs with two steps in the same millisecond: 593 of 20,000 (3.0%)
+  restored in the wrong order when sorted by time: 280 (1.40%)
+  sorted by step number: 0
+
+== Three options [A]
+  Rework in Postgres        10 engineer-weeks  risk low     keeps SQL, joins, one backup
+  Document database         16 engineer-weeks  risk medium  second database to run
+  Event store + objects     22 engineer-weeks  risk high    replays, but new skills
+
+== Scale [D]
+   1x  growth as today    140 GB/month   redesign db    29 GB + objects   13 GB   writes/s at peak      8
+   3x  growth as today    420 GB/month   redesign db    88 GB + objects   38 GB   writes/s at peak     25
+  10x  growth as today  1,400 GB/month   redesign db   294 GB + objects  128 GB   writes/s at peak     82

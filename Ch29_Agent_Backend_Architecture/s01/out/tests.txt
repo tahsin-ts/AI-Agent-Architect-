@@ -1,0 +1,20 @@
+PASS  schema_has_five_tables
+PASS  missing_key_is_400
+PASS  bad_body_is_422
+PASS  retry_returns_same_run
+PASS  same_key_other_body_is_409
+PASS  keys_are_per_account
+PASS  other_account_gets_404
+PASS  second_tap_is_409_and_applied_once
+PASS  crash_then_recover_pays_once
+PASS  plan_fails_guardrails_on_fault_set
+PASS  q5_passes_fault_set
+PASS  q5_fails_pilot_replay
+PASS  i1_stable_key_pays_once
+PASS  i2_scanner_cannot_approve
+PASS  i3_backup_approves_after_72h
+PASS  i4_reserialised_body_same_hash
+PASS  production_passes_pilot_replay
+PASS  check_then_insert_race_found
+PASS  event_log_passes_fault_set
+19/19 checks passed

@@ -1,0 +1,5 @@
+design                   twice  lost  live p95  small p95   429s  crashes  rework h
+Plan as proposed           189     5  3739.3 s   64.1 min  75.0%       21        96
+Rebuilt pool (Q5)          114    35     3.5 s    0.5 min   0.0%      410        66
+Dispatcher (5.8)             0     0     1.2 s    0.8 min   0.0%       11         0
+Production pool (Q6)         0     0     1.0 s    0.1 min   0.0%       11         0

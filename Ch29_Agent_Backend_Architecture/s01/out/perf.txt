@@ -1,0 +1,6 @@
+POST /runs (new run)         0.013 ms
+POST /runs (retry, same key) 0.014 ms
+GET /runs/{id}               0.004 ms
+one worker step (DB only)    0.025 ms
+POST /runs/{id}/resume       0.012 ms
+rows after the test: {'runs': 3000, 'steps': 6000, 'messages': 3000, 'idem_keys': 3000}
